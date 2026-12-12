@@ -30,6 +30,13 @@ export function explorerResult(scene) {
   };
 }
 
+export function nearbyQuestItem(objects, quest, player, zone2Unlocked) {
+  if (!quest) return null;
+  return objects.find((item) => !item.collected &&
+    (item.zoneId !== 2 || zone2Unlocked) && item.word.id === quest.word.id &&
+    Math.hypot(player.x - item.container.x, player.y - item.container.y) < 42) || null;
+}
+
 export class ExplorerGame extends MiniGameController {
   constructor(context) {
     super(context, 'explorer', 'mg-alien-explorer');

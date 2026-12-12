@@ -1,4 +1,4 @@
-import { buildExplorerZones, explorerResult } from '../ExplorerGame.js';
+import { buildExplorerZones, explorerResult, nearbyQuestItem } from '../ExplorerGame.js';
 import Phaser from 'phaser';
 import { TextureGenerator } from '../../managers/TextureGenerator.js';
 import { MiniGameTextures } from '../MiniGameTextures.js';
@@ -325,6 +325,7 @@ export class AlienExplorerScene extends Phaser.Scene {
     if (item.word.id === quest.word.id) {
       // CORRECT OBJECT FOUND!
       item.collected = true;
+      this.walkTarget = null;
       this.correctCount += 1;
       this.score += 150;
       this.learnedWords.set(item.word.id, item.word);
@@ -449,15 +450,11 @@ export class AlienExplorerScene extends Phaser.Scene {
     this.player.x = Phaser.Math.Clamp(this.player.x, area.left + 22, maxRight);
     this.player.y = Phaser.Math.Clamp(this.player.y, area.top + 36, area.bottom - 22);
 
-    // Proximity collection when walking directly onto a world object
-    for (const item of this.worldObjects) {
-      if (item.collected) continue;
-      if (item.zoneId === 2 && !this.zone2Unlocked) continue;
-      const dist = Phaser.Math.Distance.Between(this.player.x, this.player.y, item.container.x, item.container.y);
-      if (dist < 42) {
-        this._interactWithItem(item);
-        if (this.isEnded) return;
-      }
+    // Walking past a decoy is not an answer. Wrong attempts require clicking it.
+    const nearby = nearbyQuestItem(this.worldObjects, this._getCurrentQuest(), this.player, this.zone2Unlocked);
+    if (nearby) {
+      this._interactWithItem(nearby);
+      if (this.isEnded) return;
     }
 
     // Check optional Bonus Star Crystal in Zone 2
