@@ -5,7 +5,7 @@ export const tracks = {
   toeic: { name: 'Chinh phục TOEIC', short: 'TOEIC', symbol: '💼', target: 'TOEIC 650+', level: 'TOEIC · Khởi động', color: 'blue', units: ['Ngày đầu ở văn phòng', 'Kết nối trong công việc', 'Sẵn sàng cho chuyến đi'], topics: ['Office', 'Business', 'Travel'] },
   ielts: { name: 'Hành trình IELTS', short: 'IELTS', symbol: '🎓', target: 'IELTS 6.5', level: 'IELTS · Foundation', color: 'purple', units: ['Thế giới quanh ta', 'Học tập & phát triển', 'Ý tưởng cho tương lai'], topics: ['Environment', 'Education', 'Society'] },
 };
-const examWord = (id, en, vi, ipa, topic, example, track) => ({ id, en, vi, ipa, topic, example, track, difficulty: 'B1' });
+const examWord = (id, en, vi, ipa, topic, example, track) => ({ id, en, vi, ipa, topic, example, track, difficulty: 'B1', difficultyScore: 2 });
 export const words = [
   ...VOCABULARY_DATA.map(w => ({ ...w, track: 'general' })),
   ...[
