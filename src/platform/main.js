@@ -1,11 +1,13 @@
 import './platform.css';
+import './pages.css';
 import { state, save, completed, streak, today } from './store.js';
 import { tracks } from './data.js';
 import { icon, mascot, escapeHtml } from './ui.js';
 import { renderLearn, bindLearn } from './pages/learn.js';
+import { renderLesson, bindLesson } from './pages/lesson.js';
 
 const root = document.getElementById('platform');
-const pages = { learn: { render: renderLearn, bind: bindLearn } };
+const pages = { learn: { render: renderLearn, bind: bindLearn }, lesson: { render: renderLesson, bind: bindLesson } };
 const nav = [['learn', 'path', 'Lộ trình học'], ['review', 'review', 'Ôn tập'], ['dictionary', 'book', 'Tra từ vựng'], ['games', 'game', 'Mini game'], ['profile', 'user', 'Hồ sơ của bạn']];
 export const app = {
   go(route) { if (location.hash === `#/${route}`) render(); else location.hash = `/${route}`; },

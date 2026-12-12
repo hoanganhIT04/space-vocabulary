@@ -1,0 +1,43 @@
+#platform .panel { background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:24px; }
+#platform .focus-layout { display:block; max-width:900px; }
+#platform .lesson-top { display:flex; gap:20px; align-items:center; }
+#platform .lesson-top .progress-track { flex:1; height:13px; }
+#platform .lesson-top strong { white-space:nowrap; color:var(--teal); }
+#platform .lesson-top strong span { color:var(--muted); font-size:12px; }
+#platform .lesson-meta { text-align:center; color:var(--muted); font-size:11px; margin:20px 0 45px; }
+#platform .question-area { max-width:590px; margin:auto; }
+#platform .question-area h1 { font-size:26px; margin-top:10px; }
+#platform .question-word { display:flex; align-items:center; gap:17px; margin:25px 0; background:#f0f8eb; border:1.5px solid #dfead6; padding:22px; border-radius:17px; }
+#platform .question-avatar { font-size:36px; }
+#platform .question-word strong { font-size:27px; }
+#platform .question-word small { display:block; color:var(--muted); }
+#platform .question-word .icon-button { margin-left:auto; color:var(--teal); }
+#platform .answer-choices { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+#platform .answer-choice { text-align:left; display:flex; align-items:center; gap:13px; border:2px solid var(--line); border-radius:13px; box-shadow:0 3px 0 var(--line); padding:18px; color:var(--ink); font-weight:800; background:#fff; }
+#platform .answer-choice>span { border:1px solid var(--line); padding:1px 7px; border-radius:5px; font-size:11px; color:var(--muted); }
+#platform .answer-choice.selected { color:#128c77; border-color:#53c3a5; background:#effaf1; box-shadow:0 3px 0 #53c3a5; }
+#platform .lesson-input { font-size:21px; padding:20px; }
+#platform .lesson-actions { border-top:1px solid var(--line); padding-top:22px; margin-top:24px; display:flex; justify-content:space-between; align-items:center; gap:15px; }
+#platform .lesson-actions>span { color:var(--muted); font-size:11px; }
+#platform .lesson-actions>span .icon { width:16px; margin-right:4px; color:#deb34a; }
+#platform .lesson-feedback { min-height:35px; margin-top:18px; }
+#platform .lesson-feedback.visible { border-radius:12px; padding:15px; display:flex; gap:13px; font-size:13px; }
+#platform .lesson-feedback.correct { background:#e9f9ee; color:#22946a; }
+#platform .lesson-feedback.incorrect { background:#fff1e7; color:#c78645; }
+#platform .lesson-feedback p { color:inherit; font-size:12px; margin-top:4px; }
+#platform .result-page { text-align:center; max-width:650px; margin:auto; }
+#platform .result-page>.mascot { width:210px; height:210px; display:block; margin:0 auto 15px; }
+#platform .result-page>p { font-size:13px; }
+#platform .result-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; margin:27px 0; }
+#platform .result-stats>div { background:#fff8e6; border:2px solid #f4e5b7; border-radius:14px; padding:18px 8px; color:#b59237; }
+#platform .result-stats>div:nth-child(2) { background:#edf9ef; border-color:#d2ecd6; color:#39a978; }
+#platform .result-stats>div:nth-child(3) { background:#edf7fe; border-color:#d6e9f7; color:#589bc2; }
+#platform .result-stats span { display:block; font-size:9px; font-weight:1000; letter-spacing:.5px; }
+#platform .result-stats strong { font-size:24px; display:block; margin-top:7px; }
+#platform .result-actions { display:flex; justify-content:center; gap:13px; margin-top:30px; }
+#platform .result-words { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:14px 0; }
+#platform .result-words>span { border:1px solid var(--line); border-radius:9px; padding:9px; font-weight:900; }
+#platform .result-words small { font-weight:600; color:var(--muted); margin-left:5px; }
+#platform .result-page .panel p { font-size:11px; }
+#platform .success-note { padding:20px; border-radius:13px; background:#eff9eb; color:#6b9b5f; font-size:13px; }
+@media(max-width:760px) { #platform .answer-choices { grid-template-columns:1fr; } #platform .answer-choice { padding:13px; } #platform .question-area h1 { font-size:23px; } #platform .lesson-meta { margin-bottom:28px; } #platform .lesson-actions>span { max-width:120px; } #platform .result-stats { gap:6px; } #platform .result-stats span { font-size:8px; } #platform .result-stats strong { font-size:20px; } }
