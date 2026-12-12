@@ -12,4 +12,8 @@ export const MINI_GAME_ROOMS = [
     description: 'Di chuyển trên hành tinh và tìm đúng đồ vật theo yêu cầu tiếng Anh.',
     roundSummary: '2 khu vực · 6 nhiệm vụ · Có tinh thể thưởng',
     instructions: 'Dùng WASD, phím mũi tên, nút điều hướng hoặc bấm vào bản đồ để di chuyển. Đọc yêu cầu “Find the…” rồi đi tới đồ vật phù hợp. Xong 3 nhiệm vụ sẽ mở khu vực thứ hai. Thu thập tinh thể để thêm điểm.' },
+  { id: 'listening', sceneKey: 'SpaceRadioScene', name: 'Nghe và trả lời', icon: '🎧', accentHex: '#a78bfa', requiresAudio: true,
+    description: 'Nghe từ, nghe câu và điền từ còn thiếu theo giọng đọc tiếng Anh.',
+    roundSummary: '8 câu · 3 câu nghe từ, 3 câu nghe câu, 2 câu điền từ',
+    instructions: 'Nghe phát âm rồi chọn từ hoặc câu chính xác. Ở phần cuối, gõ đúng từ vừa nghe vào chỗ trống. Có thể nghe lại hoặc nghe chậm bất cứ lúc nào; hoàn thành 8 câu để xem kết quả.' },
 ];

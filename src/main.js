@@ -1,3 +1,5 @@
+import { SpaceRadioScene } from './minigames/scenes/SpaceRadioScene.js';
+import { ListeningGame } from './minigames/ListeningGame.js';
 import { AlienExplorerScene } from './minigames/scenes/AlienExplorerScene.js';
 import { ExplorerGame } from './minigames/ExplorerGame.js';
 import { WordConnectionScene } from './minigames/scenes/WordConnectionScene.js';
@@ -44,7 +46,8 @@ function initApp() {
       GameOverScene,
       WordHackerScene,
       WordConnectionScene,
-      AlienExplorerScene
+      AlienExplorerScene,
+      SpaceRadioScene
     ]
   };
 
@@ -59,7 +62,7 @@ function initApp() {
 
   const ui = new UIManager({ game, storage, vocab, audio, eventBus, miniGames });
   const miniContext = { game, manager: miniGames, storage, vocab, audio, eventBus };
-  const miniGameUi = new MiniGameUIManager({ manager: miniGames, storage, audio, eventBus, controllers: [new WordScrambleGame(miniContext), new PairMatchGame(miniContext), new ExplorerGame(miniContext)] });
+  const miniGameUi = new MiniGameUIManager({ manager: miniGames, storage, audio, eventBus, controllers: [new WordScrambleGame(miniContext), new PairMatchGame(miniContext), new ExplorerGame(miniContext), new ListeningGame(miniContext)] });
   window.__SPACE_VOCAB__ = { game, storage, vocab, audio, ui, miniGames, miniGameUi };
 }
 
