@@ -23,6 +23,9 @@ export function createBossHarness(t) {
   const controls = [{ disabled: false }, { disabled: false }];
   const ui = Object.create(CampaignUIManager.prototype);
   Object.assign(ui, {
+    _sessionId: 0,
+    _pendingTimeouts: new Set(),
+    screens: {},
     storage: { recordWordAttempt(...args) { attempts.push(args); } },
     audio: { playCorrect() {}, playClick() {} },
     events: { emit() {} },
