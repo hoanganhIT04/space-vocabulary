@@ -41,3 +41,8 @@ The production build is generated in `dist/`.
 - `src/utils/telexGuard.js`: English input handling for Vietnamese Telex keyboards.
 
 Progress is stored in the browser's localStorage.
+
+A word is mastered after correct reviews on three different local calendar days since
+the last mistake. Repeating answers on one day counts as practice. A wrong answer
+returns the word to review. Older saves keep answer totals and campaign progress;
+words without review dates start in the learning state.

@@ -934,9 +934,10 @@ export class UIManager {
     });
 
     const missedMap = this.storage.getMissedWordsMap();
-    const masteredMap = this.storage.getMasteredWordsMap();
+    const correctMap = this.storage.getCorrectWordsMap();
+    const stats = this.storage.getAllStats();
 
-    this.vocabSummaryText.textContent = `Showing ${words.length} of ${this.vocab.allWords.length} words • ${Object.keys(missedMap).length} need review`;
+    this.vocabSummaryText.textContent = `Showing ${words.length} of ${this.vocab.allWords.length} words • ${stats.encounteredCount} seen • ${stats.learningCount} learning • ${stats.masteredCount} mastered • ${stats.missedCount} need review`;
 
     if (words.length === 0) {
       this.vocabList.innerHTML = `<div class="review-empty" style="grid-column:1/-1;color:#94a3b8;">No vocabulary words match your filters.</div>`;
@@ -947,7 +948,9 @@ export class UIManager {
     this.vocabList.innerHTML = words
       .map((w) => {
         const isMissed = Boolean(missedMap[w.id]);
-        const correctCount = masteredMap[w.id] || 0;
+        const correctCount = correctMap[w.id] || 0;
+        const status = this.storage.getWordLearningStatus(w.id);
+        const statusLabel = { new: 'New', learning: 'Learning', mastered: '✓ Mastered' }[status];
         return `
           <article class="vocab-item ${isMissed ? 'missed' : ''}">
             <div class="vocab-item-head">
@@ -964,7 +967,8 @@ export class UIManager {
               <span class="mini-badge diff-${w.difficulty}">${w.difficulty}</span>
               <span class="mini-badge">${this._escapeHtml(w.topic)}</span>
               ${isMissed ? `<span class="mini-badge miss-flag">Review (${missedMap[w.id].misses}x)</span>` : ''}
-              ${correctCount > 0 ? `<span class="mini-badge">✓ ${correctCount}</span>` : ''}
+              ${statusLabel ? `<span class="mini-badge">${statusLabel}</span>` : ''}
+              ${correctCount > 0 ? `<span class="mini-badge">${correctCount} correct</span>` : ''}
             </div>
           </article>
         `;

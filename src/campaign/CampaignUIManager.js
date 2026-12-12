@@ -1448,7 +1448,7 @@ export class CampaignUIManager {
             <div class="gx-vocab-chip ${status}">
               <strong>${this._esc(w.en)}</strong>
               <span>— ${this._esc(w.vi)}</span>
-              <span class="mini-badge ${status === 'missed' ? 'miss-flag' : ''}">${status === 'missed' ? 'Review' : '✓ Mastered'}</span>
+              <span class="mini-badge ${status === 'missed' ? 'miss-flag' : ''}">${status === 'missed' ? 'Review' : ({ mastered: '✓ Mastered', review: 'Review', learning: 'Learning', new: 'New' }[this.storage.getWordLearningStatus(w.id)])}</span>
             </div>`
           )
           .join('')
