@@ -1,3 +1,4 @@
+import { icon as uiIcon } from '../platform/ui.js';
 import { GAME_MODES } from '../config/gameConfig.js';
 import {
   TelexEnglishGuard,
@@ -535,10 +536,10 @@ export class UIManager {
       this.hudComboPill.classList.toggle('hot', data.multiplier >= 2);
 
       if (data.isPractice) {
-        this.hudLivesVal.textContent = '∞';
+        this.hudLivesVal.innerHTML = uiIcon('infinity');
         this.btnFinishPractice.classList.remove('hidden');
       } else {
-        this.hudLivesVal.textContent = data.lives > 0 ? '❤️'.repeat(data.lives) : '💀';
+        this.hudLivesVal.innerHTML = data.lives > 0 ? uiIcon('heart').repeat(data.lives) : uiIcon('close');
         this.btnFinishPractice.classList.add('hidden');
       }
 
@@ -609,7 +610,7 @@ export class UIManager {
 
       if (target.nextExpectedLang && target.nextExpectedLang !== nextLang) {
         this.hudNextLang.textContent =
-          target.nextExpectedLang === 'vi' ? 'Next → 🇻🇳 VI' : 'Next → 🇬🇧 EN';
+          target.nextExpectedLang === 'vi' ? 'Next → VI' : 'Next → EN';
         this.hudNextLang.classList.remove('hidden');
       } else {
         this.hudNextLang.classList.add('hidden');
@@ -732,11 +733,11 @@ export class UIManager {
     this.btnLangGuard.classList.toggle('guard-off', !isVi && !guardOn);
 
     if (isVi) {
-      this.btnLangGuard.textContent = '🇻🇳 VI • Tonal Marks ON';
+      this.btnLangGuard.textContent = 'VI • Tonal Marks ON';
     } else if (guardOn) {
-      this.btnLangGuard.textContent = '🇬🇧 EN • Anti-Telex ON';
+      this.btnLangGuard.textContent = 'EN • Anti-Telex ON';
     } else {
-      this.btnLangGuard.textContent = '🇬🇧 EN • Anti-Telex OFF';
+      this.btnLangGuard.textContent = 'EN • Anti-Telex OFF';
     }
   }
 
@@ -776,7 +777,7 @@ export class UIManager {
 
   _renderMiniGameCards() {
     const grid = document.getElementById('mini-game-grid');
-    const rooms = [{ id: 'asteroids', name: 'Bắn thiên thạch', icon: '🚀', description: 'Gõ đáp án để bảo vệ tàu. Chọn Endless, luyện tập hoặc Boss Rush.', accentHex: '#38bdf8' }, ...this.miniGames.rooms];
+    const rooms = [{ id: 'asteroids', name: 'Bắn thiên thạch', icon: 'rocket', description: 'Gõ đáp án để bảo vệ tàu. Chọn Endless, luyện tập hoặc Boss Rush.', accentHex: '#38bdf8' }, ...this.miniGames.rooms];
     grid.replaceChildren();
     for (const room of rooms) {
       const button = document.createElement('button');
@@ -784,7 +785,7 @@ export class UIManager {
       button.className = 'room-card';
       button.dataset.roomId = room.id;
       button.style.setProperty('--room-accent', room.accentHex);
-      button.innerHTML = '<span class="room-icon">' + room.icon + '</span><strong>' + this._escapeHtml(room.name) + '</strong><span class="room-card-description">' + this._escapeHtml(room.description) + '</span><span class="room-card-link">Vào phòng →</span>';
+      button.innerHTML = '<span class="room-icon">' + uiIcon(room.icon) + '</span><strong>' + this._escapeHtml(room.name) + '</strong><span class="room-card-description">' + this._escapeHtml(room.description) + '</span><span class="room-card-link">Vào phòng →</span>';
       button.addEventListener('click', () => {
         this.audio.playClick();
         if (room.id === 'asteroids') this.showScreen('modes');
@@ -880,7 +881,7 @@ export class UIManager {
     this.btnGoPracticeMissed.classList.toggle('hidden', missed.length === 0);
 
     if (missed.length === 0) {
-      this.goReviewList.innerHTML = `<div class="review-empty">🌟 Flawless! You didn't miss a single word this session.</div>`;
+      this.goReviewList.innerHTML = `<div class="review-empty">${uiIcon('star')} Flawless! You didn't miss a single word this session.</div>`;
     } else {
       this.goReviewList.innerHTML = missed
         .map(
@@ -938,7 +939,7 @@ export class UIManager {
               <span class="vocab-en">${this._escapeHtml(w.en)}</span>
               ${
                 canSpeak
-                  ? `<button class="btn-speak" data-speak="${this._escapeHtml(w.en)}" type="button" title="Listen">🔊</button>`
+                  ? `<button class="btn-speak" data-speak="${this._escapeHtml(w.en)}" type="button" title="Listen">${uiIcon('sound')}</button>`
                   : ''
               }
             </div>

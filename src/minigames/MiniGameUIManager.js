@@ -1,3 +1,4 @@
+import { icon as uiIcon, escapeHtml as uiEscape } from '../platform/ui.js';
 export class MiniGameUIManager {
   constructor({ manager, storage, audio, eventBus, controllers }) {
     Object.assign(this, { manager, storage, audio });
@@ -33,7 +34,7 @@ export class MiniGameUIManager {
 
   showRoom(room, record) {
     this.roomId = room.id;
-    this.roomTitle.textContent = `${room.icon} ${room.name}`;
+    this.roomTitle.innerHTML = `${uiIcon(room.icon)} ${uiEscape(room.name)}`;
     this.roomDescription.textContent = room.description;
     this.roomMeta.textContent = room.roundSummary;
     this.roomInstructions.textContent = room.instructions;
@@ -42,14 +43,14 @@ export class MiniGameUIManager {
       : 'Chưa có lượt chơi · Vào chơi ngay, không cần mở khóa';
     const unsupported = room.requiresAudio && !('speechSynthesis' in window);
     this.startButton.disabled = Boolean(unsupported);
-    this.startButton.textContent = unsupported ? 'Trình duyệt chưa hỗ trợ giọng đọc' : '▶ Bắt đầu chơi';
+    this.startButton.innerHTML = unsupported ? 'Trình duyệt chưa hỗ trợ giọng đọc' : `${uiIcon('play')} Bắt đầu chơi`;
     this.roomScreen.classList.remove('hidden');
   }
 
   showResult(result) {
     this.roomId = result.room.id;
     const byId = (id) => document.getElementById(id);
-    byId('mini-result-title').textContent = `${result.room.icon} Hoàn thành ${result.room.name}`;
+    byId('mini-result-title').innerHTML = `${uiIcon('trophy')} Hoàn thành ${uiEscape(result.room.name)}`;
     byId('mini-result-score').textContent = result.score.toLocaleString();
     byId('mini-result-accuracy').textContent = `${result.accuracy}%`;
     byId('mini-result-time').textContent = `${result.timeSec}s`;

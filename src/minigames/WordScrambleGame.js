@@ -1,6 +1,7 @@
+import { icon as uiIcon, escapeHtml as uiEscape } from '../platform/ui.js';
 import { MiniGameController, matchesEnglish } from './MiniGameController.js';
 import { pickWords, shuffle } from './wordSelection.js';
-import { WORD_ICONS } from './content.js';
+
 
 export function buildScrambleDeck(vocab) {
   const examTrack = vocab.learningTrack && vocab.learningTrack !== 'general';
@@ -41,7 +42,7 @@ export class WordScrambleGame extends MiniGameController {
     document.getElementById('hk-score').textContent = st.score;
     document.getElementById('hk-mode-tag').textContent = 'GHÉP CHỮ THÀNH TỪ';
     document.getElementById('hk-integrity-bar').style.width = `${index / st.deck.length * 100}%`;
-    document.getElementById('hk-clue').textContent = `${WORD_ICONS[item.word.id] || '🔤'} Nghĩa: ${item.word.vi}`;
+    document.getElementById('hk-clue').innerHTML = `${uiIcon('letters')} Nghĩa: ${uiEscape(item.word.vi)}`;
     const built = st.picked.map((i) => item.letters[i]).join('');
     document.getElementById('hk-answer-slots').innerHTML = item.letters.map((_, i) => `<span class="hk-slot ${built[i] ? 'filled' : ''}">${built[i] || '_'}</span>`).join('');
     this.feedback.textContent = '';
