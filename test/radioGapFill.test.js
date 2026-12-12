@@ -1,13 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LevelManager } from '../src/campaign/LevelManager.js';
-import { CampaignUIManager } from '../src/campaign/CampaignUIManager.js';
+import { buildListeningGap, ListeningGame } from '../src/minigames/ListeningGame.js';
 import { VOCABULARY_DATA } from '../src/data/vocabularyData.js';
 
 function gapFor(word) {
-  const levels = new LevelManager({ allWords: VOCABULARY_DATA });
-  levels.pickDistinctWords = () => Array(8).fill(word);
-  return levels.buildSpaceRadioTransmissions()[6];
+  return buildListeningGap(word);
 }
 
 for (const [base, plural] of [['tourist', 'tourists'], ['star', 'stars']]) {
@@ -16,15 +13,15 @@ for (const [base, plural] of [['tourist', 'tourists'], ['star', 'stars']]) {
     const gap = gapFor(word);
     assert.equal(gap.expectedAnswer.toLowerCase(), plural);
     assert.equal(gap.prompt.replace('______', gap.expectedAnswer), gap.speakText);
-    const ui = Object.create(CampaignUIManager.prototype);
-    ui.radioState = { items: [gap], index: 0 };
-    ui.rdInput = { value: ` ${plural.toUpperCase()} ` };
+    const ui = Object.create(ListeningGame.prototype);
+    ui.state = { deck: [gap], index: 0 };
+    ui.input = { value: ` ${plural.toUpperCase()} ` };
     let accepted;
-    ui._handleRadioAnswer = (correct) => { accepted = correct; };
-    ui._submitRadioGapFill();
+    ui.answer = (correct) => { accepted = correct; };
+    ui.submitGap();
     assert.equal(accepted, true);
-    ui.rdInput.value = base;
-    ui._submitRadioGapFill();
+    ui.input.value = base;
+    ui.submitGap();
     assert.equal(accepted, false, 'the singular cannot complete this plural sentence');
   });
 }

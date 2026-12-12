@@ -6,7 +6,6 @@ function createDefaultState() {
   return {
     settings: { ...DEFAULT_SETTINGS },
     highScores: {
-      [GAME_MODES.CAMPAIGN]: 0,
       [GAME_MODES.ENDLESS]: 0,
       [GAME_MODES.BOSS_RUSH]: 0
     },
@@ -145,18 +144,6 @@ export class StorageManager {
     }
     this.save();
     return { isNewHighScore };
-  }
-
-  completeCampaignLevel(levelId, score, totalLevels) {
-    const existing = this.state.completedLevels[levelId];
-    this.state.completedLevels[levelId] = {
-      bestScore: Math.max(score, existing?.bestScore || 0),
-      completedAt: Date.now()
-    };
-    if (levelId + 1 <= totalLevels && levelId + 1 > this.state.unlockedCampaignLevel) {
-      this.state.unlockedCampaignLevel = levelId + 1;
-    }
-    this.save();
   }
 
   recordWordAttempt(wordId, isCorrect) {

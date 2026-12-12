@@ -857,10 +857,8 @@ export class UIManager {
       this.goTitle.textContent = 'PRACTICE COMPLETE';
       this.goSubtitle.textContent = 'Great vocabulary workout! Review any missed words below.';
     } else if (payload.victory) {
-      this.goTitle.textContent = 'SECTOR CLEARED!';
-      this.goSubtitle.textContent = payload.campaignLevel
-        ? `${payload.campaignLevel.name} conquered!`
-        : 'Victory!';
+      this.goTitle.textContent = 'SESSION COMPLETE!';
+      this.goSubtitle.textContent = 'Review your vocabulary below.';
     } else {
       this.goTitle.textContent = 'GAME OVER';
       this.goSubtitle.textContent = `Reached Wave ${payload.wave} • Review missed vocabulary to level up!`;

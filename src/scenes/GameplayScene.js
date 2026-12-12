@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
 import {
-  CAMPAIGN_LEVELS,
   DIFFICULTY_PRESETS,
   GAME_CONSTANTS,
   GAME_MODES
@@ -19,7 +18,6 @@ export class GameplayScene extends Phaser.Scene {
   init(config = {}) {
     this.sessionConfig = {
       mode: config.mode || GAME_MODES.ENDLESS,
-      campaignLevelId: config.campaignLevelId || 1,
       practiceTopic: config.practiceTopic || 'ALL',
       practiceDifficulty: config.practiceDifficulty || 'ALL',
       practiceDirection: config.practiceDirection || null,
@@ -37,10 +35,6 @@ export class GameplayScene extends Phaser.Scene {
 
     this.settings = this.storage.getSettings();
     this.preset = DIFFICULTY_PRESETS[this.settings.difficulty] || DIFFICULTY_PRESETS.normal;
-    this.campaignLevel =
-      this.sessionConfig.mode === GAME_MODES.CAMPAIGN
-        ? CAMPAIGN_LEVELS.find((l) => l.id === this.sessionConfig.campaignLevelId) || CAMPAIGN_LEVELS[0]
-        : null;
 
     // Core gameplay managers
     this.scoreManager = new ScoreManager();
@@ -51,11 +45,10 @@ export class GameplayScene extends Phaser.Scene {
     // State
     this.isPaused = false;
     this.isEnded = false;
-    this.wave = this.campaignLevel ? this.campaignLevel.startWave : 1;
+    this.wave = 1;
     this.waveKills = 0;
     this.waveTargetKills = this._getKillsForWave(this.wave);
     this.bossActive = false;
-    this.campaignBossSpawned = false;
     this.spawnCooldownMs = 600;
     this.thrusterTimer = 0;
 
@@ -114,9 +107,6 @@ export class GameplayScene extends Phaser.Scene {
   }
 
   _getStartBannerTitle() {
-    if (this.sessionConfig.mode === GAME_MODES.CAMPAIGN) {
-      return this.campaignLevel.name;
-    }
     if (this.sessionConfig.mode === GAME_MODES.PRACTICE) {
       return this.sessionConfig.practiceMissedOnly || this.sessionConfig.onlyWordIds
         ? 'REVIEW PRACTICE'
@@ -129,9 +119,6 @@ export class GameplayScene extends Phaser.Scene {
   }
 
   _getStartBannerSubtitle() {
-    if (this.sessionConfig.mode === GAME_MODES.CAMPAIGN) {
-      return `Objective: Destroy ${this.campaignLevel.targetDestroys} asteroids${this.campaignLevel.hasBoss ? ' + Sector Boss' : ''}`;
-    }
     if (this.sessionConfig.mode === GAME_MODES.PRACTICE) {
       return 'No lives lost • Focus on mastering vocabulary';
     }
@@ -550,11 +537,6 @@ export class GameplayScene extends Phaser.Scene {
     this.scoreManager.recordBossDefeated();
     this.powerUpManager.maybeSpawnDrop(this.scale.width * 0.5, this.scale.height * 0.35, { force: true });
 
-    if (this.sessionConfig.mode === GAME_MODES.CAMPAIGN && this.campaignLevel?.hasBoss) {
-      this._triggerVictory();
-      return;
-    }
-
     if (this.sessionConfig.mode === GAME_MODES.BOSS_RUSH) {
       this.wave += 1;
       this.audio.playWaveClear();
@@ -571,22 +553,6 @@ export class GameplayScene extends Phaser.Scene {
 
   _checkWaveAndObjectives() {
     if (this.isEnded) return;
-
-    if (this.sessionConfig.mode === GAME_MODES.CAMPAIGN) {
-      const lv = this.campaignLevel;
-      const reachedDestroys = this.scoreManager.asteroidsDestroyed >= lv.targetDestroys;
-      const reachedScore = this.scoreManager.score >= lv.targetScore;
-
-      if (lv.hasBoss) {
-        if (reachedDestroys && !this.campaignBossSpawned) {
-          this.campaignBossSpawned = true;
-          this._spawnBoss(lv.bossHp || 4);
-        }
-      } else if (reachedDestroys && reachedScore) {
-        this._triggerVictory();
-      }
-      return;
-    }
 
     if (this.sessionConfig.mode === GAME_MODES.ENDLESS) {
       if (!this.bossActive && this.waveKills >= this.waveTargetKills) {
@@ -639,9 +605,6 @@ export class GameplayScene extends Phaser.Scene {
         ? ['A1', 'A2', 'B1', 'B2']
         : [this.sessionConfig.practiceDifficulty];
     }
-    if (this.sessionConfig.mode === GAME_MODES.CAMPAIGN) {
-      return this.campaignLevel.difficulties;
-    }
     if (this.sessionConfig.mode === GAME_MODES.BOSS_RUSH) {
       if (this.wave === 1) return ['A1', 'A2'];
       if (this.wave === 2) return ['A2', 'B1'];
@@ -660,9 +623,6 @@ export class GameplayScene extends Phaser.Scene {
     if (this.sessionConfig.mode === GAME_MODES.PRACTICE) {
       return this.sessionConfig.practiceTopic === 'ALL' ? ['ALL'] : [this.sessionConfig.practiceTopic];
     }
-    if (this.sessionConfig.mode === GAME_MODES.CAMPAIGN) {
-      return this.campaignLevel.topics;
-    }
     return ['ALL'];
   }
 
@@ -671,7 +631,6 @@ export class GameplayScene extends Phaser.Scene {
     const waveBonus = (this.wave - 1) * 5.2;
     let speed = Math.min(GAME_CONSTANTS.MAX_ASTEROID_SPEED, base + waveBonus);
     speed *= this.preset.speedFactor;
-    if (this.campaignLevel) speed *= this.campaignLevel.speedScale;
     if (this.isPractice) speed *= 0.72;
     return speed;
   }
@@ -679,7 +638,6 @@ export class GameplayScene extends Phaser.Scene {
   _getMaxConcurrentAsteroids() {
     if (this.sessionConfig.mode === GAME_MODES.BOSS_RUSH) return 1;
     if (this.isPractice) return 2;
-    if (this.campaignLevel) return this.campaignLevel.maxConcurrent;
     if (this.wave === 1) return 2;
     if (this.wave === 2) return 2;
     if (this.wave === 3) return 3;
@@ -920,19 +878,6 @@ export class GameplayScene extends Phaser.Scene {
     this._endSession({ victory: true, isPracticeSummary: true });
   }
 
-  _triggerVictory() {
-    if (this.isEnded) return;
-    this.audio.playVictory();
-    if (this.sessionConfig.mode === GAME_MODES.CAMPAIGN && this.campaignLevel) {
-      this.storage.completeCampaignLevel(
-        this.campaignLevel.id,
-        this.scoreManager.score,
-        CAMPAIGN_LEVELS.length
-      );
-    }
-    this._endSession({ victory: true });
-  }
-
   _triggerGameOver() {
     if (this.isEnded) return;
     this.audio.playGameOver();
@@ -960,7 +905,6 @@ export class GameplayScene extends Phaser.Scene {
       isNewHighScore: record.isNewHighScore,
       mode: this.sessionConfig.mode,
       wave: this.wave,
-      campaignLevel: this.campaignLevel,
       sessionConfig: this.sessionConfig
     };
 
@@ -1098,11 +1042,7 @@ export class GameplayScene extends Phaser.Scene {
   _emitHudState() {
     const summary = this.scoreManager.getSummary();
     let objectiveText = '';
-    if (this.sessionConfig.mode === GAME_MODES.CAMPAIGN && this.campaignLevel) {
-      objectiveText = this.campaignBossSpawned
-        ? 'DEFEAT SECTOR BOSS!'
-        : `Goal: ${summary.asteroidsDestroyed}/${this.campaignLevel.targetDestroys} • ${summary.score}/${this.campaignLevel.targetScore} pts`;
-    } else if (this.sessionConfig.mode === GAME_MODES.BOSS_RUSH) {
+    if (this.sessionConfig.mode === GAME_MODES.BOSS_RUSH) {
       objectiveText = `Bosses Defeated: ${summary.bossesDefeated}`;
     } else if (this.isPractice) {
       objectiveText = `Practiced: ${summary.correctAnswers} correct`;

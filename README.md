@@ -6,7 +6,8 @@ Learn English vocabulary through a space adventure game, built with Phaser 3, Ja
 
 - Type vocabulary answers to destroy asteroids, build combos, and defeat bosses.
 - Practice Vietnamese-to-English, English-to-Vietnamese, and missing-letter challenges.
-- Play a six-level story campaign with vocabulary, listening, and dialogue activities.
+- Choose any of five independent mini-game rooms: asteroid shooting, word scrambling, pair matching, object exploration, and listening.
+- Each room has instructions, replay, and its own high scores. There are no campaign unlocks.
 - Study 128 vocabulary entries across eight topics and levels A1-B2.
 - Review missed words and save progress locally in your browser.
 - Handle accidental Vietnamese Telex input when typing English answers.
@@ -34,7 +35,7 @@ The production build is generated in `dist/`.
 ## Project structure
 
 - `src/scenes/`: arcade game scenes.
-- `src/campaign/`: campaign levels, story, scenes, and progress.
+- `src/minigames/`: independent room controllers, vocabulary activities, scenes, and room records.
 - `src/managers/`: vocabulary, scoring, audio, storage, and gameplay systems.
 - `src/data/vocabularyData.js`: vocabulary dataset.
 - `src/ui/` and `src/styles/`: interface and styles.

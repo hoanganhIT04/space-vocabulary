@@ -17,13 +17,17 @@ export function buildListeningDeck(vocab) {
         }))
       };
     }
+    return buildListeningGap(word);
+  });
+}
+
+export function buildListeningGap(word) {
     const regex = new RegExp(`\\b${word.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(s|es|ed|ing)?\\b`, 'i');
     const match = word.example.match(regex);
     const expectedAnswer = match ? match[0] : word.en;
     const speakText = match ? word.example : `I heard the word ${word.en} on the radio.`;
     return { kind: 'gap_fill', band: 3, word, speakText, expectedAnswer,
       prompt: speakText.replace(regex, '______'), clueVi: `Nghe và gõ từ còn thiếu (${word.vi})` };
-  });
 }
 
 export class ListeningGame extends MiniGameController {
