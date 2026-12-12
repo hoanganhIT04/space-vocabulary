@@ -32,8 +32,8 @@ export class MiniGameManager {
     this.leave();
     const session = { id: ++this.sessionSequence, room };
     this.activeSession = session;
-    this.game.scene.start(room.sceneKey, { session });
     this.events.emit('minigame:start', session);
+    this.game.scene.start(room.sceneKey, { session });
     return true;
   }
 
