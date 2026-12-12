@@ -11,7 +11,9 @@ A bright Vietnamese English-learning website built with JavaScript, Vite, and th
 - `#/games`: the existing asteroid, scrambling, matching, exploration, and listening games. Asteroids, scrambling, and listening support the selected word bank; matching and exploration retain their original illustrated vocabulary.
 - `#/profile`: editable display name, independent course progress, seven-day activity, streak, achievements, daily goals, and game audio preferences.
 
-The layout includes desktop side navigation and a mobile bottom navigation bar. Phaser loads only when a game is opened, and its loop and music stop when returning to the website.
+The layout includes desktop side navigation and a mobile bottom navigation bar. The learning dashboard pairs the current unit with a monthly attendance calendar and study streak. Shared dropdowns support keyboard navigation and render their option menus as part of the same control. Phaser loads only when a game is opened, and its loop and music stop when returning to the website.
+
+Interface icons use Font Awesome Free 6.7.2 by Fonticons, Inc. ([CC BY 4.0](https://fontawesome.com/license/free)). Vocabulary illustrations inside the original visual matching/exploration games remain learning content.
 
 ### Mock data and future backend
 

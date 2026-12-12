@@ -1,3 +1,4 @@
+import { icon as uiIcon, escapeHtml as uiEscape } from '../platform/ui.js';
 import { MiniGameController } from './MiniGameController.js';
 import { pickWords, shuffle } from './wordSelection.js';
 import { WORD_ICONS } from './content.js';
@@ -44,7 +45,7 @@ export class ExplorerGame extends MiniGameController {
     this.eventBus.on('minigame:explorer:state', (state) => {
       if (!this.session || state.sessionId !== this.session.id) return;
       byId('ex-zone-name').textContent = state.zoneName;
-      byId('ex-npc-name').textContent = `👽 ${state.npcName}`;
+      byId('ex-npc-name').innerHTML = `${uiIcon('astronaut')} ${uiEscape(state.npcName)}`;
       byId('ex-quest-text').textContent = state.questText;
       byId('ex-clue-vi').textContent = state.clueVi ? `Gợi ý: ${state.clueVi}` : '';
       byId('ex-progress').textContent = `${state.completed} / ${state.total}`;

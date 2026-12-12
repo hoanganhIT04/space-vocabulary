@@ -1,3 +1,4 @@
+import { icon as uiIcon, escapeHtml as uiEscape } from '../platform/ui.js';
 import { MiniGameController } from './MiniGameController.js';
 import { pickWords, shuffle } from './wordSelection.js';
 import { WORD_ICONS, SYNONYM_ANTONYM_PAIRS } from './content.js';
@@ -50,7 +51,7 @@ export class PairMatchGame extends MiniGameController {
     if (!st) return;
     const roundIndex = st.round;
     const round = st.rounds[roundIndex];
-    document.getElementById('cn-circuit-title').textContent = `🔗 ${round.title}`;
+    document.getElementById('cn-circuit-title').innerHTML = `${uiIcon('link')} ${uiEscape(round.title)}`;
     document.getElementById('cn-circuit-sub').textContent = `Vòng ${roundIndex + 1} / ${st.rounds.length} · Chọn một mục bên trái rồi nối với bên phải`;
     document.getElementById('cn-combo').textContent = `Combo ${st.combo}`;
     document.getElementById('cn-score').textContent = st.score;
