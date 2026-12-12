@@ -1,3 +1,5 @@
+import { WordConnectionScene } from './minigames/scenes/WordConnectionScene.js';
+import { PairMatchGame } from './minigames/PairMatchGame.js';
 import { WordHackerScene } from './minigames/scenes/WordHackerScene.js';
 import { WordScrambleGame } from './minigames/WordScrambleGame.js';
 import Phaser from 'phaser';
@@ -38,7 +40,8 @@ function initApp() {
       MenuScene,
       GameplayScene,
       GameOverScene,
-      WordHackerScene
+      WordHackerScene,
+      WordConnectionScene
     ]
   };
 
@@ -53,7 +56,7 @@ function initApp() {
 
   const ui = new UIManager({ game, storage, vocab, audio, eventBus, miniGames });
   const miniContext = { game, manager: miniGames, storage, vocab, audio, eventBus };
-  const miniGameUi = new MiniGameUIManager({ manager: miniGames, storage, audio, eventBus, controllers: [new WordScrambleGame(miniContext)] });
+  const miniGameUi = new MiniGameUIManager({ manager: miniGames, storage, audio, eventBus, controllers: [new WordScrambleGame(miniContext), new PairMatchGame(miniContext)] });
   window.__SPACE_VOCAB__ = { game, storage, vocab, audio, ui, miniGames, miniGameUi };
 }
 
