@@ -159,3 +159,59 @@ body.orbit-game .hk-tile { background:#eaf7f0; color:#288c76; border-color:#b4dd
 body.orbit-game .answer-input { color:#294b4b; background:#fff; border-color:#c2e1cc; }
 body.orbit-game .mode-title { color:#3b7962; }
 @media(max-width:480px) { #platform .games-hero { padding:24px 20px; } #platform .games-hero h2 { font-size:26px; } #platform .game-controller-art { width:100px; margin-right:-5px; } #platform .game-controller-art>.icon { width:110px; height:110px; } #platform .games-hero p { max-width:170px; } #platform .game-cards { grid-template-columns:1fr; } #platform .game-cover { height:165px; } }
+#platform .profile-hero { background:#e8f7ee; border:1.5px solid #cce9d7; border-radius:20px; padding:26px; display:flex; align-items:center; gap:20px; }
+#platform .profile-avatar { position:relative; width:77px; height:77px; border-radius:23px; background:#ffe6ae; border:3px solid #fff8e9; box-shadow:0 4px 0 #dfc890; color:#b68b39; font-size:38px; font-weight:1000; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+#platform .profile-avatar>span { position:absolute; font-size:22px; right:-6px; bottom:-7px; color:#e2a33f; }
+#platform .profile-hero .eyebrow { font-size:8px; color:#77a78a; }
+#platform .profile-hero h2 { margin-top:3px; font-size:24px; overflow-wrap:anywhere; }
+#platform .profile-hero p { font-size:11px; margin-top:4px; }
+#platform .profile-hero .button { margin-left:auto; padding:9px 14px; min-height:36px; font-size:11px; }
+#platform .profile-edit { margin-top:17px; }
+#platform .profile-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:22px 0; }
+#platform .profile-stats>div { border:1.5px solid var(--line); border-radius:15px; background:#fff; padding:15px 5px; text-align:center; }
+#platform .profile-stats>div>span { font-size:23px; }
+#platform .profile-stats strong { display:block; font-size:24px; margin:4px 0; font-weight:1000; }
+#platform .profile-stats small { color:var(--muted); font-size:9px; }
+#platform .activity-panel>p { font-size:11px; margin-top:6px; }
+#platform .week-grid { display:grid; grid-template-columns:repeat(7,1fr); margin-top:24px; gap:8px; }
+#platform .week-day { text-align:center; }
+#platform .week-day>span { font-size:10px; color:#a4afa1; font-weight:900; }
+#platform .day-circle { height:38px; width:38px; margin:10px auto 5px; display:flex; align-items:center; justify-content:center; background:#f1f5ec; border:2px solid transparent; color:#a9b6a4; border-radius:50%; font-size:12px; font-weight:900; }
+#platform .today .day-circle { border-color:#78cdb0; color:#3aa68a; }
+#platform .day-circle.studied { background:#34b395; color:#fff; }
+#platform .week-day>small { font-size:9px; color:#9cad9e; }
+#platform .track-progress-list { display:grid; gap:12px; }
+#platform .track-progress-card { border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:17px; display:flex; align-items:center; gap:14px; }
+#platform .track-progress-icon { background:#edf7e8; border-radius:13px; width:48px; height:48px; display:flex; align-items:center; justify-content:center; font-size:25px; flex-shrink:0; }
+#platform .track-progress-icon.blue { background:#eaf5fc; }
+#platform .track-progress-icon.purple { background:#f0ebfc; }
+#platform .track-progress-card>div { flex:1; }
+#platform .track-progress-card strong { font-size:13px; font-weight:900; }
+#platform .track-progress-card small { display:block; font-size:10px; color:var(--muted); margin:3px 0 9px; }
+#platform .track-progress-card .progress-track { height:7px; }
+#platform .track-progress-card>span:last-child { font-size:10px; color:var(--muted); white-space:nowrap; }
+#platform .achievement-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+#platform .achievement { text-align:center; border:1.5px solid var(--line); border-radius:15px; background:#f7f9f2; padding:19px 8px; }
+#platform .achievement>span { font-size:31px; filter:grayscale(1); opacity:.5; }
+#platform .achievement h3 { font-size:11px; color:#8e9e8d; margin:10px 0 5px; }
+#platform .achievement p { font-size:9px; min-height:30px; }
+#platform .achievement small { font-size:8px; color:#a7b39e; margin-top:8px; display:block; }
+#platform .achievement.unlocked { background:#fff9e9; border-color:#eddda7; }
+#platform .achievement.unlocked>span { filter:none; opacity:1; }
+#platform .achievement.unlocked h3 { color:#b18c3c; }
+#platform .achievement.unlocked small { color:#c1a455; }
+#platform .preferences { margin-top:28px; }
+#platform .preference-row { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:20px 0; border-bottom:1px solid var(--line); }
+#platform .preference-row strong { font-size:12px; }
+#platform .preference-row p { font-size:10px; margin-top:4px; }
+#platform .orbit-switch { position:relative; width:41px; height:24px; flex-shrink:0; }
+#platform .orbit-switch input { opacity:0; position:absolute; inset:0; width:100%; height:100%; z-index:2; cursor:pointer; }
+#platform .orbit-switch>span { display:block; width:100%; height:100%; background:#dce5d7; border-radius:20px; transition:background .2s; }
+#platform .orbit-switch>span:after { content:''; width:18px; height:18px; position:absolute; top:3px; left:3px; background:#fff; border-radius:50%; box-shadow:0 1px 3px #294b4b20; transition:transform .2s; }
+#platform .orbit-switch input:checked+span { background:#24b093; }
+#platform .orbit-switch input:checked+span:after { transform:translateX(17px); }
+#platform .orbit-switch:has(input:focus-visible) { outline:3px solid #ebae3d; outline-offset:4px; border-radius:20px; }
+#platform .local-save-note { display:flex; gap:11px; padding-top:19px; color:#a1b19d; }
+#platform .local-save-note .icon { width:19px; }
+#platform .local-save-note p { font-size:10px; line-height:1.8; }
+@media(max-width:760px) { #platform .profile-hero { padding:22px 17px; gap:12px; flex-wrap:wrap; } #platform .profile-avatar { width:60px; height:60px; font-size:30px; border-radius:19px; } #platform .profile-hero h2 { font-size:22px; } #platform .profile-hero .button { margin-top:4px; } #platform .achievement-grid { grid-template-columns:1fr 1fr; } #platform .profile-stats { gap:6px; } #platform .profile-stats strong { font-size:21px; } #platform .profile-stats small { font-size:8px; } #platform .week-grid { gap:2px; } #platform .day-circle { width:31px; height:31px; } #platform .activity-panel { padding:20px 14px; } }
