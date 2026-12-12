@@ -48,6 +48,7 @@ export function bindLesson(root, app, args) {
   }
   function result() {
     const xp = finishLesson(track, id, session.correct, total), misses = [...new Map(session.mistakes.map(w => [w.id, w])).values()];
+    app.syncStats();
     stage.innerHTML = `<div class="result-page">${mascot()}<span class="eyebrow">THÊM MỘT BƯỚC TIẾN!</span><h1>Bạn vừa làm được rồi!</h1><p>Một bài học nhỏ, một phiên bản giỏi hơn.</p><div class="result-stats"><div><span>⚡ KINH NGHIỆM</span><strong>+${xp} XP</strong></div><div><span>🎯 CHÍNH XÁC</span><strong>${Math.round(session.correct / total * 100)}%</strong></div><div><span>🌱 ĐÃ LUYỆN</span><strong>${deck.length} từ</strong></div></div>${misses.length ? `<section class="panel"><h3>Mình cùng ghi nhớ lại</h3><div class="result-words">${misses.map(w => `<span>${esc(w.en)} <small>${esc(w.vi)}</small></span>`).join('')}</div><p>Các từ này đã được thêm vào Ôn tập.</p></section>` : '<div class="success-note">✨ Tuyệt vời! Bạn trả lời đúng tất cả các câu.</div>'}<div class="result-actions"><a class="button secondary" href="#/review">Ôn tập</a><a class="button primary" href="#/learn">Về hành trình ${icon('arrow')}</a></div></div>`;
     app.toast(`Đã lưu bài học · +${xp} XP`);
   }

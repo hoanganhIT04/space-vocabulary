@@ -37,6 +37,8 @@ async function launch(id, app) {
       runtime.miniGames.events.on('minigame:home', () => closeGame?.());
       const menu = runtime.ui.returnToMainMenu.bind(runtime.ui);
       runtime.ui.returnToMainMenu = () => { menu(); closeGame?.(); };
+      const showScreen = runtime.ui.showScreen.bind(runtime.ui);
+      runtime.ui.showScreen = name => name === 'menu' && closeGame ? closeGame() : showScreen(name);
     }
     runtime.storage.state = runtime.storage.load();
     runtime.audio.setSfxEnabled(runtime.storage.getSettings().sfxEnabled);
@@ -69,6 +71,12 @@ async function launch(id, app) {
       runtime.miniGameUi.roomMeta.textContent = `${runtime.miniGameUi.roomMeta.textContent.replace('A1–A2', bank === 'general' ? 'A1–A2' : 'B1')} · Bộ từ ${tracks[bank].short}`;
     }
     runtime.game.scale.refresh();
+  } catch (error) {
+    closeGame?.();
+    runtime?.audio.setMusicEnabled(false);
+    runtime?.game.loop.sleep();
+    legacy.classList.add('hidden'); platform.classList.remove('hidden'); document.body.classList.remove('orbit-game');
+    throw error;
   } finally { loading = false; }
 }
 window.addEventListener('hashchange', () => closeGame?.());

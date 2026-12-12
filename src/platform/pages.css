@@ -215,3 +215,9 @@ body.orbit-game .mode-title { color:#3b7962; }
 #platform .local-save-note .icon { width:19px; }
 #platform .local-save-note p { font-size:10px; line-height:1.8; }
 @media(max-width:760px) { #platform .profile-hero { padding:22px 17px; gap:12px; flex-wrap:wrap; } #platform .profile-avatar { width:60px; height:60px; font-size:30px; border-radius:19px; } #platform .profile-hero h2 { font-size:22px; } #platform .profile-hero .button { margin-top:4px; } #platform .achievement-grid { grid-template-columns:1fr 1fr; } #platform .profile-stats { gap:6px; } #platform .profile-stats strong { font-size:21px; } #platform .profile-stats small { font-size:8px; } #platform .week-grid { gap:2px; } #platform .day-circle { width:31px; height:31px; } #platform .activity-panel { padding:20px 14px; } }
+body.orbit-game .hk-answer-slots { background:#f6faf0; border-color:#c9e2ca; }
+body.orbit-game .hk-slot.filled { color:#168f76; border-color:#9fd3b9; box-shadow:0 2px 0 #c4dfc7; }
+body.orbit-game .cn-node, body.orbit-game .gx-choice-btn { background:#f4f9ee; color:#3f6d59; border-color:#d5e6cf; box-shadow:0 3px 0 #dce8d3; }
+body.orbit-game .cn-node.selected { background:#e2f5e7; border-color:#71c7a8; box-shadow:0 3px 0 #9cd3b4; }
+body.orbit-game .cn-node.matched { background:#fff3cf; color:#a28636; border-color:#edd998; }
+body.orbit-game .gx-choice-btn:hover { background:#e6f5e7; border-color:#78c7a1; }

@@ -1,6 +1,28 @@
-# Space Vocabulary
+# Lingo Orbit
 
-Learn English vocabulary through a space adventure game, built with Phaser 3, JavaScript, and Vite.
+A bright Vietnamese English-learning website built with JavaScript, Vite, and the existing Phaser mini games.
+
+## Learning website
+
+- `#/learn`: learning paths for General English, TOEIC, and IELTS; each has three sample units and twelve lesson nodes.
+- `#/lesson/:id`: interactive vocabulary questions, typed answers, immediate feedback, results, XP, and sequential lesson unlocking.
+- `#/review`: saved words, mistakes, next-day review, and self-assessed flashcard sessions. A mistake requires two later correct reviews to leave the practice list.
+- `#/dictionary`: English/Vietnamese search (including Vietnamese without accents), track/topic/level filters, pronunciation, examples, bookmarks, and pagination.
+- `#/games`: the existing asteroid, scrambling, matching, exploration, and listening games. Asteroids, scrambling, and listening support the selected word bank; matching and exploration retain their original illustrated vocabulary.
+- `#/profile`: editable display name, independent course progress, seven-day activity, streak, achievements, daily goals, and game audio preferences.
+
+The layout includes desktop side navigation and a mobile bottom navigation bar. Phaser loads only when a game is opened, and its loop and music stop when returning to the website.
+
+### Mock data and future backend
+
+This version works without a backend or sign-in. The original 128 general words are combined with 12 sample TOEIC words and 12 sample IELTS words. Exam tracks are vocabulary practice prototypes, not full exam courses or score assessments.
+
+- `src/platform/data.js` centralizes course and example vocabulary content. Replace this data source with backend course/vocabulary responses later.
+- `src/platform/store.js` centralizes profile, bookmarks, answers, XP, and course progress. Progress persists in localStorage under `lingo_orbit_v1`; this is the boundary for future account persistence.
+- The existing `space_vocabulary_save_v1` game records are preserved. The game adapter in `src/platform/pages/games.js` forwards new word attempts and completed-game activity to the learning website.
+- `src/platform/pages/` contains one module per page; `src/platform/main.js` handles routing, navigation, and the goal picker.
+
+Progress is specific to this browser until backend account synchronization is added. Changing the learning track keeps each track's completed lessons.
 
 ## Features
 
@@ -34,6 +56,7 @@ The production build is generated in `dist/`.
 
 ## Project structure
 
+- `src/platform/`: learning website, shared UI, sample courses, and local progress.
 - `src/scenes/`: arcade game scenes.
 - `src/minigames/`: independent room controllers, vocabulary activities, scenes, and room records.
 - `src/managers/`: vocabulary, scoring, audio, storage, and gameplay systems.

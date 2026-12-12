@@ -1,5 +1,5 @@
 import { state, save, completed, streak } from '../store.js';
-import { tracks, words } from '../data.js';
+import { tracks } from '../data.js';
 import { heading, icon, escapeHtml as esc } from '../ui.js';
 import { StorageManager } from '../../managers/StorageManager.js';
 
