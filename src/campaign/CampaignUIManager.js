@@ -30,6 +30,8 @@ export class CampaignUIManager {
     this.nextLevelId = null;
     this.endingSlides = null;
     this.endingSlideIdx = 0;
+    this._sessionId = 0;
+    this._pendingTimeouts = new Set();
 
     // Active mini-game runtime states
     this.hackerState = null;
@@ -170,7 +172,31 @@ export class CampaignUIManager {
   }
 
   hideAll() {
+    this._sessionId += 1;
+    for (const id of this._pendingTimeouts) window.clearTimeout(id);
+    this._pendingTimeouts.clear();
+    this.hackerState = null;
+    this.connectState = null;
+    this.radioState = null;
+    this.dialogueState = null;
+    this.bossState = null;
+    window.speechSynthesis?.cancel();
     Object.values(this.screens).forEach((el) => el?.classList.add('hidden'));
+  }
+
+  _schedule(callback, delay) {
+    const sessionId = this._sessionId;
+    const id = window.setTimeout(() => {
+      this._pendingTimeouts.delete(id);
+      if (this._sessionId === sessionId) callback();
+    }, delay);
+    this._pendingTimeouts.add(id);
+    return id;
+  }
+
+  _cancelTimeout(id) {
+    window.clearTimeout(id);
+    this._pendingTimeouts.delete(id);
   }
 
   _bindGlobalCampaignButtons() {
@@ -297,9 +323,9 @@ export class CampaignUIManager {
         return;
       }
       const res = guard.handleInput({ inputType: e.inputType || '', domValue: inputEl.value, now: performance.now() });
-      clearTimeout(dummyTimer);
+      this._cancelTimeout(dummyTimer);
       if (res.isDummy) {
-        dummyTimer = window.setTimeout(() => {
+        dummyTimer = this._schedule(() => {
           if (guard.hasPendingDummy()) {
             const c = guard.clearStrayDummy();
             if (c.changed) inputEl.value = c.value;
@@ -429,8 +455,8 @@ export class CampaignUIManager {
     this.events.on('campaign:lockedNotice', ({ levelId, requiredLevelId }) => {
       this.mapNotice.textContent = `🔒 Level 0${levelId} is locked! Complete Level 0${requiredLevelId} first to unlock this location.`;
       this.mapNotice.classList.remove('hidden');
-      clearTimeout(this._noticeTimer);
-      this._noticeTimer = window.setTimeout(() => this.mapNotice.classList.add('hidden'), 3000);
+      this._cancelTimeout(this._noticeTimer);
+      this._noticeTimer = this._schedule(() => this.mapNotice.classList.add('hidden'), 3000);
     });
 
     this.events.on('campaign:openIntro', ({ level, record }) => {
@@ -602,7 +628,7 @@ export class CampaignUIManager {
       });
       this.hkInput.value = built.toLowerCase();
       this.hkTelex.reset(this.hkInput.value);
-      window.setTimeout(() => this.hkInput.focus(), 30);
+      this._schedule(() => this.hkInput.focus(), 30);
     } else {
       // Scrambled English Sentence!
       this.hkModeTag.textContent = 'DECRYPT COMMAND LOG • SENTENCE ORDER';
@@ -697,7 +723,7 @@ export class CampaignUIManager {
       st.pickedIndices = [];
       this.hkInput.value = '';
       this.hkTelex.reset('');
-      window.setTimeout(() => this._renderWordHackerRound(), 650);
+      this._schedule(() => this._renderWordHackerRound(), 650);
     }
   }
 
@@ -814,9 +840,9 @@ export class CampaignUIManager {
         this._renderWordConnection();
         if (st.circuitIdx + 1 < st.circuits.length) {
           this.audio.playWaveClear();
-          window.setTimeout(() => this._loadConnectionCircuit(st.circuitIdx + 1), 650);
+          this._schedule(() => this._loadConnectionCircuit(st.circuitIdx + 1), 650);
         } else {
-          window.setTimeout(() => {
+          this._schedule(() => {
             const timeSec = Math.max(1, Math.round((performance.now() - st.startedAt) / 1000));
             const acc = Math.round((st.correct / Math.max(1, st.correct + st.incorrect)) * 100);
             this.campaign.finishLevel({
@@ -849,7 +875,7 @@ export class CampaignUIManager {
       rightBtn.classList.add('wrong');
       this.cnFeedback.className = 'feedback-line error';
       this.cnFeedback.textContent = 'Short circuit! Those nodes do not match — combo reset.';
-      window.setTimeout(() => {
+      this._schedule(() => {
         rightBtn.classList.remove('wrong');
         this.cnCombo.textContent = 'Combo x1';
       }, 420);
@@ -915,7 +941,7 @@ export class CampaignUIManager {
       this.rdForm.classList.remove('hidden');
       this.rdInput.value = '';
       this.rdTelex.reset('');
-      window.setTimeout(() => this.rdInput.focus(), 40);
+      this._schedule(() => this.rdInput.focus(), 40);
     } else {
       this.rdForm.classList.add('hidden');
       this.rdChoices.classList.remove('hidden');
@@ -946,6 +972,7 @@ export class CampaignUIManager {
 
   _handleRadioAnswer(isCorrect, item) {
     const st = this.radioState;
+    if (!st || st.items[st.index] !== item) return;
     if (isCorrect) {
       st.correct += 1;
       st.score += item.band === 3 ? 180 : 120;
@@ -1074,12 +1101,13 @@ export class CampaignUIManager {
       this.dgTemplate.innerHTML = `<strong>${this._esc(turn.sentenceTemplate)}</strong><br/><small>${this._esc(turn.clueVi)}</small>`;
       this.dgInput.value = '';
       this.dgTelex.reset('');
-      window.setTimeout(() => this.dgInput.focus(), 40);
+      this._schedule(() => this.dgInput.focus(), 40);
     }
   }
 
   _handleDialogueChoice(choice, turn) {
     const st = this.dialogueState;
+    if (!st || st.script[st.index] !== turn) return;
     if (choice.isCorrect) {
       this._advanceDialogue(choice.text, turn);
     } else {
@@ -1147,6 +1175,7 @@ export class CampaignUIManager {
 
   _advanceDialogue(playerReplyText, turn) {
     const st = this.dialogueState;
+    if (!st || st.script[st.index] !== turn) return;
     st.correct += 1;
     st.score += turn.phase === 'choice' ? 120 : 170;
     if (turn.word) {
@@ -1233,7 +1262,7 @@ export class CampaignUIManager {
       this.bsForm.classList.remove('hidden');
       this.bsInput.value = '';
       this.bsTelex.reset('');
-      window.setTimeout(() => this.bsInput.focus(), 40);
+      this._schedule(() => this.bsInput.focus(), 40);
     } else {
       this.bsForm.classList.add('hidden');
       this.bsChoices.classList.remove('hidden');
@@ -1244,15 +1273,25 @@ export class CampaignUIManager {
         btn.type = 'button';
         btn.className = 'gx-choice-btn';
         btn.innerHTML = `<span class="gx-choice-key">${idx + 1}</span><span>${this._esc(c.label)}</span>`;
-        btn.addEventListener('click', () => this._resolveBossAnswer(c.isCorrect));
+        btn.addEventListener('click', () => this._resolveBossAnswer(c.isCorrect, ch));
         this.bsChoices.appendChild(btn);
+      });
+    }
+    this._setBossAnswerLocked(false);
+  }
+
+  _setBossAnswerLocked(locked) {
+    if (this.bossState) this.bossState.answerLocked = locked;
+    for (const container of [this.bsChoices, this.bsForm]) {
+      container.querySelectorAll('button, input').forEach((el) => {
+        el.disabled = locked;
       });
     }
   }
 
   _submitBossTyped() {
     const st = this.bossState;
-    if (!st || !st.current) return;
+    if (!st || st.answerLocked || st.current?.kind !== 'spelling') return;
     const cleaned = normalizeAnswer(stripImeDummyChars(this.bsInput.value));
     const expected = normalizeAnswer(st.current.expectedAnswer);
     const ok =
@@ -1261,10 +1300,11 @@ export class CampaignUIManager {
     this._resolveBossAnswer(ok);
   }
 
-  _resolveBossAnswer(isCorrect) {
+  _resolveBossAnswer(isCorrect, challenge = this.bossState?.current) {
     const st = this.bossState;
-    if (!st) return;
+    if (!st || !challenge || st.current !== challenge || st.answerLocked) return;
     const ch = st.current;
+    this._setBossAnswerLocked(true);
 
     if (isCorrect) {
       st.correct += 1;
@@ -1285,7 +1325,7 @@ export class CampaignUIManager {
         const acc = Math.round((st.correct / Math.max(1, st.correct + st.incorrect)) * 100);
         const snap = { ...st };
         this.bossState = null;
-        window.setTimeout(() => {
+        this._schedule(() => {
           this.campaign.finishLevel({
             level: snap.level,
             victory: true,
@@ -1300,7 +1340,7 @@ export class CampaignUIManager {
           });
         }, 700);
       } else {
-        window.setTimeout(() => this._nextBossRound(), 320);
+        this._schedule(() => this._nextBossRound(), 320);
       }
     } else {
       st.incorrect += 1;
@@ -1321,7 +1361,7 @@ export class CampaignUIManager {
         const acc = Math.round((st.correct / Math.max(1, st.correct + st.incorrect)) * 100);
         const snap = { ...st };
         this.bossState = null;
-        window.setTimeout(() => {
+        this._schedule(() => {
           this.campaign.finishLevel({
             level: snap.level,
             victory: false,
@@ -1335,10 +1375,16 @@ export class CampaignUIManager {
             missedWords: Array.from(snap.missed.values())
           });
         }, 550);
-      } else if (ch.kind === 'spelling') {
-        this.bsInput.value = '';
-        this.bsTelex.reset('');
-        this.bsInput.focus();
+      } else {
+        this._schedule(() => {
+          if (this.bossState !== st) return;
+          this._setBossAnswerLocked(false);
+          if (ch.kind === 'spelling') {
+            this.bsInput.value = '';
+            this.bsTelex.reset('');
+            this.bsInput.focus();
+          }
+        }, 320);
       }
     }
   }
@@ -1402,7 +1448,7 @@ export class CampaignUIManager {
             <div class="gx-vocab-chip ${status}">
               <strong>${this._esc(w.en)}</strong>
               <span>— ${this._esc(w.vi)}</span>
-              <span class="mini-badge ${status === 'missed' ? 'miss-flag' : ''}">${status === 'missed' ? 'Review' : '✓ Mastered'}</span>
+              <span class="mini-badge ${status === 'missed' ? 'miss-flag' : ''}">${status === 'missed' ? 'Review' : ({ mastered: '✓ Mastered', review: 'Review', learning: 'Learning', new: 'New' }[this.storage.getWordLearningStatus(w.id)])}</span>
             </div>`
           )
           .join('')

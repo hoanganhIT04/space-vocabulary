@@ -12,6 +12,7 @@ export class ScoreManager {
     this.asteroidsDestroyed = 0;
     this.correctAnswers = 0;
     this.incorrectAnswers = 0;
+    this.missedAnswers = 0;
     this.bossesDefeated = 0;
     this.sessionMissedWords = new Map();
   }
@@ -84,6 +85,8 @@ export class ScoreManager {
   }
 
   recordMissedByBreach(word, mode = '') {
+    this.missedAnswers += 1;
+    this.combo = 0;
     if (word && word.id) {
       const existing = this.sessionMissedWords.get(word.id) || {
         word,
@@ -97,8 +100,8 @@ export class ScoreManager {
   }
 
   getAccuracy() {
-    const total = this.correctAnswers + this.incorrectAnswers;
-    if (total === 0) return 100;
+    const total = this.correctAnswers + this.incorrectAnswers + this.missedAnswers;
+    if (total === 0) return 0;
     return Math.round((this.correctAnswers / total) * 100);
   }
 
@@ -111,6 +114,7 @@ export class ScoreManager {
       asteroidsDestroyed: this.asteroidsDestroyed,
       correctAnswers: this.correctAnswers,
       incorrectAnswers: this.incorrectAnswers,
+      missedAnswers: this.missedAnswers,
       bossesDefeated: this.bossesDefeated,
       accuracy: this.getAccuracy(),
       missedWords: Array.from(this.sessionMissedWords.values())

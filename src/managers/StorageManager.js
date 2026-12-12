@@ -16,11 +16,14 @@ function createDefaultState() {
     completedLevels: {},
     missedWords: {},
     masteredWords: {},
+    correctWords: {},
+    wordProgress: {},
     encounteredWords: {},
     totalStats: {
       gamesPlayed: 0,
       totalCorrect: 0,
       totalIncorrect: 0,
+      totalMissed: 0,
       totalDestroyed: 0
     }
   };
@@ -44,7 +47,11 @@ export class StorageManager {
         highScores: { ...fallback.highScores, ...(parsed.highScores || {}) },
         completedLevels: { ...(parsed.completedLevels || {}) },
         missedWords: { ...(parsed.missedWords || {}) },
-        masteredWords: { ...(parsed.masteredWords || {}) },
+        // Older saves counted every correct answer as mastery without review dates.
+        // Keep those answer totals, but require dated reviews before claiming mastery.
+        correctWords: { ...(parsed.masteredWords || {}), ...(parsed.correctWords || {}) },
+        masteredWords: parsed.wordProgress ? { ...(parsed.masteredWords || {}) } : {},
+        wordProgress: { ...(parsed.wordProgress || {}) },
         encounteredWords: { ...(parsed.encounteredWords || {}) },
         totalStats: { ...fallback.totalStats, ...(parsed.totalStats || {}) }
       };
@@ -83,15 +90,19 @@ export class StorageManager {
       unlockedCampaignLevel: this.state.unlockedCampaignLevel,
       completedLevels: { ...this.state.completedLevels },
       missedCount: Object.keys(this.state.missedWords).length,
-      masteredCount: Object.keys(this.state.masteredWords).length,
+      masteredCount: Object.keys(this.getMasteredWordsMap()).length,
+      encounteredCount: Object.keys(this.state.encounteredWords).length,
+      learningCount: Object.keys(this.state.encounteredWords)
+        .filter((id) => this.getWordLearningStatus(id) === 'learning').length,
       totalStats: { ...this.state.totalStats }
     };
   }
 
-  recordGameEnd({ mode, score, wave, bossesDefeated, correct, incorrect, destroyed }) {
+  recordGameEnd({ mode, score, wave, bossesDefeated, correct, incorrect, missed = 0, destroyed }) {
     this.state.totalStats.gamesPlayed += 1;
     this.state.totalStats.totalCorrect += correct;
     this.state.totalStats.totalIncorrect += incorrect;
+    this.state.totalStats.totalMissed += missed;
     this.state.totalStats.totalDestroyed += destroyed;
 
     let isNewHighScore = false;
@@ -127,8 +138,16 @@ export class StorageManager {
   recordWordAttempt(wordId, isCorrect) {
     if (!wordId) return;
     this.state.encounteredWords[wordId] = (this.state.encounteredWords[wordId] || 0) + 1;
+    const progress = this.state.wordProgress[wordId] || { correctStreak: 0, correctDays: [] };
+    const now = new Date();
+    const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
+    progress.lastAttemptAt = now.getTime();
     if (isCorrect) {
-      this.state.masteredWords[wordId] = (this.state.masteredWords[wordId] || 0) + 1;
+      this.state.correctWords[wordId] = (this.state.correctWords[wordId] || 0) + 1;
+      progress.correctStreak += 1;
+      if (!progress.correctDays.includes(today)) {
+        progress.correctDays = [...progress.correctDays, today].slice(-3);
+      }
       if (this.state.missedWords[wordId]) {
         this.state.missedWords[wordId].correctSinceMiss =
           (this.state.missedWords[wordId].correctSinceMiss || 0) + 1;
@@ -137,13 +156,20 @@ export class StorageManager {
           delete this.state.missedWords[wordId];
         }
       }
+      if (progress.correctStreak >= 3 && progress.correctDays.length >= 3 && !this.state.missedWords[wordId]) {
+        this.state.masteredWords[wordId] = this.state.correctWords[wordId];
+      }
     } else {
+      progress.correctStreak = 0;
+      progress.correctDays = [];
+      delete this.state.masteredWords[wordId];
       const entry = this.state.missedWords[wordId] || { misses: 0, correctSinceMiss: 0 };
       entry.misses += 1;
       entry.correctSinceMiss = 0;
       entry.lastMissedAt = Date.now();
       this.state.missedWords[wordId] = entry;
     }
+    this.state.wordProgress[wordId] = progress;
     this.save();
   }
 
@@ -152,7 +178,19 @@ export class StorageManager {
   }
 
   getMasteredWordsMap() {
-    return { ...this.state.masteredWords };
+    return Object.fromEntries(Object.entries(this.state.masteredWords)
+      .filter(([id]) => !this.state.missedWords[id]));
+  }
+
+  getCorrectWordsMap() {
+    return { ...this.state.correctWords };
+  }
+
+  getWordLearningStatus(wordId) {
+    if (this.state.missedWords[wordId]) return 'review';
+    if (this.state.masteredWords[wordId]) return 'mastered';
+    if (this.state.encounteredWords[wordId] || this.state.correctWords[wordId]) return 'learning';
+    return 'new';
   }
 
   getEncounteredWordsMap() {
