@@ -6,7 +6,7 @@ import { StorageManager } from '../../managers/StorageManager.js';
 function pools() {
   const legacy = new StorageManager();
   const all = words.filter(w => w.track === state.track);
-  const mistakes = all.filter(w => state.answers[w.id]?.lastCorrect === false || legacy.getMissedWordsMap()[w.id]);
+  const mistakes = all.filter(w => state.answers[w.id]?.lastCorrect === false || state.answers[w.id]?.reviewRemaining > 0 || legacy.getMissedWordsMap()[w.id]);
   const saved = all.filter(w => state.saved.includes(w.id));
   const due = all.filter(w => state.answers[w.id]?.date < today());
   return { all, mistakes, saved, due };

@@ -1,6 +1,6 @@
 import './platform.css';
 import './pages.css';
-import { state, save, completed, streak, today } from './store.js';
+import { state, save, streak, today } from './store.js';
 import { tracks } from './data.js';
 import { icon, mascot, escapeHtml } from './ui.js';
 import { renderLearn, bindLearn } from './pages/learn.js';
@@ -21,6 +21,10 @@ export const app = {
     root.append(box); setTimeout(() => box.remove(), 4000);
   },
   refresh: () => render(),
+  syncStats() {
+    root.querySelector('[title="Chuỗi ngày học"] strong').textContent = streak();
+    root.querySelector('[title="Điểm kinh nghiệm"] strong').textContent = state.xp;
+  },
 };
 function rail() {
   const activity = state.activity[today()] || 0;
@@ -34,6 +38,7 @@ function render() {
   root.innerHTML = `<a class="skip-link" href="#page-content">Đến nội dung chính</a><aside class="sidebar"><a href="#/learn" class="brand"><span class="brand-symbol">o<span>✦</span></span>lingo<span class="brand-orbit">orbit</span></a><div class="brand-caption">HỌC VUI. TIẾN XA.</div><nav aria-label="Điều hướng chính">${nav.map(([id, glyph, title]) => `<a href="#/${id}" class="nav-item ${name === id || (name === 'lesson' && id === 'learn') ? 'active' : ''}" ${name === id ? 'aria-current="page"' : ''}>${icon(glyph)}<span>${title}</span>${id === 'games' ? '<span class="new-dot"></span>' : ''}</a>`).join('')}</nav><div class="sidebar-bottom"><div class="mini-mascot">${mascot()}</div><h3>Nhỏ mà có võ!</h3><p>10 phút hôm nay.<br>Tự tin hơn ngày mai.</p><button class="button soft" data-goal>Chọn mục tiêu ${icon('arrow')}</button></div><button class="account" data-profile><span class="avatar">${escapeHtml(state.name[0]?.toUpperCase() || 'O')}</span><span><strong>${escapeHtml(state.name)}</strong><small>Nhà du hành ngôn ngữ</small></span>${icon('chevron')}</button></aside><div class="workspace"><header class="topbar"><button class="track-switch" data-goal><span>${track.symbol}</span><span>${track.short}</span><span class="down-caret">⌄</span></button><div class="top-stats"><span title="Chuỗi ngày học">${icon('fire')}<strong>${streak()}</strong><span class="stat-unit"> ngày</span></span><span title="Điểm kinh nghiệm">${icon('gem')}<strong>${state.xp}</strong><span class="stat-unit"> XP</span></span><a href="#/profile" class="avatar small" aria-label="Mở hồ sơ">${escapeHtml(state.name[0]?.toUpperCase() || 'O')}</a></div></header><div class="content-grid ${name === 'lesson' ? 'focus-layout' : ''}"><main id="page-content" tabindex="-1">${pages[name].render(route.slice(1), app)}</main>${name === 'lesson' ? '' : rail()}</div></div><div id="modal-host"></div>`;
   root.querySelectorAll('[data-goal]').forEach(b => b.onclick = showGoal);
   root.querySelector('[data-profile]').onclick = () => app.go('profile');
+  root.querySelector('.skip-link').onclick = e => { e.preventDefault(); root.querySelector('main').focus(); };
   pages[name].bind?.(root.querySelector('main'), app, route.slice(1));
   root.querySelector('.workspace').scrollTop = 0;
 }
