@@ -1244,15 +1244,25 @@ export class CampaignUIManager {
         btn.type = 'button';
         btn.className = 'gx-choice-btn';
         btn.innerHTML = `<span class="gx-choice-key">${idx + 1}</span><span>${this._esc(c.label)}</span>`;
-        btn.addEventListener('click', () => this._resolveBossAnswer(c.isCorrect));
+        btn.addEventListener('click', () => this._resolveBossAnswer(c.isCorrect, ch));
         this.bsChoices.appendChild(btn);
+      });
+    }
+    this._setBossAnswerLocked(false);
+  }
+
+  _setBossAnswerLocked(locked) {
+    if (this.bossState) this.bossState.answerLocked = locked;
+    for (const container of [this.bsChoices, this.bsForm]) {
+      container.querySelectorAll('button, input').forEach((el) => {
+        el.disabled = locked;
       });
     }
   }
 
   _submitBossTyped() {
     const st = this.bossState;
-    if (!st || !st.current) return;
+    if (!st || st.answerLocked || st.current?.kind !== 'spelling') return;
     const cleaned = normalizeAnswer(stripImeDummyChars(this.bsInput.value));
     const expected = normalizeAnswer(st.current.expectedAnswer);
     const ok =
@@ -1261,10 +1271,11 @@ export class CampaignUIManager {
     this._resolveBossAnswer(ok);
   }
 
-  _resolveBossAnswer(isCorrect) {
+  _resolveBossAnswer(isCorrect, challenge = this.bossState?.current) {
     const st = this.bossState;
-    if (!st) return;
+    if (!st || !challenge || st.current !== challenge || st.answerLocked) return;
     const ch = st.current;
+    this._setBossAnswerLocked(true);
 
     if (isCorrect) {
       st.correct += 1;
@@ -1335,10 +1346,16 @@ export class CampaignUIManager {
             missedWords: Array.from(snap.missed.values())
           });
         }, 550);
-      } else if (ch.kind === 'spelling') {
-        this.bsInput.value = '';
-        this.bsTelex.reset('');
-        this.bsInput.focus();
+      } else {
+        window.setTimeout(() => {
+          if (this.bossState !== st) return;
+          this._setBossAnswerLocked(false);
+          if (ch.kind === 'spelling') {
+            this.bsInput.value = '';
+            this.bsTelex.reset('');
+            this.bsInput.focus();
+          }
+        }, 320);
       }
     }
   }
