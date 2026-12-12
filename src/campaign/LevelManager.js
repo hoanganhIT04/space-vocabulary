@@ -244,18 +244,19 @@ export class LevelManager {
 
     const band3 = words.slice(6, 8).map((w) => {
       const regex = new RegExp(`\\b${w.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(s|es|ed|ing)?\\b`, 'i');
-      const blanked = regex.test(w.example)
-        ? w.example.replace(regex, '______')
-        : `I heard the word ______ on the radio.`;
+      const match = w.example.match(regex);
+      const expectedAnswer = match ? match[0] : w.en;
+      const speakText = match ? w.example : `I heard the word ${w.en} on the radio.`;
+      const blanked = speakText.replace(regex, '______');
       return {
         band: 3,
         bandLabel: 'BAND 3 • LISTEN & FILL MISSING WORD',
         kind: 'gap_fill',
         word: w,
-        speakText: w.example,
+        speakText,
         prompt: blanked,
         clueVi: `Nghe và gõ từ còn thiếu (${w.vi})`,
-        expectedAnswer: w.en
+        expectedAnswer
       };
     });
 
