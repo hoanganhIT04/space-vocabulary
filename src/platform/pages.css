@@ -76,3 +76,36 @@
 #platform .completion-emoji { font-size:65px; display:block; }
 #platform .flashcard-modal .success-note { margin:23px 0; }
 @media(max-width:760px) { #platform .review-hero { padding:23px 20px; } #platform .review-hero h2 { font-size:23px; } #platform .review-plant { font-size:65px; } #platform .word-topic { display:none; } #platform .word-row .icon-button { margin-left:auto; } }
+#platform .dictionary-search { border:2px solid #cfe7d9; border-radius:14px; background:#fff; display:flex; align-items:center; gap:13px; padding:15px 17px; box-shadow:0 3px 0 #eef4e9; }
+#platform .dictionary-search>.icon { color:#71ac91; }
+#platform .dictionary-search input { border:0; outline:none; color:var(--ink); background:none; width:100%; min-width:0; font-size:13px; }
+#platform .dictionary-search input::placeholder { color:#a5b3a8; }
+#platform .dictionary-search>span { font-size:9px; color:#9ead9f; white-space:nowrap; font-weight:900; }
+#platform .dictionary-tools { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:10px; margin:20px 0; }
+#platform .dictionary-tools label>span { display:block; font-size:10px; font-weight:900; color:var(--muted); margin:0 0 6px 3px; }
+#platform .dictionary-tools .field { font-size:11px; padding:9px; }
+#platform .dictionary-summary { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:11px; color:var(--muted); margin:25px 0 15px; }
+#platform .saved-toggle { display:flex; align-items:center; gap:6px; font-weight:800; white-space:nowrap; }
+#platform input[type=checkbox] { accent-color:var(--teal); }
+#platform .dictionary-cards { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+#platform .dictionary-card { background:#fff; border:1.5px solid var(--line); border-radius:17px; padding:18px; }
+#platform .word-card-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+#platform .tag { padding:4px 8px; border-radius:6px; background:#eaf7ed; color:#64a47b; font-size:9px; font-weight:900; }
+#platform .tag.toeic { background:#edf5fc; color:#639fc7; }
+#platform .tag.ielts { background:#f2eefb; color:#9c80c7; }
+#platform .bookmark { width:29px; height:29px; border:0; background:transparent; color:#b8c5ba; }
+#platform .bookmark .icon { width:18px; height:18px; }
+#platform .bookmark.is-saved { background:#fff4d6; color:#daab43; }
+#platform .bookmark.is-saved .icon { fill:#fce3a1; }
+#platform .word-card-title { display:flex; align-items:center; gap:9px; margin-top:10px; }
+#platform .word-card-title h2 { overflow-wrap:anywhere; font-size:22px; }
+#platform .pronounce { border:0; background:transparent; color:#1aaa90; padding:4px; }
+#platform .pronounce .icon { width:18px; height:18px; }
+#platform .phonetic { font-size:10px; color:#a0ada2; display:block; margin-top:3px; }
+#platform .dictionary-card .word-meaning { color:var(--ink); font-size:13px; font-weight:800; margin:13px 0; }
+#platform .word-example { background:#f7f9f2; border-radius:8px; padding:10px; font-size:11px; line-height:1.8; color:#8f9d8b; min-height:72px; }
+#platform .topic-label { font-size:9px; color:#a3afa1; display:block; margin-top:13px; }
+#platform .pagination { display:flex; justify-content:space-between; align-items:center; margin:22px 0; gap:10px; }
+#platform .pagination>span { font-size:11px; color:var(--muted); }
+#platform .pagination .button { font-size:11px; padding:8px 12px; min-height:36px; }
+@media(max-width:480px) { #platform .dictionary-cards { gap:10px; } #platform .dictionary-card { padding:13px; } #platform .word-card-title h2 { font-size:19px; } #platform .dictionary-search>span { display:none; } #platform .dictionary-tools { grid-template-columns:1fr 1fr; } #platform .dictionary-tools>label:first-child { grid-column:1/-1; } #platform .word-example { min-height:95px; padding:8px; font-size:10px; } }
