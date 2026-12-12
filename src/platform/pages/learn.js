@@ -2,6 +2,7 @@ import { state, completed } from '../store.js';
 import { tracks, lessonNames } from '../data.js';
 import { icon, mascot } from '../ui.js';
 import { renderCalendar, bindCalendar, renderDailyGoal } from '../calendar.js';
+import { connectLessonNodes } from '../lessonPath.js';
 
 export function renderLearn() {
   const track = tracks[state.track], done = completed();
@@ -19,7 +20,7 @@ export function renderLearn() {
   <div class="learning-path">${track.units.map((unit, u) => {
     const unitDone = done.filter(id => Math.floor(id / 4) === u).length;
     return `<section class="path-unit ${u === currentUnit ? 'active-unit' : ''}"><div class="unit-title"><span>CHẶNG ${String(u + 1).padStart(2, '0')}</span><h3>${unit}</h3><p>${unitDone}/4 bài hoàn thành</p></div>
-    <div class="path-nodes">${lessonNames.map((name, n) => {
+    <div class="path-nodes"><svg class="lesson-connector" aria-hidden="true" focusable="false"><path /></svg>${lessonNames.map((name, n) => {
       const id = u * 4 + n, isDone = done.includes(id), locked = id > 0 && !done.includes(id - 1), current = !isDone && !locked;
       return `<div class="path-stop stop-${n} ${current ? 'current' : ''}">${current ? '<span class="start-bubble">TIẾP TỤC NÀO!</span>' : ''}<button class="lesson-node ${isDone ? 'done' : ''} ${locked ? 'locked' : ''}" data-lesson="${id}" ${locked ? 'disabled' : ''} aria-label="Chặng ${u + 1}: ${name}${locked ? ' — Chưa mở khóa' : ''}">${icon(isDone ? 'check' : locked ? 'lock' : n === 3 ? 'flag' : ['star','book','bolt'][n])}</button><span class="node-caption">${name}</span></div>`;
     }).join('')}<span class="path-decoration">${icon(['seedling','leaf','rocket'][u])}</span></div></section>`;
@@ -33,4 +34,5 @@ export function bindLearn(root, app) {
   };
   root.querySelectorAll('[data-lesson]').forEach(b => b.onclick = () => app.go(`lesson/${b.dataset.lesson}`));
   bindCalendar(root.querySelector('#streak-calendar-host'));
+  return connectLessonNodes(root);
 }

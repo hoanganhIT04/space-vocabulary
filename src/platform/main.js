@@ -14,6 +14,7 @@ import { renderGames, bindGames } from './pages/games.js';
 import { renderProfile, bindProfile } from './pages/profile.js';
 
 const root = document.getElementById('platform');
+let disposePage = () => {};
 const pages = { learn: { render: renderLearn, bind: bindLearn }, lesson: { render: renderLesson, bind: bindLesson }, review: { render: renderReview, bind: bindReview }, dictionary: { render: renderDictionary, bind: bindDictionary }, games: { render: renderGames, bind: bindGames }, profile: { render: renderProfile, bind: bindProfile } };
 const nav = [['learn', 'path', 'Lộ trình học'], ['review', 'review', 'Ôn tập'], ['dictionary', 'book', 'Tra từ vựng'], ['games', 'game', 'Mini game']];
 export const app = {
@@ -30,6 +31,8 @@ export const app = {
   },
 };
 function render() {
+  disposePage();
+  disposePage = () => {};
   closeSelects();
   const route = (location.hash.slice(2) || 'learn').split('/');
   const name = pages[route[0]] ? route[0] : 'learn';
@@ -48,7 +51,7 @@ function render() {
   root.querySelectorAll('[data-goal]').forEach(b => b.onclick = showGoal);
   root.querySelector('[data-profile]').onclick = () => app.go('profile');
   root.querySelector('.skip-link').onclick = e => { e.preventDefault(); root.querySelector('main').focus(); };
-  pages[name].bind?.(root.querySelector('main'), app, route.slice(1));
+  disposePage = pages[name].bind?.(root.querySelector('main'), app, route.slice(1)) || (() => {});
   enhanceSelects(root);
   root.querySelector('.workspace').scrollTop = 0;
 }

@@ -147,7 +147,9 @@
 #platform .unit-title h3 { margin:5px 0; font-size:18px; }
 #platform .unit-title p { font-size:10px; color:#99aa91; }
 #platform .path-nodes { display:block; max-width:360px; margin:0 auto; padding:18px 0 10px; }
-#platform .path-nodes:before { top:42px; bottom:64px; left:50%; right:auto; width:0; height:auto; border-top:0; border-left:4px dashed #dfebd7; }
+#platform .path-nodes:before { content:none; }
+#platform .lesson-connector { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+#platform .lesson-connector path { fill:none; stroke:#dfebd7; stroke-width:4px; stroke-dasharray:5 9; stroke-linecap:round; }
 #platform .path-stop { width:170px; margin:0 auto 25px; }
 #platform .path-stop.stop-0 { transform:translateX(-4px); }
 #platform .path-stop.stop-1 { transform:translateX(-65px); }
