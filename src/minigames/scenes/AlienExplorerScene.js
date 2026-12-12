@@ -1,9 +1,10 @@
+import { buildExplorerZones, explorerResult, nearbyQuestItem } from '../ExplorerGame.js';
 import Phaser from 'phaser';
 import { TextureGenerator } from '../../managers/TextureGenerator.js';
-import { CampaignTextures } from '../CampaignTextures.js';
+import { MiniGameTextures } from '../MiniGameTextures.js';
 
 /**
- * LEVEL 03: ALIEN EXPLORER — Unknown Alien Planet (Playable 2D Top-Down Exploration!)
+ * MINI-GAME: ALIEN EXPLORER — Unknown Alien Planet (Playable 2D Top-Down Exploration!)
  *
  * Player walks an Explorer Astronaut around a 2-zone alien terrain (Emerald Valley & Crystal Canyon),
  * receives English quests from Alien NPCs ("Find the apple!"), avoids decoy objects,
@@ -15,21 +16,21 @@ export class AlienExplorerScene extends Phaser.Scene {
   }
 
   init(data = {}) {
-    this.level = data.level;
+    this.session = data.session;
   }
 
   create() {
     TextureGenerator.generateAll(this);
-    CampaignTextures.generateAll(this);
+    MiniGameTextures.generateAll(this);
 
     this.storage = this.registry.get('storage');
     this.audio = this.registry.get('audio');
     this.eventBus = this.registry.get('events');
-    this.campaign = this.registry.get('campaign');
+    this.miniGames = this.registry.get('miniGames');
 
     this.cameras.main.setBackgroundColor('#051a14');
 
-    this.zones = this.campaign.levels.buildAlienExplorerZones();
+    this.zones = buildExplorerZones(this.registry.get('vocab'));
     this.currentZoneIdx = 0; // 0 = Emerald Valley, 1 = Crystal Canyon
     this.currentQuestIdx = 0;
     this.zone2Unlocked = false;
@@ -324,6 +325,7 @@ export class AlienExplorerScene extends Phaser.Scene {
     if (item.word.id === quest.word.id) {
       // CORRECT OBJECT FOUND!
       item.collected = true;
+      this.walkTarget = null;
       this.correctCount += 1;
       this.score += 150;
       this.learnedWords.set(item.word.id, item.word);
@@ -382,34 +384,21 @@ export class AlienExplorerScene extends Phaser.Scene {
     });
     if (this.bonusCrystal) this.bonusCrystal.setAlpha(1);
 
-    this.eventBus.emit('campaign:explorer:toast', '🔓 Crystal Canyon unlocked! Meet Botanist Lyra & find 3 more items!');
+    this.eventBus.emit('minigame:explorer:toast', '🔓 Crystal Canyon unlocked! Meet Botanist Lyra & find 3 more items!');
   }
 
   _finishExplorerLevel() {
+    if (this.isEnded) return;
     this.isEnded = true;
-    const timeSec = Math.max(1, Math.round((performance.now() - this.startedAt) / 1000));
-    const total = this.correctCount + this.incorrectCount;
-    const accuracy = total === 0 ? 100 : Math.round((this.correctCount / total) * 100);
-
-    this.campaign.finishLevel({
-      level: this.level,
-      victory: true,
-      score: this.score + (this.bonusCrystalCollected ? 200 : 0),
-      accuracy,
-      timeSec,
-      optionalMet: this.bonusCrystalCollected,
-      correctCount: this.correctCount,
-      incorrectCount: this.incorrectCount,
-      learnedWords: Array.from(this.learnedWords.values()),
-      missedWords: Array.from(this.missedWords.values())
-    });
+    this.miniGames.finishGame(explorerResult(this));
   }
 
   _emitExplorerState(feedback = '') {
     const zone = this.zones[this.currentZoneIdx];
     const quest = this._getCurrentQuest();
     const totalCompleted = this.currentZoneIdx * 3 + this.currentQuestIdx;
-    this.eventBus.emit('campaign:explorer:state', {
+    this.eventBus.emit('minigame:explorer:state', {
+      sessionId: this.session.id,
       zoneName: zone?.name || '',
       npcName: zone?.npcName || '',
       questText: quest ? quest.questText : 'All quests complete!',
@@ -461,15 +450,11 @@ export class AlienExplorerScene extends Phaser.Scene {
     this.player.x = Phaser.Math.Clamp(this.player.x, area.left + 22, maxRight);
     this.player.y = Phaser.Math.Clamp(this.player.y, area.top + 36, area.bottom - 22);
 
-    // Proximity collection when walking directly onto a world object
-    for (const item of this.worldObjects) {
-      if (item.collected) continue;
-      if (item.zoneId === 2 && !this.zone2Unlocked) continue;
-      const dist = Phaser.Math.Distance.Between(this.player.x, this.player.y, item.container.x, item.container.y);
-      if (dist < 42) {
-        this._interactWithItem(item);
-        if (this.isEnded) return;
-      }
+    // Walking past a decoy is not an answer. Wrong attempts require clicking it.
+    const nearby = nearbyQuestItem(this.worldObjects, this._getCurrentQuest(), this.player, this.zone2Unlocked);
+    if (nearby) {
+      this._interactWithItem(nearby);
+      if (this.isEnded) return;
     }
 
     // Check optional Bonus Star Crystal in Zone 2

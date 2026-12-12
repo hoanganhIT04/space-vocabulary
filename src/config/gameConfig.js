@@ -1,5 +1,4 @@
 export const GAME_MODES = {
-  CAMPAIGN: 'campaign',
   ENDLESS: 'endless',
   PRACTICE: 'practice',
   BOSS_RUSH: 'boss_rush'
@@ -162,89 +161,6 @@ export const DIFFICULTY_PRESETS = {
     allowedDifficulties: ['A2', 'B1', 'B2']
   }
 };
-
-export const CAMPAIGN_LEVELS = [
-  {
-    id: 1,
-    name: 'Sector 1: Orbit Cadets',
-    description: 'Warm up with slow A1 vocabulary asteroids.',
-    targetScore: 100,
-    targetDestroys: 8,
-    startWave: 1,
-    difficulties: ['A1'],
-    topics: ['Animals', 'Food', 'Daily Life'],
-    hasBoss: false,
-    speedScale: 0.85,
-    maxConcurrent: 2
-  },
-  {
-    id: 2,
-    name: 'Sector 2: Nebula Drift',
-    description: 'Faster asteroids & broader everyday words.',
-    targetScore: 220,
-    targetDestroys: 12,
-    startWave: 2,
-    difficulties: ['A1', 'A2'],
-    topics: ['Travel', 'Nature', 'Food', 'Daily Life'],
-    hasBoss: false,
-    speedScale: 0.95,
-    maxConcurrent: 3
-  },
-  {
-    id: 3,
-    name: 'Sector 3: Meteor Swarm',
-    description: 'More simultaneous threats & Fast asteroids appear.',
-    targetScore: 360,
-    targetDestroys: 15,
-    startWave: 3,
-    difficulties: ['A1', 'A2'],
-    topics: ['ALL'],
-    hasBoss: false,
-    speedScale: 1.02,
-    maxConcurrent: 4
-  },
-  {
-    id: 4,
-    name: 'Sector 4: Iron Belt',
-    description: 'Medium B1 vocabulary & Armored asteroids arrive.',
-    targetScore: 520,
-    targetDestroys: 16,
-    startWave: 4,
-    difficulties: ['A2', 'B1'],
-    topics: ['Technology', 'Education', 'Health', 'Travel'],
-    hasBoss: false,
-    speedScale: 1.06,
-    maxConcurrent: 4
-  },
-  {
-    id: 5,
-    name: 'Sector 5: Golden Dreadnought',
-    description: 'Golden asteroids and your first Boss Asteroid!',
-    targetScore: 700,
-    targetDestroys: 14,
-    startWave: 5,
-    difficulties: ['A2', 'B1', 'B2'],
-    topics: ['ALL'],
-    hasBoss: true,
-    bossHp: 4,
-    speedScale: 1.1,
-    maxConcurrent: 4
-  },
-  {
-    id: 6,
-    name: 'Sector 6: Singularity Core',
-    description: 'Advanced B1–B2 challenge culminating in an Overlord Boss.',
-    targetScore: 950,
-    targetDestroys: 18,
-    startWave: 6,
-    difficulties: ['B1', 'B2'],
-    topics: ['ALL'],
-    hasBoss: true,
-    bossHp: 6,
-    speedScale: 1.15,
-    maxConcurrent: 5
-  }
-];
 
 export const DEFAULT_SETTINGS = {
   sfxEnabled: true,

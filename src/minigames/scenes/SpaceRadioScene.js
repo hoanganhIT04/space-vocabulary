@@ -1,9 +1,9 @@
 import Phaser from 'phaser';
 import { TextureGenerator } from '../../managers/TextureGenerator.js';
-import { CampaignTextures } from '../CampaignTextures.js';
+import { MiniGameTextures } from '../MiniGameTextures.js';
 
 /**
- * LEVEL 04: SPACE RADIO — Communication Satellite Phaser Scene.
+ * MINI-GAME: SPACE RADIO — Communication Satellite Phaser Scene.
  * Displays an orbiting satellite dish with pulsing radio rings & live equalizer bars during audio playback.
  */
 export class SpaceRadioScene extends Phaser.Scene {
@@ -20,7 +20,7 @@ export class SpaceRadioScene extends Phaser.Scene {
 
   create() {
     TextureGenerator.generateAll(this);
-    CampaignTextures.generateAll(this);
+    MiniGameTextures.generateAll(this);
 
     this.eventBus = this.registry.get('events');
     this.cameras.main.setBackgroundColor('#100720');
@@ -62,9 +62,9 @@ export class SpaceRadioScene extends Phaser.Scene {
       });
     };
 
-    this.eventBus.on('campaign:radio:pulse', this._onPulse);
+    this.eventBus.on('minigame:radio:pulse', this._onPulse);
     this.events.once('shutdown', () => {
-      this.eventBus.off('campaign:radio:pulse', this._onPulse);
+      this.eventBus.off('minigame:radio:pulse', this._onPulse);
     });
   }
 

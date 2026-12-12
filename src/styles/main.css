@@ -193,6 +193,23 @@ body,
   gap: 10px;
 }
 
+.mini-hub-card { max-width: 1040px; width: 100%; overflow-y: auto; flex-shrink: 0; }
+#screen-mini-room .arcade-card, #screen-mini-result .arcade-card { overflow-y: auto; }
+.mini-game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0; }
+.room-card { --room-accent: #38bdf8; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px; border: 1px solid var(--room-accent); border-radius: 16px; color: #e2e8f0; background: #10182bcc; text-align: left; font: inherit; cursor: pointer; transition: transform .15s, background .15s; }
+.room-card:hover { transform: translateY(-3px); background: #1b2740; }
+.room-card:focus-visible { outline: 3px solid #f8fafc; outline-offset: 3px; }
+.room-icon { font-size: 30px; }
+.room-card strong { font-size: 18px; color: var(--room-accent); }
+.room-card-description { font-size: 13px; line-height: 1.6; color: #b6c4d9; flex: 1; }
+.room-card-link { color: var(--room-accent); font-size: 12px; font-weight: 700; margin-top: 6px; }
+.room-instructions { margin: 20px 0; padding: 18px; background: #0f172ab3; border: 1px solid #334155; border-radius: 12px; line-height: 1.8; }
+.room-instructions h3 { margin: 0 0 8px; }
+.room-summary { color: #67e8f9; margin: 16px 0; line-height: 1.6; }
+.hub-tools { margin-top: 14px; }
+@media (max-width: 760px) { .mini-game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .mini-game-grid { grid-template-columns: 1fr; } .room-card { padding: 16px; } }
+
 .stat-chip {
   background: rgba(15, 23, 42, 0.72);
   border: 1px solid rgba(148, 163, 184, 0.22);
@@ -332,7 +349,7 @@ kbd {
   color: var(--cyan);
 }
 
-/* ==================== MODE SELECTION & CAMPAIGN ==================== */
+/* ==================== ASTEROID ROOM MODES ==================== */
 .modes-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -379,75 +396,6 @@ kbd {
   padding: 6px 10px;
   background: rgba(0, 240, 255, 0.08);
   border-radius: 8px;
-}
-
-.campaign-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-  gap: 12px;
-  overflow-y: auto;
-  padding-right: 4px;
-}
-
-.level-card {
-  background: rgba(15, 23, 42, 0.8);
-  border: 1.5px solid rgba(56, 189, 248, 0.3);
-  border-radius: 14px;
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.level-card.locked {
-  opacity: 0.52;
-  border-color: rgba(148, 163, 184, 0.2);
-}
-
-.level-card.completed {
-  border-color: rgba(52, 211, 153, 0.55);
-}
-
-.level-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.level-tag {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.18);
-  color: var(--cyan);
-}
-
-.level-tag.done {
-  background: rgba(52, 211, 153, 0.2);
-  color: var(--emerald);
-}
-
-.level-tag.lock {
-  background: rgba(148, 163, 184, 0.2);
-  color: var(--text-muted);
-}
-
-.level-card h4 {
-  font-size: 15px;
-}
-
-.level-card p {
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.4;
-  flex: 1;
-}
-
-.level-req {
-  font-size: 12px;
-  color: #cbd5e1;
 }
 
 /* ==================== FORMS & SETTINGS ==================== */
@@ -1350,297 +1298,7 @@ kbd {
   }
 }
 
-/* ==================== GALAXY RACING CAMPAIGN UI ==================== */
-.gx-map-card {
-  max-width: 980px;
-  height: 90vh;
-}
-
-.gx-map-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-.gx-map-notice {
-  background: rgba(225, 29, 72, 0.22);
-  border: 1.5px solid rgba(251, 113, 133, 0.65);
-  color: #fecdd3;
-  border-radius: 12px;
-  padding: 9px 14px;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.gx-chapters-list {
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-right: 4px;
-}
-
-.gx-chapter-card {
-  background: rgba(15, 23, 42, 0.84);
-  border: 1.5px solid color-mix(in srgb, var(--ch-accent, #38bdf8) 55%, transparent);
-  border-radius: 16px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
-.gx-chapter-card.locked {
-  opacity: 0.62;
-  filter: saturate(0.45);
-}
-
-.gx-ch-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.gx-ch-planet {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  max-width: 680px;
-}
-
-.gx-planet-orb {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--ch-accent) 45%, #fff), #0f172a);
-  border: 2px solid var(--ch-accent);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--ch-accent) 45%, transparent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  flex-shrink: 0;
-}
-
-.gx-ch-kicker {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--ch-accent);
-}
-
-.gx-ch-planet h3 {
-  font-size: 17px;
-  margin-top: 2px;
-}
-
-.gx-ch-theme {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 4px;
-  line-height: 1.4;
-}
-
-.gx-ch-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-}
-
-.gx-ch-stars {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--gold);
-}
-
-.gx-ch-status {
-  font-size: 11px;
-  color: #cbd5e1;
-  background: rgba(255, 255, 255, 0.08);
-  padding: 2px 9px;
-  border-radius: 999px;
-}
-
-.gx-nodes-track {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 4px 2px;
-}
-
-.gx-node-connector {
-  flex: 1;
-  min-width: 14px;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(148, 163, 184, 0.28);
-}
-
-.gx-node-connector.active {
-  background: var(--ch-accent);
-  box-shadow: 0 0 10px var(--ch-accent);
-}
-
-.gx-level-node {
-  min-width: 128px;
-  flex: 1.2;
-  background: rgba(9, 13, 31, 0.92);
-  border: 1.5px solid rgba(148, 163, 184, 0.3);
-  border-radius: 13px;
-  padding: 10px 8px;
-  color: #fff;
-  font-family: var(--font-ui);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.gx-level-node:hover {
-  transform: translateY(-2px);
-}
-
-.gx-level-node.state-available,
-.gx-level-node.state-in_progress {
-  border-color: var(--cyan);
-  box-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
-}
-
-.gx-level-node.state-completed {
-  border-color: var(--ch-accent);
-  background: rgba(15, 23, 42, 0.95);
-}
-
-.gx-level-node.state-locked {
-  opacity: 0.48;
-  cursor: not-allowed;
-}
-
-.gx-level-node.is-boss {
-  border-width: 2px;
-}
-
-.gx-node-num {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ch-accent);
-}
-
-.gx-node-name {
-  font-size: 12px;
-  font-weight: 600;
-  text-align: center;
-  line-height: 1.25;
-}
-
-.gx-node-stars {
-  color: var(--gold);
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-
-.gx-node-tag {
-  font-size: 10px;
-  font-weight: 700;
-  background: var(--cyan);
-  color: #082f49;
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-
-.gx-node-lock {
-  font-size: 12px;
-}
-
-.gx-chapter-bridge {
-  text-align: center;
-  font-size: 14px;
-  color: rgba(148, 163, 184, 0.35);
-  line-height: 1;
-}
-
-.gx-chapter-bridge.active {
-  color: var(--cyan);
-  text-shadow: 0 0 10px var(--cyan);
-}
-
-/* Intro Screen */
-.gx-intro-story {
-  font-size: 14px;
-  line-height: 1.5;
-  color: #e2e8f0;
-}
-
-.gx-transmission-box {
-  background: rgba(8, 47, 73, 0.52);
-  border: 1.5px solid rgba(56, 189, 248, 0.45);
-  border-radius: 13px;
-  padding: 12px 14px;
-}
-
-.gx-trans-speaker {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--cyan);
-  margin-bottom: 4px;
-}
-
-.gx-trans-text {
-  font-size: 13px;
-  font-style: italic;
-  color: #f1f5f9;
-  line-height: 1.45;
-}
-
-.gx-intro-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.gx-meta-item {
-  background: rgba(15, 23, 42, 0.78);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  border-radius: 11px;
-  padding: 9px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.gx-meta-item.gx-meta-full {
-  grid-column: 1 / -1;
-}
-
-.gx-meta-item span {
-  font-size: 10px;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.gx-meta-item strong {
-  font-size: 13px;
-  color: #fff;
-}
-
-.gx-intro-best {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--gold);
-  text-align: center;
-}
-
+/* Shared mini-game HUD */
 /* Galaxy Gameplay HUD & Bars */
 .gx-bar-pill {
   gap: 8px;
@@ -1999,154 +1657,7 @@ kbd {
   border-color: rgba(251, 113, 133, 0.55);
 }
 
-/* ==================== 6-LEVEL CAMPAIGN MAP & MINI-GAMES ==================== */
-.c6-map-card {
-  max-width: 1020px;
-  max-height: 92vh;
-}
-
-.c6-map-nodes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  justify-content: center;
-  gap: 10px;
-  overflow-y: auto;
-  padding: 6px 2px;
-}
-
-.c6-loc-card {
-  flex: 1 1 265px;
-  max-width: 300px;
-  text-align: left;
-  background: rgba(15, 23, 42, 0.88);
-  border: 2px solid color-mix(in srgb, var(--loc-accent, #38bdf8) 55%, transparent);
-  border-radius: 16px;
-  padding: 15px;
-  color: #fff;
-  font-family: var(--font-ui);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-}
-
-.c6-loc-card:hover {
-  transform: translateY(-3px);
-}
-
-.c6-loc-card.state-available {
-  border-color: var(--loc-accent);
-  box-shadow: 0 0 22px color-mix(in srgb, var(--loc-accent) 45%, transparent);
-}
-
-.c6-loc-card.state-locked {
-  opacity: 0.52;
-  filter: saturate(0.4);
-  cursor: not-allowed;
-}
-
-.c6-loc-top {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.c6-loc-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--loc-accent) 45%, #fff), #0f172a);
-  border: 2px solid var(--loc-accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  flex-shrink: 0;
-}
-
-.c6-loc-code {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--loc-accent);
-}
-
-.c6-loc-top h3 {
-  font-size: 16px;
-  margin-top: 2px;
-}
-
-.c6-loc-place {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.c6-loc-focus {
-  font-size: 12px;
-  color: #cbd5e1;
-  line-height: 1.4;
-  flex: 1;
-}
-
-.c6-loc-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(148, 163, 184, 0.18);
-}
-
-.c6-stars {
-  color: var(--gold);
-  font-size: 15px;
-  letter-spacing: 2px;
-}
-
-.c6-badge {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-}
-
-.c6-badge.play {
-  background: var(--cyan);
-  color: #082f49;
-}
-
-.c6-badge.done {
-  background: rgba(52, 211, 153, 0.2);
-  color: var(--emerald);
-}
-
-.c6-badge.lock {
-  background: rgba(148, 163, 184, 0.2);
-  color: var(--text-muted);
-}
-
-.c6-path-step {
-  display: flex;
-  align-items: center;
-  font-size: 18px;
-  color: rgba(148, 163, 184, 0.28);
-}
-
-.c6-path-step.unlocked {
-  color: var(--cyan);
-  text-shadow: 0 0 10px var(--cyan);
-}
-
-.mg-head-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-/* LEVEL 01: Word Hacker */
+/* Word Hacker */
 .mg-terminal-card {
   max-width: 680px;
   border-color: rgba(56, 189, 248, 0.55);
@@ -2266,8 +1777,8 @@ kbd {
   gap: 10px;
 }
 
-/* LEVEL 02: Word Connection */
-.c6-connect-card {
+/* Word Connection */
+.mini-connect-card {
   max-width: 820px;
   border-color: rgba(250, 204, 21, 0.5);
 }
@@ -2342,7 +1853,7 @@ kbd {
   font-size: 28px;
 }
 
-/* LEVEL 03: Alien Explorer HUD */
+/* Alien Explorer HUD */
 .ex-quest-pill {
   border-color: rgba(52, 211, 153, 0.65);
   background: rgba(2, 44, 34, 0.88);
@@ -2370,8 +1881,8 @@ kbd {
   text-align: center;
 }
 
-/* LEVEL 04: Space Radio */
-.c6-radio-card {
+/* Space Radio */
+.mini-radio-card {
   max-width: 680px;
   margin-top: 90px;
   border-color: rgba(168, 85, 247, 0.55);
@@ -2391,105 +1902,7 @@ kbd {
   gap: 8px;
 }
 
-/* LEVEL 05: Space Dialogue */
-.c6-dialogue-card {
-  max-width: 780px;
-  margin-top: 86px;
-  border-color: rgba(251, 146, 60, 0.55);
-}
-
-.dg-chat-log {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-height: 220px;
-  overflow-y: auto;
-}
-
-.dg-bubble {
-  padding: 10px 14px;
-  border-radius: 13px;
-  max-width: 88%;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.dg-bubble.npc {
-  align-self: flex-start;
-  background: rgba(15, 23, 42, 0.92);
-  border: 1.5px solid rgba(56, 189, 248, 0.45);
-}
-
-.dg-bubble.player {
-  align-self: flex-end;
-  background: rgba(6, 78, 59, 0.65);
-  border: 1.5px solid rgba(52, 211, 153, 0.55);
-}
-
-.dg-who {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--cyan);
-  margin-bottom: 3px;
-}
-
-.dg-choices {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.dg-choice-btn {
-  text-align: left;
-  padding: 12px 15px;
-  border-radius: 12px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1.5px solid rgba(251, 146, 60, 0.45);
-  color: #fff;
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.dg-choice-btn:hover {
-  border-color: var(--cyan);
-  background: rgba(8, 47, 73, 0.85);
-}
-
-.dg-explain {
-  background: rgba(136, 19, 55, 0.35);
-  border: 1.5px solid rgba(251, 113, 133, 0.6);
-  border-radius: 11px;
-  padding: 10px 13px;
-  font-size: 13px;
-  color: #fecdd3;
-}
-
-.dg-arrange-preview {
-  background: rgba(15, 23, 42, 0.9);
-  border: 1.5px dashed rgba(251, 146, 60, 0.55);
-  border-radius: 11px;
-  padding: 11px 14px;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 700;
-  color: #fde68a;
-  margin-bottom: 10px;
-}
-
-.dg-typed-template {
-  text-align: center;
-  font-size: 15px;
-  color: #f8fafc;
-  margin-bottom: 10px;
-}
-
 @media (max-width: 680px) {
-  .c6-path-step {
-    display: none;
-  }
   .cn-board {
     gap: 24px;
   }

@@ -83,3 +83,19 @@ test('reset removes learning history while keeping settings', (t) => {
   assert.equal(storage.getWordLearningStatus('cat'), 'new');
   assert.equal(storage.getSettings().difficulty, 'hard');
 });
+
+test('mini-game scores and play counts persist independently for each room', (t) => {
+  const storage = storageHarness(t);
+  const result = { score: 120, accuracy: 80, timeSec: 30, correctCount: 4, incorrectCount: 1 };
+  storage.recordMiniGameEnd({ ...result, gameId: 'scramble' });
+  storage.recordMiniGameEnd({ ...result, score: 90, gameId: 'scramble' });
+  storage.recordMiniGameEnd({ ...result, score: 600, gameId: 'pairs' });
+  const reloaded = new StorageManager();
+  assert.equal(reloaded.getMiniGameRecord('scramble').bestScore, 120);
+  assert.equal(reloaded.getMiniGameRecord('scramble').plays, 2);
+  assert.equal(reloaded.getMiniGameRecord('pairs').bestScore, 600);
+  assert.equal(reloaded.getMiniGameRecord('listening'), null);
+  assert.equal(reloaded.getAllStats().totalStats.gamesPlayed, 3);
+  reloaded.resetProgress();
+  assert.equal(reloaded.getMiniGameRecord('pairs'), null);
+});

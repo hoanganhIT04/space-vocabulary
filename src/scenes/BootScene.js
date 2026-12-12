@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { TextureGenerator } from '../managers/TextureGenerator.js';
-import { CampaignTextures } from '../campaign/CampaignTextures.js';
+import { MiniGameTextures } from '../minigames/MiniGameTextures.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -9,7 +9,7 @@ export class BootScene extends Phaser.Scene {
 
   create() {
     TextureGenerator.generateAll(this);
-    CampaignTextures.generateAll(this);
+    MiniGameTextures.generateAll(this);
     this.scene.start('MenuScene');
   }
 }

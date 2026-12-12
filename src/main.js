@@ -1,3 +1,11 @@
+import { SpaceRadioScene } from './minigames/scenes/SpaceRadioScene.js';
+import { ListeningGame } from './minigames/ListeningGame.js';
+import { AlienExplorerScene } from './minigames/scenes/AlienExplorerScene.js';
+import { ExplorerGame } from './minigames/ExplorerGame.js';
+import { WordConnectionScene } from './minigames/scenes/WordConnectionScene.js';
+import { PairMatchGame } from './minigames/PairMatchGame.js';
+import { WordHackerScene } from './minigames/scenes/WordHackerScene.js';
+import { WordScrambleGame } from './minigames/WordScrambleGame.js';
 import Phaser from 'phaser';
 import { StorageManager } from './managers/StorageManager.js';
 import { AudioManager } from './managers/AudioManager.js';
@@ -8,16 +16,8 @@ import { GameplayScene } from './scenes/GameplayScene.js';
 import { GameOverScene } from './scenes/GameOverScene.js';
 import { UIManager } from './ui/UIManager.js';
 
-// 6-Level Story Campaign: JOURNEY TO THE UNKNOWN
-import { CampaignManager } from './campaign/CampaignManager.js';
-import { CampaignUIManager } from './campaign/CampaignUIManager.js';
-import { CampaignMapScene } from './campaign/scenes/CampaignMapScene.js';
-import { WordHackerScene } from './campaign/scenes/WordHackerScene.js';
-import { WordConnectionScene } from './campaign/scenes/WordConnectionScene.js';
-import { AlienExplorerScene } from './campaign/scenes/AlienExplorerScene.js';
-import { SpaceRadioScene } from './campaign/scenes/SpaceRadioScene.js';
-import { SpaceDialogueScene } from './campaign/scenes/SpaceDialogueScene.js';
-import { VocabularyBossScene } from './campaign/scenes/VocabularyBossScene.js';
+import { MiniGameManager } from './minigames/MiniGameManager.js';
+import { MiniGameUIManager } from './minigames/MiniGameUIManager.js';
 
 function initApp() {
   const storage = new StorageManager();
@@ -44,36 +44,26 @@ function initApp() {
       MenuScene,
       GameplayScene,
       GameOverScene,
-      CampaignMapScene,
       WordHackerScene,
       WordConnectionScene,
       AlienExplorerScene,
-      SpaceRadioScene,
-      SpaceDialogueScene,
-      VocabularyBossScene
+      SpaceRadioScene
     ]
   };
 
   const game = new Phaser.Game(phaserConfig);
-  const campaign = new CampaignManager({ game, storage, vocab, audio, eventBus });
+  const miniGames = new MiniGameManager({ game, storage, vocab, audio, eventBus });
 
   game.registry.set('storage', storage);
   game.registry.set('audio', audio);
   game.registry.set('vocab', vocab);
   game.registry.set('events', eventBus);
-  game.registry.set('campaign', campaign);
+  game.registry.set('miniGames', miniGames);
 
-  const ui = new UIManager({ game, storage, vocab, audio, eventBus, campaign });
-  const campaignUi = new CampaignUIManager({
-    game,
-    campaign,
-    storage,
-    audio,
-    eventBus,
-    onExitToMainMenu: () => ui.showScreen('menu')
-  });
-
-  window.__SPACE_VOCAB__ = { game, storage, vocab, audio, ui, campaign, campaignUi };
+  const ui = new UIManager({ game, storage, vocab, audio, eventBus, miniGames });
+  const miniContext = { game, manager: miniGames, storage, vocab, audio, eventBus };
+  const miniGameUi = new MiniGameUIManager({ manager: miniGames, storage, audio, eventBus, controllers: [new WordScrambleGame(miniContext), new PairMatchGame(miniContext), new ExplorerGame(miniContext), new ListeningGame(miniContext)] });
+  window.__SPACE_VOCAB__ = { game, storage, vocab, audio, ui, miniGames, miniGameUi };
 }
 
 window.addEventListener('DOMContentLoaded', initApp);

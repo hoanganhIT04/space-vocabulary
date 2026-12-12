@@ -1,9 +1,9 @@
 import Phaser from 'phaser';
 import { TextureGenerator } from '../../managers/TextureGenerator.js';
-import { CampaignTextures } from '../CampaignTextures.js';
+import { MiniGameTextures } from '../MiniGameTextures.js';
 
 /**
- * LEVEL 01: WORD HACKER — Abandoned Space Station Phaser Backdrop & FX Scene.
+ * MINI-GAME: WORD HACKER — Abandoned Space Station Phaser Backdrop & FX Scene.
  * Renders the animated cyber-station server matrix and live mainframe restoration effects.
  */
 export class WordHackerScene extends Phaser.Scene {
@@ -18,7 +18,7 @@ export class WordHackerScene extends Phaser.Scene {
 
   create() {
     TextureGenerator.generateAll(this);
-    CampaignTextures.generateAll(this);
+    MiniGameTextures.generateAll(this);
 
     this.eventBus = this.registry.get('events');
     this.cameras.main.setBackgroundColor('#050d1c');
@@ -56,9 +56,9 @@ export class WordHackerScene extends Phaser.Scene {
       }
     };
 
-    this.eventBus.on('campaign:hacker:fx', this._onFx);
+    this.eventBus.on('minigame:hacker:fx', this._onFx);
     this.events.once('shutdown', () => {
-      this.eventBus.off('campaign:hacker:fx', this._onFx);
+      this.eventBus.off('minigame:hacker:fx', this._onFx);
     });
   }
 

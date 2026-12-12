@@ -1,7 +1,7 @@
 /**
- * Procedural 2D Cartoon + Pixel-Art sprites for the 6-Level Language-Learning Campaign.
+ * Procedural 2D Cartoon + Pixel-Art sprites for the mini-game rooms.
  */
-export class CampaignTextures {
+export class MiniGameTextures {
   static generateAll(scene) {
     if (scene.textures.exists('astronaut_explorer')) return;
 
@@ -9,8 +9,6 @@ export class CampaignTextures {
     this._createAlienNpc(scene);
     this._createPlanetTiles(scene);
     this._createSatelliteDish(scene);
-    this._createLexiconBoss(scene);
-    this._createPlanetEarth(scene);
   }
 
   static _makeCanvas(scene, key, w, h, drawFn) {
@@ -175,87 +173,4 @@ export class CampaignTextures {
     });
   }
 
-  static _createLexiconBoss(scene) {
-    this._makeCanvas(scene, 'lexicon_overlord', 196, 168, (ctx) => {
-      const aura = ctx.createRadialGradient(98, 84, 20, 98, 84, 88);
-      aura.addColorStop(0, 'rgba(244, 63, 94, 0.72)');
-      aura.addColorStop(0.55, 'rgba(168, 85, 247, 0.42)');
-      aura.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = aura;
-      ctx.fillRect(0, 0, 196, 168);
-
-      // Outer cosmic rings
-      ctx.strokeStyle = '#fb7185';
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.ellipse(98, 84, 78, 38, 0.22, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.strokeStyle = '#c084fc';
-      ctx.beginPath();
-      ctx.ellipse(98, 84, 78, 38, -0.22, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Armored head/core
-      ctx.fillStyle = '#1e1b4b';
-      ctx.strokeStyle = '#f43f5e';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(98, 24);
-      ctx.lineTo(146, 56);
-      ctx.lineTo(138, 122);
-      ctx.lineTo(98, 144);
-      ctx.lineTo(58, 122);
-      ctx.lineTo(50, 56);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Glowing eyes & core
-      ctx.fillStyle = '#facc15';
-      ctx.fillRect(68, 66, 20, 12);
-      ctx.fillRect(108, 66, 20, 12);
-      ctx.fillStyle = '#f43f5e';
-      ctx.beginPath();
-      ctx.arc(98, 102, 14, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(94, 96, 8, 8);
-    });
-  }
-
-  static _createPlanetEarth(scene) {
-    this._makeCanvas(scene, 'campaign_earth', 180, 180, (ctx) => {
-      const atmo = ctx.createRadialGradient(90, 90, 56, 90, 90, 88);
-      atmo.addColorStop(0, 'rgba(56, 189, 248, 0.65)');
-      atmo.addColorStop(1, 'rgba(56, 189, 248, 0)');
-      ctx.fillStyle = atmo;
-      ctx.fillRect(0, 0, 180, 180);
-
-      ctx.fillStyle = '#0284c7';
-      ctx.beginPath();
-      ctx.arc(90, 90, 62, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(90, 90, 62, 0, Math.PI * 2);
-      ctx.clip();
-      ctx.fillStyle = '#22c55e';
-      ctx.beginPath();
-      ctx.ellipse(66, 72, 24, 18, 0.4, 0, Math.PI * 2);
-      ctx.ellipse(116, 86, 22, 26, -0.3, 0, Math.PI * 2);
-      ctx.ellipse(78, 122, 18, 14, 0.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.55)';
-      ctx.fillRect(42, 54, 42, 8);
-      ctx.fillRect(92, 112, 48, 8);
-      ctx.restore();
-
-      ctx.strokeStyle = '#7dd3fc';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(90, 90, 62, 0, Math.PI * 2);
-      ctx.stroke();
-    });
-  }
 }

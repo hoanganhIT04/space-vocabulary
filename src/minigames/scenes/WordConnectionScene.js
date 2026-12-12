@@ -1,9 +1,9 @@
 import Phaser from 'phaser';
 import { TextureGenerator } from '../../managers/TextureGenerator.js';
-import { CampaignTextures } from '../CampaignTextures.js';
+import { MiniGameTextures } from '../MiniGameTextures.js';
 
 /**
- * LEVEL 02: WORD CONNECTION — Energy Restoration Station Phaser Scene.
+ * MINI-GAME: WORD CONNECTION — Energy Restoration Station Phaser Scene.
  * Renders glowing energy conduits and animated plasma bursts on successful node links.
  */
 export class WordConnectionScene extends Phaser.Scene {
@@ -18,7 +18,7 @@ export class WordConnectionScene extends Phaser.Scene {
 
   create() {
     TextureGenerator.generateAll(this);
-    CampaignTextures.generateAll(this);
+    MiniGameTextures.generateAll(this);
 
     this.eventBus = this.registry.get('events');
     this.cameras.main.setBackgroundColor('#120e06');
@@ -56,9 +56,9 @@ export class WordConnectionScene extends Phaser.Scene {
       }
     };
 
-    this.eventBus.on('campaign:connect:fx', this._onFx);
+    this.eventBus.on('minigame:connect:fx', this._onFx);
     this.events.once('shutdown', () => {
-      this.eventBus.off('campaign:connect:fx', this._onFx);
+      this.eventBus.off('minigame:connect:fx', this._onFx);
     });
   }
 

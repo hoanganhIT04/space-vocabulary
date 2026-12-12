@@ -6,7 +6,6 @@ function createDefaultState() {
   return {
     settings: { ...DEFAULT_SETTINGS },
     highScores: {
-      [GAME_MODES.CAMPAIGN]: 0,
       [GAME_MODES.ENDLESS]: 0,
       [GAME_MODES.BOSS_RUSH]: 0
     },
@@ -19,6 +18,7 @@ function createDefaultState() {
     correctWords: {},
     wordProgress: {},
     encounteredWords: {},
+    miniGameRecords: {},
     totalStats: {
       gamesPlayed: 0,
       totalCorrect: 0,
@@ -53,6 +53,7 @@ export class StorageManager {
         masteredWords: parsed.wordProgress ? { ...(parsed.masteredWords || {}) } : {},
         wordProgress: { ...(parsed.wordProgress || {}) },
         encounteredWords: { ...(parsed.encounteredWords || {}) },
+        miniGameRecords: { ...(parsed.miniGameRecords || {}) },
         totalStats: { ...fallback.totalStats, ...(parsed.totalStats || {}) }
       };
     } catch {
@@ -80,6 +81,28 @@ export class StorageManager {
 
   getHighScore(mode) {
     return this.state.highScores[mode] || 0;
+  }
+
+  getMiniGameRecord(gameId) {
+    const record = this.state.miniGameRecords[gameId];
+    return record ? { ...record } : null;
+  }
+
+  recordMiniGameEnd({ gameId, score, accuracy, timeSec, correctCount, incorrectCount }) {
+    const previous = this.state.miniGameRecords[gameId];
+    const record = {
+      plays: (previous?.plays || 0) + 1,
+      bestScore: Math.max(score, previous?.bestScore || 0),
+      bestAccuracy: Math.max(accuracy, previous?.bestAccuracy || 0),
+      bestTimeSec: previous ? Math.min(timeSec, previous.bestTimeSec) : timeSec,
+      lastPlayedAt: Date.now()
+    };
+    this.state.miniGameRecords[gameId] = record;
+    this.state.totalStats.gamesPlayed += 1;
+    this.state.totalStats.totalCorrect += correctCount;
+    this.state.totalStats.totalIncorrect += incorrectCount;
+    this.save();
+    return { ...record };
   }
 
   getAllStats() {
@@ -121,18 +144,6 @@ export class StorageManager {
     }
     this.save();
     return { isNewHighScore };
-  }
-
-  completeCampaignLevel(levelId, score, totalLevels) {
-    const existing = this.state.completedLevels[levelId];
-    this.state.completedLevels[levelId] = {
-      bestScore: Math.max(score, existing?.bestScore || 0),
-      completedAt: Date.now()
-    };
-    if (levelId + 1 <= totalLevels && levelId + 1 > this.state.unlockedCampaignLevel) {
-      this.state.unlockedCampaignLevel = levelId + 1;
-    }
-    this.save();
   }
 
   recordWordAttempt(wordId, isCorrect) {
