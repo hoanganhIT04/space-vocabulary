@@ -1,0 +1,48 @@
+export const WORD_ICONS = {
+  'ani-01': '🐱', 'ani-02': '🐶', 'ani-03': '🐦', 'ani-04': '🐟',
+  'ani-05': '🐘', 'ani-06': '🐒', 'ani-07': '🐇', 'ani-08': '🐬',
+  'ani-09': '🦋', 'ani-10': '🐧', 'ani-11': '🐿️', 'ani-12': '🦁',
+  'ani-13': '🏞️', 'ani-14': '🐋', 'ani-15': '🦎', 'ani-16': '🦉',
+  'foo-01': '🍎', 'foo-02': '🍞', 'foo-03': '💧', 'foo-04': '🥛',
+  'foo-05': '🍌', 'foo-06': '🧀', 'foo-07': '🍳', 'foo-08': '🥦',
+  'foo-09': '😋', 'foo-10': '📜', 'foo-11': '🧂', 'foo-12': '🌶️',
+  'foo-13': '🍵', 'foo-14': '🥗', 'foo-15': '🍽️', 'foo-16': '🍜',
+  'tra-01': '🚆', 'tra-02': '🏨', 'tra-03': '🎫', 'tra-04': '🗺️',
+  'tra-05': '✈️', 'tra-06': '🏖️', 'tra-07': '🛂', 'tra-08': '🧳',
+  'tra-09': '🧭', 'tra-10': '📸', 'tra-11': '📍', 'tra-12': '🛫',
+  'tra-13': '🎁', 'tra-14': '⛰️', 'tra-15': '🗓️', 'tra-16': '🛏️',
+  'tec-01': '💻', 'tec-02': '📱', 'tec-03': '🖥️', 'tec-04': '📧',
+  'tec-05': '📷', 'tec-06': '🤖', 'tec-07': '⌨️', 'tec-08': '🔐',
+  'tec-09': '⚙️', 'tec-10': '⬇️', 'tec-11': '🗄️', 'tec-12': '🌐',
+  'tec-13': '🛰️', 'tec-14': '📶', 'tec-15': '🧮', 'tec-16': '🛡️',
+  'edu-01': '📖', 'edu-02': '👩‍🏫', 'edu-03': '🧑‍🎓', 'edu-04': '🏫',
+  'edu-05': '✏️', 'edu-06': '📝', 'edu-07': '📓', 'edu-08': '🏛️',
+  'edu-09': '🔬', 'edu-10': '📋', 'edu-11': '💡', 'edu-12': '🔍',
+  'edu-13': '🎓', 'edu-14': '🏅', 'edu-15': '📚', 'edu-16': '🧪',
+  'dai-01': '🏠', 'dai-02': '👨‍👩‍👧', 'dai-03': '🤝', 'dai-04': '😄',
+  'dai-05': '✨', 'dai-06': '⏰', 'dai-07': '🌅', 'dai-08': '🏘️',
+  'dai-09': '📅', 'dai-10': '🎨', 'dai-11': '🔄', 'dai-12': '🧹',
+  'dai-13': '💰', 'dai-14': '🙏', 'dai-15': '⏱️', 'dai-16': '💪',
+  'nat-01': '☀️', 'nat-02': '🌙', 'nat-03': '⭐', 'nat-04': '🌳',
+  'nat-05': '🏞️', 'nat-06': '🌧️', 'nat-07': '🏔️', 'nat-08': '🌲',
+  'nat-09': '🌊', 'nat-10': '⛅', 'nat-11': '🌋', 'nat-12': '🌍',
+  'nat-13': '🌇', 'nat-14': '🧊', 'nat-15': '🪸', 'nat-16': '🌌',
+  'hea-01': '🩺', 'hea-02': '😴', 'hea-03': '❤️', 'hea-04': '💪',
+  'hea-05': '🏥', 'hea-06': '🥱', 'hea-07': '💊', 'hea-08': '🏃',
+  'hea-09': '🤕', 'hea-10': '🥦', 'hea-11': '🤒', 'hea-12': '🩹',
+  'hea-13': '🛡️', 'hea-14': '⚡', 'hea-15': '📋', 'hea-16': '🧘'
+};
+
+export const SYNONYM_ANTONYM_PAIRS = [
+  { wordId: 'dai-04', left: 'happy', right: 'joyful', relation: 'SYNONYM' },
+  { wordId: 'dai-05', left: 'beautiful', right: 'pretty', relation: 'SYNONYM' },
+  { wordId: 'foo-09', left: 'delicious', right: 'tasty', relation: 'SYNONYM' },
+  { wordId: 'hea-04', left: 'strong', right: 'weak', relation: 'ANTONYM' },
+  { wordId: 'hea-06', left: 'tired', right: 'energetic', relation: 'ANTONYM' },
+  { wordId: 'hea-10', left: 'healthy', right: 'sick', relation: 'ANTONYM' },
+  { wordId: 'tra-09', left: 'journey', right: 'trip', relation: 'SYNONYM' },
+  { wordId: 'edu-11', left: 'knowledge', right: 'wisdom', relation: 'SYNONYM' },
+  { wordId: 'dai-15', left: 'punctual', right: 'late', relation: 'ANTONYM' },
+  { wordId: 'dai-14', left: 'grateful', right: 'thankful', relation: 'SYNONYM' }
+];
+

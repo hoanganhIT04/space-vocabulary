@@ -1,3 +1,5 @@
+import { WordHackerScene } from './minigames/scenes/WordHackerScene.js';
+import { WordScrambleGame } from './minigames/WordScrambleGame.js';
 import Phaser from 'phaser';
 import { StorageManager } from './managers/StorageManager.js';
 import { AudioManager } from './managers/AudioManager.js';
@@ -35,7 +37,8 @@ function initApp() {
       BootScene,
       MenuScene,
       GameplayScene,
-      GameOverScene
+      GameOverScene,
+      WordHackerScene
     ]
   };
 
@@ -49,7 +52,8 @@ function initApp() {
   game.registry.set('miniGames', miniGames);
 
   const ui = new UIManager({ game, storage, vocab, audio, eventBus, miniGames });
-  const miniGameUi = new MiniGameUIManager({ manager: miniGames, storage, audio, eventBus, controllers: [] });
+  const miniContext = { game, manager: miniGames, storage, vocab, audio, eventBus };
+  const miniGameUi = new MiniGameUIManager({ manager: miniGames, storage, audio, eventBus, controllers: [new WordScrambleGame(miniContext)] });
   window.__SPACE_VOCAB__ = { game, storage, vocab, audio, ui, miniGames, miniGameUi };
 }
 
