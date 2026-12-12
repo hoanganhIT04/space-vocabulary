@@ -1,0 +1,43 @@
+# Space Vocabulary
+
+Learn English vocabulary through a space adventure game, built with Phaser 3, JavaScript, and Vite.
+
+## Features
+
+- Type vocabulary answers to destroy asteroids, build combos, and defeat bosses.
+- Practice Vietnamese-to-English, English-to-Vietnamese, and missing-letter challenges.
+- Play a six-level story campaign with vocabulary, listening, and dialogue activities.
+- Study 128 vocabulary entries across eight topics and levels A1-B2.
+- Review missed words and save progress locally in your browser.
+- Handle accidental Vietnamese Telex input when typing English answers.
+
+## Run locally
+
+Install Node.js and npm, then run:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:5173 in your browser.
+
+## Production build
+
+```sh
+npm run build
+npm run preview
+```
+
+The production build is generated in `dist/`.
+
+## Project structure
+
+- `src/scenes/`: arcade game scenes.
+- `src/campaign/`: campaign levels, story, scenes, and progress.
+- `src/managers/`: vocabulary, scoring, audio, storage, and gameplay systems.
+- `src/data/vocabularyData.js`: vocabulary dataset.
+- `src/ui/` and `src/styles/`: interface and styles.
+- `src/utils/telexGuard.js`: English input handling for Vietnamese Telex keyboards.
+
+Progress is stored in the browser's localStorage.

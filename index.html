@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>SPACE VOCABULARY — Arcade English Space Shooter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Phaser 3 Canvas Container -->
+      <div id="game-container" aria-label="Space Vocabulary Game Canvas"></div>
+
+      <!-- ===================== GAMEPLAY HUD OVERLAY ===================== -->
+      <div id="hud-overlay" class="overlay hud-layer hidden">
+        <!-- Top HUD Bar -->
+        <header class="hud-top">
+          <div class="hud-stats-group">
+            <div class="hud-pill hud-score">
+              <span class="hud-label">SCORE</span>
+              <span id="hud-score-val" class="hud-value">0</span>
+              <span id="hud-double-badge" class="badge-2x hidden">2X</span>
+            </div>
+
+            <div class="hud-pill hud-combo" id="hud-combo-pill">
+              <span class="hud-label">COMBO</span>
+              <span id="hud-combo-val" class="hud-value">0</span>
+              <span id="hud-mult-val" class="combo-mult">x1</span>
+            </div>
+
+            <div class="hud-pill hud-lives">
+              <span class="hud-label">LIVES</span>
+              <span id="hud-lives-val" class="hud-value lives-hearts">❤️❤️❤️</span>
+              <span id="hud-shield-badge" class="badge-shield hidden" title="Shield Active">🛡️</span>
+            </div>
+
+            <div class="hud-pill hud-wave">
+              <span class="hud-label" id="hud-wave-label">WAVE 1</span>
+              <span id="hud-objective-val" class="hud-subvalue">Progress: 0/7</span>
+            </div>
+          </div>
+
+          <div class="hud-actions-group">
+            <button id="btn-finish-practice" class="btn-hud btn-accent hidden" type="button">
+              Finish &amp; Review
+            </button>
+            <button id="btn-pause" class="btn-hud" type="button" title="Pause (Esc)">
+              ⏸ Pause
+            </button>
+          </div>
+        </header>
+
+        <!-- Power-ups & Timers Strip -->
+        <div class="hud-powerup-bar">
+          <button id="btn-use-hint" class="powerup-btn" type="button" title="Reveal hint on selected asteroid (F1 or Alt+H)">
+            <span class="pu-icon">📡</span>
+            <span class="pu-name">Hint</span>
+            <kbd class="pu-key">F1</kbd>
+            <span id="hud-hint-count" class="pu-count">2</span>
+          </button>
+
+          <button id="btn-use-bomb" class="powerup-btn powerup-bomb" type="button" title="Destroy nearby normal asteroids (F2 or Alt+B)">
+            <span class="pu-icon">💥</span>
+            <span class="pu-name">Bomb</span>
+            <kbd class="pu-key">F2</kbd>
+            <span id="hud-bomb-count" class="pu-count">1</span>
+          </button>
+
+          <button id="btn-cycle-target" class="powerup-btn powerup-target" type="button" title="Switch target asteroid (Tab)">
+            <span class="pu-icon">🎯</span>
+            <span class="pu-name">Target</span>
+            <kbd class="pu-key">Tab</kbd>
+          </button>
+
+          <div id="timer-slowmo" class="timer-pill timer-slow hidden">
+            <span>⏱️ SLOW</span>
+            <div class="timer-track"><div id="bar-slowmo" class="timer-fill"></div></div>
+          </div>
+
+          <div id="timer-double" class="timer-pill timer-double hidden">
+            <span>⚡ 2X SCORE</span>
+            <div class="timer-track"><div id="bar-double" class="timer-fill"></div></div>
+          </div>
+        </div>
+
+        <!-- Wave / Boss Announcement Banner -->
+        <div id="wave-banner" class="wave-banner hidden" aria-live="polite">
+          <div id="wave-banner-title" class="wave-banner-title">WAVE 1</div>
+          <div id="wave-banner-sub" class="wave-banner-sub">Defend the sector!</div>
+        </div>
+
+        <!-- Event Toast Strip -->
+        <div id="hud-toast" class="hud-toast hidden" aria-live="polite"></div>
+
+        <!-- Bottom Answer Input Dock -->
+        <div class="hud-bottom-dock">
+          <div class="target-status-row">
+            <div class="target-left-group">
+              <div id="hud-target-pill" class="target-pill">
+                <span id="hud-target-badge" class="target-mode-badge">VI → EN</span>
+                <span id="hud-target-prompt" class="target-prompt-text">Scanning sector...</span>
+              </div>
+              <button
+                id="btn-lang-guard"
+                class="lang-guard-pill lang-en"
+                type="button"
+                title="Auto-converts accidental Vietnamese Telex marks when typing English words (click to toggle)"
+              >
+                🇬🇧 EN • Anti-Telex ON
+              </button>
+              <span id="hud-next-lang" class="next-lang-pill hidden">Next: VI</span>
+            </div>
+            <div id="hud-feedback" class="feedback-line" aria-live="polite"></div>
+          </div>
+
+          <form id="answer-form" class="answer-form" autocomplete="off">
+            <input
+              id="answer-input"
+              class="answer-input"
+              type="text"
+              placeholder="Type your answer and press Enter..."
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="send"
+            />
+            <button id="btn-shoot" class="btn-shoot" type="submit">
+              🚀 SHOOT
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ===================== MAIN MENU SCREEN ===================== -->
+      <section id="screen-menu" class="overlay screen-center">
+        <div class="arcade-card menu-card">
+          <div class="logo-wrap">
+            <span class="logo-kicker">2D ARCADE ENGLISH DEFENDER</span>
+            <h1 class="game-logo">SPACE<br /><span>VOCABULARY</span></h1>
+            <p class="logo-tagline">Translate fast. Lock missiles. Master English across the galaxy.</p>
+          </div>
+
+          <div id="menu-stats-strip" class="stats-strip">
+            <div class="stat-chip">
+              <span class="stat-chip-label">BEST SCORE</span>
+              <strong id="menu-best-score">0</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-chip-label">MASTERED</span>
+              <strong id="menu-mastered">0 / 128</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-chip-label">TO REVIEW</span>
+              <strong id="menu-missed">0</strong>
+            </div>
+          </div>
+
+          <div class="menu-buttons">
+            <button id="btn-menu-campaign6" class="btn btn-orange btn-lg" type="button">
+              🗺️ CAMPAIGN: JOURNEY TO THE UNKNOWN (6 Levels)
+            </button>
+            <button id="btn-menu-play" class="btn btn-primary" type="button">
+              ▶ Arcade Endless Shooter
+            </button>
+            <div class="menu-grid-2">
+              <button id="btn-menu-modes" class="btn btn-secondary" type="button">
+                🚀 Game Modes
+              </button>
+              <button id="btn-menu-practice" class="btn btn-emerald" type="button">
+                📚 Practice
+              </button>
+              <button id="btn-menu-vocab" class="btn btn-violet" type="button">
+                📖 Vocabulary
+              </button>
+              <button id="btn-menu-settings" class="btn btn-ghost" type="button">
+                ⚙️ Settings
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-footer-tip">
+            Shortcuts: <kbd>Enter</kbd> Shoot • <kbd>F1</kbd>/<kbd>Alt+H</kbd> Hint • <kbd>F2</kbd>/<kbd>Alt+B</kbd> Bomb • <kbd>Tab</kbd> Switch Target • <kbd>Esc</kbd> Pause
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== MODE SELECTION SCREEN ===================== -->
+      <section id="screen-modes" class="overlay screen-center hidden">
+        <div class="arcade-card wide-card">
+          <div class="card-header">
+            <div>
+              <h2 class="screen-title">SELECT GAME MODE</h2>
+              <p class="screen-subtitle">Choose how you want to defend the galaxy and train English.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" data-back="menu" type="button">← Back</button>
+          </div>
+
+          <div class="modes-grid">
+            <article class="mode-tile mode-campaign">
+              <div class="mode-icon">🗺️</div>
+              <h3>Story Campaign (6 Levels)</h3>
+              <p>Journey to the Unknown: 6 unique mini-games — Word Hacker, Word Connection, Alien Explorer, Space Radio, Space Dialogue &amp; Vocabulary Boss!</p>
+              <div id="mode-campaign6-meta" class="mode-meta">Unlocked: Level 1 / 6 • 0 / 18 ⭐</div>
+              <button id="btn-open-campaign6" class="btn btn-orange btn-block" type="button">
+                Open Campaign Map
+              </button>
+            </article>
+
+            <article class="mode-tile mode-endless">
+              <div class="mode-icon">♾️</div>
+              <h3>Endless Survival</h3>
+              <p>Survive infinite waves with rising speed, special asteroids, and a Boss every 5 waves.</p>
+              <div id="mode-endless-meta" class="mode-meta">Best: 0 pts • Wave 1</div>
+              <button id="btn-start-endless" class="btn btn-secondary btn-block" type="button">
+                Launch Endless
+              </button>
+            </article>
+
+            <article class="mode-tile mode-practice">
+              <div class="mode-icon">🎓</div>
+              <h3>Practice Lab</h3>
+              <p>No lives, no Game Over. Pick topics, CEFR levels, or drill your previously missed words.</p>
+              <div id="mode-practice-meta" class="mode-meta">128 Words Available</div>
+              <button id="btn-open-practice" class="btn btn-emerald btn-block" type="button">
+                Configure Practice
+              </button>
+            </article>
+
+            <article class="mode-tile mode-boss">
+              <div class="mode-icon">👾</div>
+              <h3>Boss Rush</h3>
+              <p>Battle successive multi-HP Boss Asteroids with escalating vocabulary difficulty.</p>
+              <div id="mode-boss-meta" class="mode-meta">Best Streak: 0 Bosses</div>
+              <button id="btn-start-boss-rush" class="btn btn-orange btn-block" type="button">
+                Challenge Bosses
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PRACTICE SETUP SCREEN ===================== -->
+      <section id="screen-practice-setup" class="overlay screen-center hidden">
+        <div class="arcade-card medium-card">
+          <div class="card-header">
+            <div>
+              <h2 class="screen-title">PRACTICE SETUP</h2>
+              <p class="screen-subtitle">No lives lost • Unlimited hints • Immediate feedback</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" data-back="menu" type="button">← Back</button>
+          </div>
+
+          <div class="form-stack">
+            <label class="field-group">
+              <span>Topic</span>
+              <select id="practice-topic" class="select-input"></select>
+            </label>
+
+            <label class="field-group">
+              <span>Difficulty Level</span>
+              <select id="practice-difficulty" class="select-input">
+                <option value="ALL">All Levels (A1 – B2)</option>
+                <option value="A1">A1 — Beginner</option>
+                <option value="A2">A2 — Elementary</option>
+                <option value="B1">B1 — Intermediate</option>
+                <option value="B2">B2 — Upper Intermediate</option>
+              </select>
+            </label>
+
+            <label class="field-group">
+              <span>Challenge Type</span>
+              <select id="practice-direction" class="select-input">
+                <option value="mixed">Mixed (All 3 Modes)</option>
+                <option value="vi-en">Mode A: Vietnamese → English</option>
+                <option value="en-vi">Mode B: English → Vietnamese</option>
+                <option value="missing">Mode C: Missing Letters (A _ P L E)</option>
+              </select>
+            </label>
+
+            <label class="toggle-row" id="practice-missed-row">
+              <div>
+                <strong>Focus on Missed Words</strong>
+                <small id="practice-missed-count-label">0 words currently need review</small>
+              </div>
+              <input id="practice-missed-only" type="checkbox" class="switch-input" />
+            </label>
+          </div>
+
+          <div class="card-actions">
+            <button id="btn-launch-practice" class="btn btn-emerald btn-lg btn-block" type="button">
+              🚀 Start Practice Session
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PAUSE OVERLAY ===================== -->
+      <section id="screen-pause" class="overlay screen-center hidden">
+        <div class="arcade-card compact-card">
+          <h2 class="screen-title center-text">GAME PAUSED</h2>
+          <p class="screen-subtitle center-text">Catch your breath, Commander.</p>
+          <div class="menu-buttons">
+            <button id="btn-resume" class="btn btn-primary btn-block" type="button">▶ Resume</button>
+            <button id="btn-restart" class="btn btn-secondary btn-block" type="button">↻ Restart</button>
+            <button id="btn-pause-menu" class="btn btn-ghost btn-block" type="button">🏠 Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== GAME OVER / VICTORY SCREEN ===================== -->
+      <section id="screen-gameover" class="overlay screen-center hidden">
+        <div class="arcade-card wide-card gameover-card">
+          <div class="gameover-header">
+            <span id="go-badge" class="go-badge hidden">NEW HIGH SCORE!</span>
+            <h2 id="go-title" class="screen-title">GAME OVER</h2>
+            <p id="go-subtitle" class="screen-subtitle">Mission debrief &amp; vocabulary review</p>
+          </div>
+
+          <div class="go-stats-grid">
+            <div class="go-stat">
+              <span>Final Score</span>
+              <strong id="go-score">0</strong>
+            </div>
+            <div class="go-stat">
+              <span>Highest Combo</span>
+              <strong id="go-max-combo">0</strong>
+            </div>
+            <div class="go-stat">
+              <span>Destroyed</span>
+              <strong id="go-destroyed">0</strong>
+            </div>
+            <div class="go-stat">
+              <span>Correct</span>
+              <strong id="go-correct" class="text-emerald">0</strong>
+            </div>
+            <div class="go-stat">
+              <span>Incorrect</span>
+              <strong id="go-incorrect" class="text-rose">0</strong>
+            </div>
+            <div class="go-stat">
+              <span>Accuracy</span>
+              <strong id="go-accuracy">100%</strong>
+            </div>
+          </div>
+
+          <div class="review-section">
+            <div class="review-header">
+              <h3>📖 Vocabulary Review</h3>
+              <span id="go-review-count" class="review-pill">0 missed</span>
+            </div>
+            <div id="go-review-list" class="review-list"></div>
+          </div>
+
+          <div class="go-actions">
+            <button id="btn-go-next-level" class="btn btn-emerald hidden" type="button">
+              Next Sector →
+            </button>
+            <button id="btn-go-practice-missed" class="btn btn-violet hidden" type="button">
+              📚 Practice Missed Words
+            </button>
+            <button id="btn-go-retry" class="btn btn-primary" type="button">
+              ↻ Retry
+            </button>
+            <button id="btn-go-menu" class="btn btn-ghost" type="button">
+              🏠 Main Menu
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== VOCABULARY EXPLORER SCREEN ===================== -->
+      <section id="screen-vocab" class="overlay screen-center hidden">
+        <div class="arcade-card vocab-card">
+          <div class="card-header">
+            <div>
+              <h2 class="screen-title">VOCABULARY DATABASE</h2>
+              <p id="vocab-summary-text" class="screen-subtitle">128 curated words across 8 topics (A1–B2)</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" data-back="menu" type="button">← Back</button>
+          </div>
+
+          <div class="vocab-controls">
+            <input
+              id="vocab-search"
+              class="text-input"
+              type="search"
+              placeholder="Search English, Vietnamese, or topic..."
+            />
+            <select id="vocab-topic-filter" class="select-input"></select>
+            <select id="vocab-diff-filter" class="select-input">
+              <option value="ALL">All Levels</option>
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="B1">B1</option>
+              <option value="B2">B2</option>
+            </select>
+            <label class="chip-checkbox">
+              <input id="vocab-missed-filter" type="checkbox" />
+              <span>Needs Review</span>
+            </label>
+          </div>
+
+          <div id="vocab-list" class="vocab-list"></div>
+        </div>
+      </section>
+
+      <!-- ===================== SETTINGS SCREEN ===================== -->
+      <section id="screen-settings" class="overlay screen-center hidden">
+        <div class="arcade-card medium-card">
+          <div class="card-header">
+            <div>
+              <h2 class="screen-title">SETTINGS</h2>
+              <p class="screen-subtitle">Customize audio, difficulty, and learning direction.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" data-back="menu" type="button">← Back</button>
+          </div>
+
+          <div class="form-stack">
+            <label class="toggle-row">
+              <div>
+                <strong>Sound Effects (SFX)</strong>
+                <small>Missiles, explosions, power-ups, and answer chimes</small>
+              </div>
+              <input id="set-sfx" type="checkbox" class="switch-input" />
+            </label>
+
+            <label class="toggle-row">
+              <div>
+                <strong>Background Space Music</strong>
+                <small>Retro arcade synth soundtrack</small>
+              </div>
+              <input id="set-music" type="checkbox" class="switch-input" />
+            </label>
+
+            <label class="field-group">
+              <span>Game Difficulty</span>
+              <select id="set-difficulty" class="select-input">
+                <option value="easy">Easy (5 Lives, Slower Asteroids)</option>
+                <option value="normal">Normal (3 Lives, Balanced Pace)</option>
+                <option value="hard">Hard (3 Lives, Faster Asteroids)</option>
+              </select>
+            </label>
+
+            <label class="field-group">
+              <span>Vocabulary Mode / Language Direction</span>
+              <select id="set-direction" class="select-input">
+                <option value="mixed">Mixed (Modes A, B &amp; C)</option>
+                <option value="vi-en">Mode A: Vietnamese → English</option>
+                <option value="en-vi">Mode B: English → Vietnamese</option>
+                <option value="missing">Mode C: Missing Letters (A _ P L E)</option>
+              </select>
+            </label>
+
+            <label class="toggle-row">
+              <div>
+                <strong>Auto-clean English Typing (Anti-Telex)</strong>
+                <small>Fixes accidental Vietnamese Telex marks (e.g. trê → tree) when typing English answers</small>
+              </div>
+              <input id="set-anti-telex" type="checkbox" class="switch-input" />
+            </label>
+
+            <label class="toggle-row">
+              <div>
+                <strong>Reduced Animations</strong>
+                <small>Minimizes screen shake and extra particle effects</small>
+              </div>
+              <input id="set-reduced" type="checkbox" class="switch-input" />
+            </label>
+          </div>
+
+          <div class="settings-footer">
+            <button id="btn-reset-progress" class="btn btn-danger btn-sm" type="button">
+              Reset Learning Progress
+            </button>
+            <button class="btn btn-primary btn-sm" data-back="menu" type="button">
+              Save &amp; Done
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 6-LEVEL CAMPAIGN: MAP ===================== -->
+      <section id="screen-c6-map" class="overlay screen-center hidden">
+        <div class="arcade-card c6-map-card">
+          <div class="card-header">
+            <div>
+              <span class="logo-kicker">6-LEVEL LANGUAGE-LEARNING STORY CAMPAIGN</span>
+              <h2 class="screen-title" style="margin-top: 8px;">JOURNEY TO THE UNKNOWN</h2>
+              <p class="screen-subtitle">Restore the galaxy's collapsed communication network across 6 distinct mini-game locations.</p>
+            </div>
+            <button id="btn-c6-map-home" class="btn btn-ghost btn-sm" type="button">← Main Menu</button>
+          </div>
+
+          <div class="gx-map-stats">
+            <div class="stat-chip"><span class="stat-chip-label">STARS</span><strong id="c6-map-stars">0 / 18</strong></div>
+            <div class="stat-chip"><span class="stat-chip-label">CLEARED</span><strong id="c6-map-completed">0 / 6</strong></div>
+            <div class="stat-chip"><span class="stat-chip-label">XP</span><strong id="c6-map-xp">0</strong></div>
+            <div class="stat-chip"><span class="stat-chip-label">COINS</span><strong id="c6-map-coins">0</strong></div>
+          </div>
+
+          <div id="c6-map-notice" class="gx-map-notice hidden" aria-live="polite"></div>
+          <div id="c6-map-nodes" class="c6-map-nodes"></div>
+        </div>
+      </section>
+
+      <!-- ===================== 6-LEVEL CAMPAIGN: LEVEL INTRO ===================== -->
+      <section id="screen-c6-intro" class="overlay screen-center hidden">
+        <div class="arcade-card medium-card">
+          <div class="card-header">
+            <div>
+              <span id="c6-intro-code" class="logo-kicker">LEVEL 01 — ABANDONED SPACE STATION</span>
+              <h2 id="c6-intro-title" class="screen-title" style="margin-top: 8px;">WORD HACKER</h2>
+              <p id="c6-intro-loc" class="screen-subtitle">Spelling • Vocabulary • Word Formation</p>
+            </div>
+            <button id="btn-c6-intro-back" class="btn btn-ghost btn-sm" type="button">← Map</button>
+          </div>
+
+          <p id="c6-intro-story" class="gx-intro-story"></p>
+
+          <div class="gx-transmission-box">
+            <div id="c6-intro-speaker" class="gx-trans-speaker">📡 ARIA-9 (Ship AI)</div>
+            <p id="c6-intro-trans" class="gx-trans-text"></p>
+          </div>
+
+          <div class="gx-intro-meta-grid">
+            <div class="gx-meta-item"><span>Topic</span><strong id="c6-intro-topic">Everyday Basics</strong></div>
+            <div class="gx-meta-item"><span>Difficulty</span><strong id="c6-intro-diff">A1</strong></div>
+            <div class="gx-meta-item gx-meta-full"><span>Learning Objective</span><strong id="c6-intro-obj"></strong></div>
+            <div class="gx-meta-item gx-meta-full"><span>How to Play</span><strong id="c6-intro-instr"></strong></div>
+            <div class="gx-meta-item gx-meta-full"><span>⭐ 3-Star Bonus</span><strong id="c6-intro-focus"></strong></div>
+          </div>
+
+          <div id="c6-intro-best" class="gx-intro-best hidden"></div>
+
+          <div class="card-actions">
+            <button id="btn-c6-intro-start" class="btn btn-orange btn-lg btn-block" type="button">
+              🚀 START LEVEL
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== LEVEL 01: WORD HACKER MINI-GAME ===================== -->
+      <section id="mg-word-hacker" class="overlay screen-center hidden">
+        <div class="arcade-card mg-terminal-card">
+          <div class="card-header">
+            <div>
+              <span id="hk-mode-tag" class="logo-kicker">DECRYPT WORD • SPELLING</span>
+              <h2 class="screen-title" style="margin-top: 6px;">💻 WORD HACKER</h2>
+            </div>
+            <div class="mg-head-right">
+              <span id="hk-progress" class="hud-subvalue">NODE 1 / 7</span>
+              <span class="hud-pill"><span class="hud-label">PTS</span><strong id="hk-score">0</strong></span>
+              <button class="btn btn-ghost btn-sm" data-c6-exit type="button">← Map</button>
+            </div>
+          </div>
+
+          <div class="hk-integrity-wrap">
+            <span>STATION MAINFRAME RESTORATION</span>
+            <div class="gx-boss-track"><div id="hk-integrity-bar" class="gx-mini-fill energy"></div></div>
+          </div>
+
+          <div id="hk-clue" class="hk-clue">🍎 Vietnamese clue: “quả táo”</div>
+          <div id="hk-answer-slots" class="hk-answer-slots"></div>
+          <div id="hk-tile-pool" class="hk-tile-pool"></div>
+
+          <div class="hk-btn-row">
+            <button id="btn-hk-undo" class="btn btn-ghost btn-sm" type="button">⌫ Undo</button>
+            <button id="btn-hk-clear" class="btn btn-ghost btn-sm" type="button">↻ Clear</button>
+            <button id="btn-hk-check" class="btn btn-emerald btn-sm" type="button">⚡ Decrypt</button>
+          </div>
+
+          <form id="hk-form" class="answer-form" autocomplete="off">
+            <input id="hk-input" class="answer-input" type="text" placeholder="Or type the unscrambled English word (Anti-Telex ON)..." autocomplete="off" spellcheck="false" />
+            <button class="btn-shoot" type="submit">HACK</button>
+          </form>
+
+          <div id="hk-feedback" class="feedback-line center-text"></div>
+        </div>
+      </section>
+
+      <!-- ===================== LEVEL 02: WORD CONNECTION MINI-GAME ===================== -->
+      <section id="mg-word-connection" class="overlay screen-center hidden">
+        <div class="arcade-card c6-connect-card">
+          <div class="card-header">
+            <div>
+              <h2 id="cn-circuit-title" class="screen-title">⚡ CIRCUIT 1</h2>
+              <p id="cn-circuit-sub" class="screen-subtitle">Link each left node to its match on the right</p>
+            </div>
+            <div class="mg-head-right">
+              <span id="cn-combo" class="combo-mult">Combo x1</span>
+              <span class="hud-pill"><span class="hud-label">PTS</span><strong id="cn-score">0</strong></span>
+              <button class="btn btn-ghost btn-sm" data-c6-exit type="button">← Map</button>
+            </div>
+          </div>
+
+          <div class="cn-board">
+            <svg id="cn-wires-svg" class="cn-wires-svg" aria-hidden="true"></svg>
+            <div id="cn-left-col" class="cn-col"></div>
+            <div id="cn-right-col" class="cn-col"></div>
+          </div>
+
+          <div id="cn-feedback" class="feedback-line center-text"></div>
+        </div>
+      </section>
+
+      <!-- ===================== LEVEL 03: ALIEN EXPLORER HUD ===================== -->
+      <div id="mg-alien-explorer" class="overlay hud-layer hidden">
+        <header class="hud-top">
+          <div class="hud-stats-group">
+            <div class="hud-pill">
+              <span id="ex-zone-name" class="hud-subvalue">Emerald Valley</span>
+            </div>
+            <div class="hud-pill ex-quest-pill">
+              <span id="ex-npc-name" class="target-mode-badge">👽 Scout Zorblax</span>
+              <strong id="ex-quest-text" class="ex-quest-text">Find the apple!</strong>
+              <span id="ex-clue-vi" class="hud-label"></span>
+            </div>
+            <div class="hud-pill">
+              <span class="hud-label">QUESTS</span>
+              <strong id="ex-progress" class="hud-value">0 / 6</strong>
+            </div>
+            <div class="hud-pill">
+              <span class="hud-label">SCORE</span>
+              <strong id="ex-score" class="hud-value">0</strong>
+            </div>
+          </div>
+          <div class="hud-actions-group">
+            <button class="btn-hud" data-c6-exit type="button">← Map</button>
+          </div>
+        </header>
+
+        <div class="ex-bottom-bar">
+          <div id="ex-feedback" class="ex-feedback-pill">Move with WASD / Arrow Keys or click any object to walk &amp; collect!</div>
+        </div>
+
+        <div class="gx-touch-pad" aria-label="Explorer Touch Controls">
+          <button class="gx-pad-btn pad-up" data-ex-dir="0,-1" type="button">▲</button>
+          <button class="gx-pad-btn pad-left" data-ex-dir="-1,0" type="button">◀</button>
+          <button class="gx-pad-btn pad-right" data-ex-dir="1,0" type="button">▶</button>
+          <button class="gx-pad-btn pad-down" data-ex-dir="0,1" type="button">▼</button>
+        </div>
+      </div>
+
+      <!-- ===================== LEVEL 04: SPACE RADIO MINI-GAME ===================== -->
+      <section id="mg-space-radio" class="overlay screen-center hidden">
+        <div class="arcade-card medium-card c6-radio-card">
+          <div class="card-header">
+            <div>
+              <span id="rd-band-label" class="logo-kicker">BAND 1 • WORD PRONUNCIATION</span>
+              <h2 class="screen-title" style="margin-top: 6px;">📡 SPACE RADIO</h2>
+            </div>
+            <div class="mg-head-right">
+              <span id="rd-progress" class="hud-subvalue">SIGNAL 1 / 8</span>
+              <span class="hud-pill"><span class="hud-label">PTS</span><strong id="rd-score">0</strong></span>
+              <button class="btn btn-ghost btn-sm" data-c6-exit type="button">← Map</button>
+            </div>
+          </div>
+
+          <div class="rd-audio-controls">
+            <button id="btn-rd-play" class="btn btn-primary" type="button">🔊 Play / Replay Audio</button>
+            <button id="btn-rd-slow" class="btn btn-violet" type="button">🐢 Slow (0.7x)</button>
+          </div>
+
+          <div id="rd-prompt" class="gx-ch-prompt center-text"></div>
+          <div id="rd-clue" class="gx-ch-subprompt center-text"></div>
+
+          <div id="rd-choices" class="gx-choices-grid"></div>
+
+          <form id="rd-form" class="answer-form hidden" autocomplete="off">
+            <input id="rd-input" class="answer-input" type="text" placeholder="Type the missing spoken English word..." autocomplete="off" spellcheck="false" />
+            <button class="btn-shoot" type="submit">📡 TUNE</button>
+          </form>
+
+          <div id="rd-feedback" class="feedback-line center-text"></div>
+        </div>
+      </section>
+
+      <!-- ===================== LEVEL 05: SPACE DIALOGUE MINI-GAME ===================== -->
+      <section id="mg-space-dialogue" class="overlay screen-center hidden">
+        <div class="arcade-card wide-card c6-dialogue-card">
+          <div class="card-header">
+            <div>
+              <span id="dg-situation" class="logo-kicker">📍 GREETING AT THE ALIEN CENTER</span>
+              <h2 class="screen-title" style="margin-top: 6px;">👽 SPACE DIALOGUE</h2>
+            </div>
+            <div class="mg-head-right">
+              <span id="dg-progress" class="hud-subvalue">EXCHANGE 1 / 7</span>
+              <span class="hud-pill"><span class="hud-label">PTS</span><strong id="dg-score">0</strong></span>
+              <button class="btn btn-ghost btn-sm" data-c6-exit type="button">← Map</button>
+            </div>
+          </div>
+
+          <div id="dg-chat-log" class="dg-chat-log"></div>
+
+          <div id="dg-explain" class="dg-explain hidden"></div>
+
+          <div id="dg-choices" class="dg-choices hidden"></div>
+
+          <div id="dg-arrange-wrap" class="dg-arrange-wrap hidden">
+            <div id="dg-arrange-preview" class="dg-arrange-preview"></div>
+            <div id="dg-arrange-pool" class="hk-tile-pool"></div>
+            <div class="hk-btn-row">
+              <button id="btn-dg-clear" class="btn btn-ghost btn-sm" type="button">↻ Clear</button>
+              <button id="btn-dg-send-arrange" class="btn btn-emerald btn-sm" type="button">💬 Send Reply</button>
+            </div>
+          </div>
+
+          <form id="dg-form" class="dg-typed-wrap hidden" autocomplete="off">
+            <div id="dg-typed-template" class="dg-typed-template"></div>
+            <div class="answer-form">
+              <input id="dg-input" class="answer-input" type="text" placeholder="Type your English answer..." autocomplete="off" spellcheck="false" />
+              <button class="btn-shoot" type="submit">💬 REPLY</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===================== LEVEL 06: VOCABULARY BOSS MINI-GAME ===================== -->
+      <div id="mg-vocab-boss" class="overlay hud-layer hidden">
+        <header class="hud-top">
+          <div class="hud-stats-group">
+            <div class="hud-pill">
+              <span class="hud-label">SHIELDS</span>
+              <strong id="bs-shields" class="hud-value">🛡️🛡️🛡️🛡️</strong>
+            </div>
+            <div class="hud-pill">
+              <span class="hud-label">SCORE</span>
+              <strong id="bs-score" class="hud-value">0</strong>
+            </div>
+          </div>
+          <div class="hud-actions-group">
+            <button class="btn-hud" data-c6-exit type="button">← Map</button>
+          </div>
+        </header>
+
+        <div class="gx-boss-bar-wrap">
+          <div class="gx-boss-bar-head">
+            <span>👾 THE LEXICON OVERLORD</span>
+            <span id="bs-hp-text">BOSS HP 10 / 10</span>
+          </div>
+          <div class="gx-boss-track"><div id="bs-hp-fill" class="gx-boss-fill"></div></div>
+        </div>
+
+        <div class="gx-challenge-panel boss-dock">
+          <div class="gx-ch-panel-head">
+            <span id="bs-phase-tag" class="target-mode-badge">VOCABULARY STRIKE</span>
+            <button id="bs-speak-btn" class="btn btn-violet btn-sm hidden" type="button">🔊 Replay Audio</button>
+          </div>
+          <div id="bs-prompt" class="gx-ch-prompt"></div>
+          <div id="bs-sub" class="gx-ch-subprompt"></div>
+          <div id="bs-choices" class="gx-choices-grid hidden"></div>
+          <form id="bs-form" class="answer-form hidden" autocomplete="off">
+            <input id="bs-input" class="answer-input" type="text" placeholder="Type English answer to fire plasma strike..." autocomplete="off" spellcheck="false" />
+            <button class="btn-shoot" type="submit">🚀 STRIKE</button>
+          </form>
+          <div id="bs-feedback" class="feedback-line"></div>
+        </div>
+      </div>
+
+      <!-- ===================== 6-LEVEL CAMPAIGN: RESULT & ENDING ===================== -->
+      <section id="screen-c6-result" class="overlay screen-center hidden">
+        <div class="arcade-card wide-card gameover-card">
+          <div class="gameover-header">
+            <h2 id="c6-res-title" class="screen-title">LEVEL CLEARED!</h2>
+            <p id="c6-res-subtitle" class="screen-subtitle">Abandoned Space Station</p>
+            <div id="c6-res-stars" class="gx-res-stars"></div>
+          </div>
+
+          <div id="c6-res-story-box" class="gx-chapter-clear-box">
+            <p id="c6-res-story-text" style="font-weight:600; color:#e2e8f0;"></p>
+          </div>
+
+          <div id="c6-res-ending-box" class="gx-ending-box hidden">
+            <div id="c6-res-ending-speaker" class="gx-trans-speaker">🌍 ARIA-9 (1/3)</div>
+            <h3 id="c6-res-ending-title">THE OVERLORD FALLS</h3>
+            <p id="c6-res-ending-text"></p>
+            <button id="btn-c6-ending-next" class="btn btn-primary btn-sm" type="button">Next Story Scene →</button>
+          </div>
+
+          <div class="go-stats-grid">
+            <div class="go-stat"><span>Score</span><strong id="c6-res-score">0</strong></div>
+            <div class="go-stat"><span>Accuracy</span><strong id="c6-res-accuracy" class="text-emerald">100%</strong></div>
+            <div class="go-stat"><span>Time</span><strong id="c6-res-time">0s</strong></div>
+            <div class="go-stat"><span>XP Gained</span><strong id="c6-res-xp" style="color:#38bdf8;">+0</strong></div>
+            <div class="go-stat"><span>Coins</span><strong id="c6-res-coins" style="color:#facc15;">+0</strong></div>
+            <div class="go-stat"><span>Bonus</span><strong id="c6-res-optional">Standard</strong></div>
+          </div>
+
+          <div class="review-section">
+            <div class="review-header"><h3>📖 Shared Vocabulary Progress</h3></div>
+            <div id="c6-res-vocab-list" class="gx-vocab-summary-list"></div>
+          </div>
+
+          <div class="go-actions">
+            <button id="btn-c6-res-next" class="btn btn-emerald hidden" type="button">Next Level →</button>
+            <button id="btn-c6-res-retry" class="btn btn-primary" type="button">↻ Replay Level</button>
+            <button id="btn-c6-res-map" class="btn btn-ghost" type="button">🗺️ Campaign Map</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

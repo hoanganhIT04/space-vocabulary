@@ -1,0 +1,17 @@
+{
+  "name": "space-vocabulary",
+  "version": "1.0.0",
+  "description": "SPACE VOCABULARY - 2D Arcade Space Shooter English Learning Game built with Phaser 3",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "phaser": "^3.88.2"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
