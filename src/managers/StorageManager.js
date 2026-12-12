@@ -19,6 +19,7 @@ function createDefaultState() {
     correctWords: {},
     wordProgress: {},
     encounteredWords: {},
+    miniGameRecords: {},
     totalStats: {
       gamesPlayed: 0,
       totalCorrect: 0,
@@ -53,6 +54,7 @@ export class StorageManager {
         masteredWords: parsed.wordProgress ? { ...(parsed.masteredWords || {}) } : {},
         wordProgress: { ...(parsed.wordProgress || {}) },
         encounteredWords: { ...(parsed.encounteredWords || {}) },
+        miniGameRecords: { ...(parsed.miniGameRecords || {}) },
         totalStats: { ...fallback.totalStats, ...(parsed.totalStats || {}) }
       };
     } catch {
@@ -80,6 +82,28 @@ export class StorageManager {
 
   getHighScore(mode) {
     return this.state.highScores[mode] || 0;
+  }
+
+  getMiniGameRecord(gameId) {
+    const record = this.state.miniGameRecords[gameId];
+    return record ? { ...record } : null;
+  }
+
+  recordMiniGameEnd({ gameId, score, accuracy, timeSec, correctCount, incorrectCount }) {
+    const previous = this.state.miniGameRecords[gameId];
+    const record = {
+      plays: (previous?.plays || 0) + 1,
+      bestScore: Math.max(score, previous?.bestScore || 0),
+      bestAccuracy: Math.max(accuracy, previous?.bestAccuracy || 0),
+      bestTimeSec: previous ? Math.min(timeSec, previous.bestTimeSec) : timeSec,
+      lastPlayedAt: Date.now()
+    };
+    this.state.miniGameRecords[gameId] = record;
+    this.state.totalStats.gamesPlayed += 1;
+    this.state.totalStats.totalCorrect += correctCount;
+    this.state.totalStats.totalIncorrect += incorrectCount;
+    this.save();
+    return { ...record };
   }
 
   getAllStats() {

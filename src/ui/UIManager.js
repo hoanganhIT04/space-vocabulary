@@ -8,13 +8,13 @@ import {
 } from '../utils/telexGuard.js';
 
 export class UIManager {
-  constructor({ game, storage, vocab, audio, eventBus, campaign = null }) {
+  constructor({ game, storage, vocab, audio, eventBus, miniGames }) {
     this.game = game;
     this.storage = storage;
     this.vocab = vocab;
     this.audio = audio;
     this.events = eventBus;
-    this.campaign = campaign;
+    this.miniGames = miniGames;
 
     this.currentScreen = 'menu';
     this.lastSessionConfig = null;
@@ -36,6 +36,7 @@ export class UIManager {
 
     this._cacheElements();
     this._populateStaticDropdowns();
+    this._renderMiniGameCards();
     this._bindDOMEvents();
     this._bindGameEvents();
     this._syncSettingsUI();
@@ -61,7 +62,6 @@ export class UIManager {
     this.menuMissed = document.getElementById('menu-missed');
 
     // Mode metas
-    this.modeCampaign6Meta = document.getElementById('mode-campaign6-meta');
     this.modeEndlessMeta = document.getElementById('mode-endless-meta');
     this.modePracticeMeta = document.getElementById('mode-practice-meta');
     this.modeBossMeta = document.getElementById('mode-boss-meta');
@@ -122,7 +122,6 @@ export class UIManager {
     this.goAccuracy = document.getElementById('go-accuracy');
     this.goReviewCount = document.getElementById('go-review-count');
     this.goReviewList = document.getElementById('go-review-list');
-    this.btnGoNextLevel = document.getElementById('btn-go-next-level');
     this.btnGoPracticeMissed = document.getElementById('btn-go-practice-missed');
 
     // Vocabulary browser
@@ -159,26 +158,6 @@ export class UIManager {
 
   _bindDOMEvents() {
     // Main Menu buttons
-    document.getElementById('btn-menu-campaign6').addEventListener('click', () => {
-      this.audio.playClick();
-      this.openStoryCampaign();
-    });
-
-    document.getElementById('btn-menu-play').addEventListener('click', () => {
-      this.audio.playClick();
-      this.startGame({ mode: GAME_MODES.ENDLESS });
-    });
-
-    document.getElementById('btn-menu-modes').addEventListener('click', () => {
-      this.audio.playClick();
-      this.showScreen('modes');
-    });
-
-    document.getElementById('btn-menu-practice').addEventListener('click', () => {
-      this.audio.playClick();
-      this.showScreen('practiceSetup');
-    });
-
     document.getElementById('btn-menu-vocab').addEventListener('click', () => {
       this.audio.playClick();
       this.showScreen('vocab');
@@ -198,11 +177,6 @@ export class UIManager {
     });
 
     // Mode Selection buttons
-    document.getElementById('btn-open-campaign6').addEventListener('click', () => {
-      this.audio.playClick();
-      this.openStoryCampaign();
-    });
-
     document.getElementById('btn-start-endless').addEventListener('click', () => {
       this.audio.playClick();
       this.startGame({ mode: GAME_MODES.ENDLESS });
@@ -438,11 +412,6 @@ export class UIManager {
       this.returnToMainMenu();
     });
 
-    this.btnGoNextLevel.addEventListener('click', () => {
-      this.audio.playClick();
-      this.openStoryCampaign();
-    });
-
     this.btnGoPracticeMissed.addEventListener('click', () => {
       this.audio.playClick();
       const missedIds = (this.lastGameOverPayload?.missedWords || []).map((m) => m.word.id);
@@ -509,7 +478,7 @@ export class UIManager {
       this.resetConfirmPending = false;
       this.btnResetProgress.textContent = 'Progress Reset!';
       this.storage.resetProgress();
-      this.campaign?.progress.reset();
+
       this._refreshMenuStats();
       window.setTimeout(() => {
         this.btnResetProgress.textContent = 'Reset Learning Progress';
@@ -555,6 +524,10 @@ export class UIManager {
   }
 
   _bindGameEvents() {
+    for (const event of ['minigame:room', 'minigame:start', 'minigame:result']) {
+      this.events.on(event, () => this.showScreen('mini-game'));
+    }
+    this.events.on('minigame:home', () => this.showScreen('menu'));
     this.events.on('hud:update', (data) => {
       this.hudScoreVal.textContent = data.score.toLocaleString();
       this.hudComboVal.textContent = data.combo;
@@ -801,15 +774,28 @@ export class UIManager {
     if (screenName === 'settings') this._syncSettingsUI();
   }
 
-  openStoryCampaign() {
-    if (!this.campaign) return;
-    this.currentScreen = 'campaign6';
-    Object.values(this.screens).forEach((el) => el.classList.add('hidden'));
-    this.hud.classList.add('hidden');
-    this.campaign.openCampaignMap();
+  _renderMiniGameCards() {
+    const grid = document.getElementById('mini-game-grid');
+    const rooms = [{ id: 'asteroids', name: 'Bắn thiên thạch', icon: '🚀', description: 'Gõ đáp án để bảo vệ tàu. Chọn Endless, luyện tập hoặc Boss Rush.', accentHex: '#38bdf8' }, ...this.miniGames.rooms];
+    grid.replaceChildren();
+    for (const room of rooms) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'room-card';
+      button.dataset.roomId = room.id;
+      button.style.setProperty('--room-accent', room.accentHex);
+      button.innerHTML = '<span class="room-icon">' + room.icon + '</span><strong>' + this._escapeHtml(room.name) + '</strong><span class="room-card-description">' + this._escapeHtml(room.description) + '</span><span class="room-card-link">Vào phòng →</span>';
+      button.addEventListener('click', () => {
+        this.audio.playClick();
+        if (room.id === 'asteroids') this.showScreen('modes');
+        else this.miniGames.openRoom(room.id);
+      });
+      grid.appendChild(button);
+    }
   }
 
   startGame(config) {
+    this.miniGames.leave();
     this.lastSessionConfig = { ...config };
     this.answerInput.value = '';
     this._resetInputTrackers('');
@@ -841,7 +827,7 @@ export class UIManager {
     const stats = this.storage.getAllStats();
     const bestOverall = Math.max(
       stats.highScores.endless || 0,
-      stats.highScores.campaign || 0,
+      ...this.miniGames.rooms.map((room) => this.storage.getMiniGameRecord(room.id)?.bestScore || 0),
       stats.highScores.boss_rush || 0
     );
     this.menuBestScore.textContent = bestOverall.toLocaleString();
@@ -851,10 +837,6 @@ export class UIManager {
 
   _refreshModeMetas() {
     const stats = this.storage.getAllStats();
-    if (this.campaign && this.modeCampaign6Meta) {
-      const c6 = this.campaign.progress.getSummary();
-      this.modeCampaign6Meta.textContent = `Unlocked: Level ${c6.unlockedLevel} / ${c6.totalLevels} • ${c6.totalStars} / ${c6.maxStars} ⭐`;
-    }
     this.modeEndlessMeta.textContent = `Best: ${(stats.highScores.endless || 0).toLocaleString()} pts • Best Wave ${stats.bestWave}`;
     this.modePracticeMeta.textContent = `${this.vocab.allWords.length} words • ${stats.missedCount} to review`;
     this.modeBossMeta.textContent = `Best Streak: ${stats.bestBossRush} Boss${stats.bestBossRush === 1 ? '' : 'es'}`;
@@ -893,7 +875,6 @@ export class UIManager {
     this.goMissed.textContent = payload.missedAnswers;
     this.goAccuracy.textContent = `${payload.accuracy}%`;
 
-    this.btnGoNextLevel.classList.add('hidden');
 
     // Vocabulary review list
     const missed = payload.missedWords || [];
