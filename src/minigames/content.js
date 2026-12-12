@@ -45,4 +45,3 @@ export const SYNONYM_ANTONYM_PAIRS = [
   { wordId: 'dai-15', left: 'punctual', right: 'late', relation: 'ANTONYM' },
   { wordId: 'dai-14', left: 'grateful', right: 'thankful', relation: 'SYNONYM' }
 ];
-
