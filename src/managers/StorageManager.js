@@ -23,6 +23,7 @@ function createDefaultState() {
       gamesPlayed: 0,
       totalCorrect: 0,
       totalIncorrect: 0,
+      totalMissed: 0,
       totalDestroyed: 0
     }
   };
@@ -97,10 +98,11 @@ export class StorageManager {
     };
   }
 
-  recordGameEnd({ mode, score, wave, bossesDefeated, correct, incorrect, destroyed }) {
+  recordGameEnd({ mode, score, wave, bossesDefeated, correct, incorrect, missed = 0, destroyed }) {
     this.state.totalStats.gamesPlayed += 1;
     this.state.totalStats.totalCorrect += correct;
     this.state.totalStats.totalIncorrect += incorrect;
+    this.state.totalStats.totalMissed += missed;
     this.state.totalStats.totalDestroyed += destroyed;
 
     let isNewHighScore = false;

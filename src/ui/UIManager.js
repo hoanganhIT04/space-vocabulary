@@ -118,6 +118,7 @@ export class UIManager {
     this.goDestroyed = document.getElementById('go-destroyed');
     this.goCorrect = document.getElementById('go-correct');
     this.goIncorrect = document.getElementById('go-incorrect');
+    this.goMissed = document.getElementById('go-missed');
     this.goAccuracy = document.getElementById('go-accuracy');
     this.goReviewCount = document.getElementById('go-review-count');
     this.goReviewList = document.getElementById('go-review-list');
@@ -889,6 +890,7 @@ export class UIManager {
     this.goDestroyed.textContent = payload.asteroidsDestroyed;
     this.goCorrect.textContent = payload.correctAnswers;
     this.goIncorrect.textContent = payload.incorrectAnswers;
+    this.goMissed.textContent = payload.missedAnswers;
     this.goAccuracy.textContent = `${payload.accuracy}%`;
 
     this.btnGoNextLevel.classList.add('hidden');

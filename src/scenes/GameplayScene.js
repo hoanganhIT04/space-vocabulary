@@ -949,6 +949,7 @@ export class GameplayScene extends Phaser.Scene {
       bossesDefeated: summary.bossesDefeated,
       correct: summary.correctAnswers,
       incorrect: summary.incorrectAnswers,
+      missed: summary.missedAnswers,
       destroyed: summary.asteroidsDestroyed
     });
 
