@@ -5,9 +5,10 @@ import { tracks } from './data.js';
 import { icon, mascot, escapeHtml } from './ui.js';
 import { renderLearn, bindLearn } from './pages/learn.js';
 import { renderLesson, bindLesson } from './pages/lesson.js';
+import { renderReview, bindReview } from './pages/review.js';
 
 const root = document.getElementById('platform');
-const pages = { learn: { render: renderLearn, bind: bindLearn }, lesson: { render: renderLesson, bind: bindLesson } };
+const pages = { learn: { render: renderLearn, bind: bindLearn }, lesson: { render: renderLesson, bind: bindLesson }, review: { render: renderReview, bind: bindReview } };
 const nav = [['learn', 'path', 'Lộ trình học'], ['review', 'review', 'Ôn tập'], ['dictionary', 'book', 'Tra từ vựng'], ['games', 'game', 'Mini game'], ['profile', 'user', 'Hồ sơ của bạn']];
 export const app = {
   go(route) { if (location.hash === `#/${route}`) render(); else location.hash = `/${route}`; },
