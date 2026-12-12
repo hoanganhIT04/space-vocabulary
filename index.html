@@ -2,8 +2,10 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>SPACE VOCABULARY — Arcade English Space Shooter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#18aa91" />
+    <meta name="description" content="Lingo Orbit — Học tiếng Anh mỗi ngày qua lộ trình Tổng quát, TOEIC, IELTS và mini game." />
+    <title>Lingo Orbit — Mỗi ngày một bước tiến</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,7 +15,8 @@
     <link rel="stylesheet" href="./src/styles/main.css" />
   </head>
   <body>
-    <div id="app">
+    <div id="platform"></div>
+    <div id="app" class="hidden">
       <!-- Phaser 3 Canvas Container -->
       <div id="game-container" aria-label="Space Vocabulary Game Canvas"></div>
 
@@ -630,6 +633,6 @@
       </section>
     </div>
 
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/platform/main.js"></script>
   </body>
 </html>

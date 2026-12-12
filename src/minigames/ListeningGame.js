@@ -2,8 +2,9 @@ import { MiniGameController, matchesEnglish } from './MiniGameController.js';
 import { pickWords, shuffle } from './wordSelection.js';
 
 export function buildListeningDeck(vocab) {
-  const words = pickWords(vocab, 8);
-  const distractors = (word, count) => shuffle(vocab.allWords.filter((other) => other.id !== word.id && ['A1', 'A2'].includes(other.difficulty))).slice(0, count);
+  const difficulties = vocab.learningTrack && vocab.learningTrack !== 'general' ? ['B1', 'B2'] : ['A1', 'A2'];
+  const words = pickWords(vocab, 8, { difficulties });
+  const distractors = (word, count) => shuffle(vocab.allWords.filter((other) => other.id !== word.id && difficulties.includes(other.difficulty))).slice(0, count);
   return words.map((word, index) => {
     if (index < 6) {
       const sentence = index >= 3;

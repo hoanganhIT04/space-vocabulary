@@ -19,7 +19,7 @@ import { UIManager } from './ui/UIManager.js';
 import { MiniGameManager } from './minigames/MiniGameManager.js';
 import { MiniGameUIManager } from './minigames/MiniGameUIManager.js';
 
-function initApp() {
+export function initApp() {
   const storage = new StorageManager();
   const audio = new AudioManager(storage);
   const vocab = new VocabularyManager(storage);
@@ -66,4 +66,3 @@ function initApp() {
   window.__SPACE_VOCAB__ = { game, storage, vocab, audio, ui, miniGames, miniGameUi };
 }
 
-window.addEventListener('DOMContentLoaded', initApp);

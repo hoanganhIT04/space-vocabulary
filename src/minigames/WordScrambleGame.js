@@ -3,7 +3,8 @@ import { pickWords, shuffle } from './wordSelection.js';
 import { WORD_ICONS } from './content.js';
 
 export function buildScrambleDeck(vocab) {
-  return pickWords(vocab, 8, { minLength: 4, maxLength: 10 }).map((word) => {
+  const examTrack = vocab.learningTrack && vocab.learningTrack !== 'general';
+  return pickWords(vocab, 8, { minLength: 4, maxLength: examTrack ? 14 : 10, difficulties: examTrack ? ['B1', 'B2'] : ['A1', 'A2'] }).map((word) => {
     const letters = word.en.toUpperCase().split('');
     let scrambled = shuffle(letters);
     if (scrambled.join('') === letters.join('')) scrambled = [...letters.slice(1), letters[0]];
