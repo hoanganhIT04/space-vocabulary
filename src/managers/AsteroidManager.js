@@ -157,13 +157,13 @@ export class AsteroidManager {
     container.setDepth(type.key === 'boss' ? 18 : 15);
 
     // Reticle behind sprite
-    const reticle = this.scene.add.image(0, 0, 'target_reticle');
+    const reticle = this.scene.add.image(0, 0, 'orbit_reticle');
     reticle.setScale(type.scale * 0.98);
     reticle.setVisible(false);
     container.add(reticle);
 
     // Main asteroid sprite
-    const sprite = this.scene.add.image(0, 0, type.texture);
+    const sprite = this.scene.add.image(0, 0, `orbit_asteroid_${type.key}`);
     sprite.setScale(type.scale * (width < 520 ? 0.82 : 0.94));
     container.add(sprite);
 
@@ -173,27 +173,27 @@ export class AsteroidManager {
     container.add(cardBg);
 
     const badgeText = this.scene.add.text(0, cardY - 19, '', {
-      fontFamily: '"Space Grotesk", "Segoe UI", system-ui, sans-serif',
+      fontFamily: 'Nunito, "Segoe UI", sans-serif',
       fontSize: '10px',
       fontStyle: 'bold',
-      color: type.accentColor
+      color: '#93a17e'
     }).setOrigin(0.5);
     container.add(badgeText);
 
     const promptText = this.scene.add.text(0, cardY + 1, '', {
-      fontFamily: '"Space Grotesk", "Segoe UI", system-ui, sans-serif',
+      fontFamily: 'Nunito, "Segoe UI", sans-serif',
       fontSize: width < 520 ? '14px' : '16px',
       fontStyle: 'bold',
-      color: '#f8fafc',
+      color: '#486d59',
       align: 'center'
     }).setOrigin(0.5);
     container.add(promptText);
 
     const hintText = this.scene.add.text(0, cardY + 21, '', {
-      fontFamily: '"Space Grotesk", "Segoe UI", system-ui, sans-serif',
+      fontFamily: 'Nunito, "Segoe UI", sans-serif',
       fontSize: '11px',
       fontStyle: 'bold',
-      color: '#34d399',
+      color: '#579b79',
       align: 'center'
     }).setOrigin(0.5);
     hintText.setVisible(false);
@@ -264,16 +264,20 @@ export class AsteroidManager {
 
   _redrawCard(asteroid) {
     const isSelected = asteroid.id === this.selectedId;
-    const badgeParts = [asteroid.challenge.modeBadge];
-    if (asteroid.type.badge) badgeParts.push(asteroid.type.badge);
+    const badgeParts = [asteroid.challenge.modeBadge === 'MISSING' ? 'ĐIỀN CHỮ' : asteroid.challenge.modeBadge];
+    if (asteroid.type.badge) badgeParts.push(({armored:'GIÁP',golden:'VÀNG +35',fast:'NHANH',boss:'BOSS'})[asteroid.type.key]);
     if (asteroid.maxHp > 1) badgeParts.push(`HP ${asteroid.hp}/${asteroid.maxHp}`);
     asteroid.badgeText.setText(badgeParts.join(' • '));
+    asteroid.promptText.setWordWrapWidth(Math.min(230, this.scene.scale.width - 64), true);
     asteroid.promptText.setText(asteroid.challenge.prompt);
+    asteroid.promptText.y = asteroid.cardY + Math.max(0, (asteroid.promptText.height - 22) / 2);
 
     const hasHint = Boolean(asteroid.hintDisplay);
     asteroid.hintText.setVisible(hasHint);
     if (hasHint) {
+      asteroid.hintText.setWordWrapWidth(Math.min(230, this.scene.scale.width - 64), true);
       asteroid.hintText.setText(asteroid.hintDisplay);
+      asteroid.hintText.y = asteroid.promptText.y + asteroid.promptText.height / 2 + 13;
     }
 
     const contentWidth = Math.max(
@@ -283,18 +287,20 @@ export class AsteroidManager {
       96
     );
     const padX = 16;
-    const cardW = Math.min(270, contentWidth + padX * 2);
-    const cardH = hasHint ? 62 : 44;
+    const cardW = Math.min(270, this.scene.scale.width - 28, contentWidth + padX * 2);
+    const cardH = 22 + asteroid.badgeText.height + asteroid.promptText.height + (hasHint ? asteroid.hintText.height + 7 : 0);
+    asteroid.cardWidth = cardW;
+    asteroid.container.x = Phaser.Math.Clamp(asteroid.container.x, cardW / 2 + 10, this.scene.scale.width - cardW / 2 - 10);
     const topY = asteroid.cardY - 28;
 
     const g = asteroid.cardBg;
     g.clear();
-    g.fillStyle(isSelected ? 0x0f172a : 0x090d1f, isSelected ? 0.94 : 0.84);
+    g.fillStyle(isSelected ? 0xeff8e9 : 0xfffefa, .98);
     g.fillRoundedRect(-cardW / 2, topY, cardW, cardH, 10);
 
     const borderColor = isSelected
-      ? 0x00f0ff
-      : Phaser.Display.Color.HexStringToColor(asteroid.type.accentColor).color;
+      ? 0x76b69a
+      : 0xd6e3cd;
     g.lineStyle(isSelected ? 2.5 : 1.5, borderColor, isSelected ? 1 : 0.78);
     g.strokeRoundedRect(-cardW / 2, topY, cardW, cardH, 10);
   }
@@ -309,10 +315,10 @@ export class AsteroidManager {
     const y = asteroid.type.key === 'boss' ? -72 : -50;
     const ratio = Math.max(0, asteroid.hp / asteroid.maxHp);
 
-    asteroid.hpBg.fillStyle(0x0f172a, 0.9);
+    asteroid.hpBg.fillStyle(0xe6ddcc, 0.9);
     asteroid.hpBg.fillRoundedRect(-barW / 2 - 2, y - 2, barW + 4, barH + 4, 4);
 
-    const color = asteroid.type.key === 'boss' ? 0xf97316 : 0xa855f7;
+    const color = asteroid.type.key === 'boss' ? 0xd89a73 : 0xa990c9;
     asteroid.hpFill.fillStyle(color, 1);
     if (ratio > 0) {
       asteroid.hpFill.fillRoundedRect(-barW / 2, y, barW * ratio, barH, 3);
@@ -468,6 +474,8 @@ export class AsteroidManager {
           const halfW = this.scene.scale.width * 0.5;
           const amp = Math.min(130, this.scene.scale.width * 0.2);
           a.container.x = halfW + Math.sin(a.wobblePhase) * amp;
+          const margin = (a.cardWidth || 200) / 2 + 10;
+          a.container.x = Phaser.Math.Clamp(a.container.x, margin, this.scene.scale.width - margin);
         }
       }
 
@@ -512,6 +520,7 @@ export class AsteroidManager {
     this.asteroids.forEach((a) => {
       if (a.destroyed) return;
       a.container.x = Phaser.Math.Clamp(a.container.x, margin, Math.max(margin + 10, width - margin));
+      this._redrawCard(a);
     });
   }
 }

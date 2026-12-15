@@ -81,15 +81,15 @@ export class PowerUpManager {
     const container = this.scene.add.container(x, y);
     container.setDepth(26);
 
-    const sprite = this.scene.add.image(0, 0, def.texture);
+    const sprite = this.scene.add.image(0, 0, `orbit_${def.texture}`);
     container.add(sprite);
 
     const label = this.scene.add.text(0, 26, def.shortLabel, {
-      fontFamily: '"Space Grotesk", "Segoe UI", sans-serif',
+      fontFamily: 'Nunito, "Segoe UI", sans-serif',
       fontSize: '10px',
       fontStyle: 'bold',
-      color: def.color,
-      backgroundColor: '#090d1fdd',
+      color: '#8e9e80',
+      backgroundColor: '#fffefa',
       padding: { x: 5, y: 2 }
     }).setOrigin(0.5);
     container.add(label);
@@ -140,12 +140,12 @@ export class PowerUpManager {
     drop.container.destroy(true);
     this.drops = this.drops.filter((d) => d !== drop);
 
-    const floatTxt = this.scene.add.text(x, y, `${def.icon} ${def.name}!`, {
-      fontFamily: '"Space Grotesk", "Segoe UI", sans-serif',
+    const floatTxt = this.scene.add.text(x, y, def.shortLabel, {
+      fontFamily: 'Nunito, "Segoe UI", sans-serif',
       fontSize: '13px',
       fontStyle: 'bold',
-      color: def.color,
-      stroke: '#090d1f',
+      color: '#79976c',
+      stroke: '#fffefa',
       strokeThickness: 4
     }).setOrigin(0.5).setDepth(35);
 
@@ -159,7 +159,8 @@ export class PowerUpManager {
     });
 
     if (this.onToast) {
-      this.onToast(`${def.icon} ${def.name} collected — ${def.description}`, 'powerup');
+      const messages = { shield:'Khiên đã sẵn sàng: chặn một lần va chạm.', slow_motion:'Thiên thạch đang chậm lại trong 7 giây.', radar_hint:'Thêm một lượt gợi ý.', space_bomb:'Thêm một quả bom.', double_score:'Nhân đôi điểm trong 10 giây!' };
+      this.onToast(messages[def.key], 'powerup');
     }
     this._emitState();
   }

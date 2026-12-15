@@ -15,7 +15,7 @@ export class MissileManager {
   launch({ fromX, fromY, targetAsteroid, solvedChallenge, isLethal, onImpact }) {
     if (!targetAsteroid || targetAsteroid.destroyed) return null;
 
-    const sprite = this.scene.add.image(fromX, fromY, 'missile');
+    const sprite = this.scene.add.image(fromX, fromY, 'orbit_missile');
     sprite.setDepth(25);
     sprite.setScale(0.95);
 
