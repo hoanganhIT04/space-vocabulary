@@ -110,11 +110,10 @@ export class WordScrambleGame extends MiniGameController {
       }
     } else {
       this.audio.playIncorrect();
+      st.picked = []; this.input.value = ''; this.guard.reset('');
+      this.render();
       this.feedback.className = 'mg-feedback error';
       this.feedback.textContent = 'Chưa đúng, thử xếp lại các chữ hoặc gõ đáp án nhé.';
-      st.picked = []; this.input.value = ''; this.guard.reset('');
-      const index = st.index;
-      this._schedule(() => { if (this.state?.index === index) this.render(); }, 650);
     }
   }
 }

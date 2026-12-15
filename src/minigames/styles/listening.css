@@ -31,3 +31,4 @@ body.orbit-minigame .listening-footnote { display:flex; align-items:center; gap:
 body.orbit-minigame .listening-footnote .icon { width:13px; height:13px; }
 @keyframes listening-wave { to { transform:scaleY(.4); } }
 @media(max-width:580px) { body.orbit-minigame .listening-choices { grid-template-columns:1fr; } body.orbit-minigame .listening-player { margin:23px 0 18px; } body.orbit-minigame .listening-studio #rd-prompt { font-size:19px; } body.orbit-minigame .listening-studio .mg-session-footer { flex-direction:column; align-items:flex-start; gap:8px; } body.orbit-minigame .listening-answer { flex-direction:column; } body.orbit-minigame .listening-choice { min-height:53px; } }
+@media(max-width:580px) { body.orbit-minigame .listening-speaker { width:72px; height:72px; margin:17px 0; border-radius:23px; } body.orbit-minigame .listening-wave { height:35px; } body.orbit-minigame .listening-footnote { display:none; } }
