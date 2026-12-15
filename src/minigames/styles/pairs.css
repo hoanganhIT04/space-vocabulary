@@ -1,0 +1,28 @@
+body.orbit-minigame .pair-studio { max-width:920px; }
+body.orbit-minigame .pair-rounds { display:flex; align-items:center; gap:9px; margin-bottom:30px; }
+body.orbit-minigame .pair-round { display:inline-flex; align-items:center; gap:7px; background:#f2f5ed; color:#a0ad95; padding:7px 12px; border-radius:9px; font-size:10px; font-weight:900; }
+body.orbit-minigame .pair-round>span { width:18px; height:18px; border:1px solid #dce5d3; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:9px; }
+body.orbit-minigame .pair-round .icon { width:9px; height:9px; }
+body.orbit-minigame .pair-round.current { background:#e6f6eb; color:#27966e; }
+body.orbit-minigame .pair-round.current>span { border-color:#afdac0; background:#fff; }
+body.orbit-minigame .pair-round.complete { color:#78ac7e; background:#f0f7e9; }
+body.orbit-minigame .pair-heading { display:flex; align-items:center; gap:15px; justify-content:space-between; margin-bottom:28px; }
+body.orbit-minigame .pair-heading h1 { font-size:27px; }
+body.orbit-minigame .pair-count { background:#f0f7e9; border:1px solid #dceace; color:#7c9e68; border-radius:10px; padding:9px 13px; font-size:11px; font-weight:900; white-space:nowrap; }
+body.orbit-minigame .pair-column-headings { display:grid; grid-template-columns:1fr 1fr; gap:82px; margin:0 3px 11px; font-size:9px; font-weight:900; letter-spacing:1.3px; color:#a6b39a; }
+body.orbit-minigame .pair-studio .cn-board { gap:82px; padding:0; }
+body.orbit-minigame .pair-studio .cn-col { gap:12px; }
+body.orbit-minigame .pair-studio .cn-node { min-height:60px; padding:14px 17px; border:2px solid #e2eadb; background:#fff; color:#4a7057; font:900 15px 'Nunito','Segoe UI',sans-serif; box-shadow:0 4px 0 #e8eedf; border-radius:13px; gap:10px; }
+body.orbit-minigame .pair-studio .cn-node:hover:not(:disabled) { border-color:#a4d4b5; background:#f8fcf2; }
+body.orbit-minigame .pair-studio .cn-node.selected { background:#e8f8ed; border-color:#53b48e; color:#1f946d; box-shadow:0 4px 0 #83c9a5; transform:translateY(-1px); }
+body.orbit-minigame .pair-studio .cn-node.matched { background:#f1f8e9; border-color:#d3e6c2; color:#8fad7a; box-shadow:0 3px 0 #e1ebd5; }
+body.orbit-minigame .pair-studio .cn-node small { font-size:8px; font-weight:800; color:#a8b49e; border:1px solid #e2e9d9; padding:3px 5px; border-radius:5px; }
+body.orbit-minigame .pair-studio .cn-node .pair-mark { margin-left:auto; width:17px; height:17px; border:1.5px solid #e3ebdc; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+body.orbit-minigame .pair-studio .cn-node.selected .pair-mark { background:#28ac87; border-color:#28ac87; }
+body.orbit-minigame .pair-studio .cn-node.selected .pair-mark:after { content:''; height:5px; width:5px; border-radius:50%; background:#fff; }
+body.orbit-minigame .pair-studio .cn-node.matched .pair-mark { background:#9bc27c; color:#fff; border-color:#9bc27c; }
+body.orbit-minigame .pair-mark .icon { width:9px; height:9px; }
+body.orbit-minigame .pair-studio .cn-node.visual>span:first-child { font-size:29px; margin:auto; }
+body.orbit-minigame .pair-footer { min-height:73px; background:#fafcf5; }
+body.orbit-minigame .pair-footer-note { font-size:10px; color:#a6b198; white-space:nowrap; }
+@media(max-width:680px) { body.orbit-minigame .pair-rounds { gap:5px; margin-bottom:24px; } body.orbit-minigame .pair-round { font-size:8px; padding:6px 7px; gap:5px; } body.orbit-minigame .pair-heading { align-items:flex-start; margin-bottom:23px; } body.orbit-minigame .pair-heading h1 { font-size:23px; } body.orbit-minigame .pair-heading .mg-kicker { font-size:7px; letter-spacing:1px; } body.orbit-minigame .pair-heading p { font-size:11px; } body.orbit-minigame .pair-count { font-size:9px; padding:6px 8px; margin-top:25px; } body.orbit-minigame .pair-column-headings, body.orbit-minigame .pair-studio .cn-board { gap:24px; } body.orbit-minigame .pair-column-headings { font-size:7px; letter-spacing:.7px; } body.orbit-minigame .pair-studio .cn-node { min-height:57px; padding:11px 10px; font-size:12px; gap:4px; } body.orbit-minigame .pair-studio .cn-node small { font-size:7px; padding:2px 3px; } body.orbit-minigame .pair-studio .cn-node .pair-mark { width:12px; height:12px; } body.orbit-minigame .pair-studio .cn-col { gap:11px; } body.orbit-minigame .pair-footer { flex-direction:column; align-items:flex-start; gap:4px; } body.orbit-minigame .pair-footer-note { font-size:9px; } }

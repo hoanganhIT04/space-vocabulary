@@ -1,7 +1,9 @@
-import { icon as uiIcon, escapeHtml as uiEscape } from '../platform/ui.js';
+import { icon as uiIcon } from '../platform/ui.js';
 import { MiniGameController } from './MiniGameController.js';
 import { pickWords, shuffle } from './wordSelection.js';
 import { WORD_ICONS, SYNONYM_ANTONYM_PAIRS } from './content.js';
+import { mountGameScreen, updateGameProgress } from './gameView.js';
+import { pairView } from './views/pairs.js';
 
 export function buildPairRounds(vocab) {
   const words = pickWords(vocab, 5);
@@ -25,6 +27,7 @@ export function buildPairRounds(vocab) {
 export class PairMatchGame extends MiniGameController {
   constructor(context) {
     super(context, 'pairs', 'mg-word-connection');
+    mountGameScreen('mg-word-connection', 'pairs', pairView());
     this.left = document.getElementById('cn-left-col');
     this.right = document.getElementById('cn-right-col');
     this.svg = document.getElementById('cn-wires-svg');
@@ -51,8 +54,12 @@ export class PairMatchGame extends MiniGameController {
     if (!st) return;
     const roundIndex = st.round;
     const round = st.rounds[roundIndex];
-    document.getElementById('cn-circuit-title').innerHTML = `${uiIcon('link')} ${uiEscape(round.title)}`;
-    document.getElementById('cn-circuit-sub').textContent = `Vòng ${roundIndex + 1} / ${st.rounds.length} · Chọn một mục bên trái rồi nối với bên phải`;
+    document.getElementById('cn-circuit-title').textContent = round.title;
+    document.getElementById('cn-circuit-sub').textContent = ['Chọn một từ, rồi chọn nghĩa phù hợp.', 'Chọn từ tiếng Anh và hình minh họa tương ứng.', 'Ghép từ theo quan hệ được ghi trên thẻ.'][roundIndex];
+    document.getElementById('cn-right-label').textContent = ['NGHĨA TIẾNG VIỆT', 'HÌNH MINH HỌA', 'TỪ TƯƠNG ỨNG'][roundIndex];
+    document.getElementById('cn-pair-count').textContent = `${st.matched.size} / ${round.pairs.length} cặp`;
+    document.getElementById('cn-phase-steps').innerHTML = ['Từ & nghĩa', 'Từ & hình', 'Liên kết từ'].map((name, i) => `<span class="pair-round ${i === roundIndex ? 'current' : i < roundIndex ? 'complete' : ''}" ${i === roundIndex ? 'aria-current="step"' : ''}><span>${i < roundIndex ? uiIcon('check') : i + 1}</span>${name}</span>`).join('');
+    updateGameProgress(this.screen, st.rounds.slice(0, roundIndex).reduce((sum, r) => sum + r.pairs.length, 0) + st.matched.size, st.rounds.reduce((sum, r) => sum + r.pairs.length, 0), `Vòng ${roundIndex + 1} / ${st.rounds.length}`);
     document.getElementById('cn-combo').textContent = `Combo ${st.combo}`;
     document.getElementById('cn-score').textContent = st.score;
     for (const [side, pairs, column] of [['left', round.pairs, this.left], ['right', st.rightOrder, this.right]]) {
@@ -63,7 +70,8 @@ export class PairMatchGame extends MiniGameController {
         button.type = 'button'; button.dataset.pairId = pair.id;
         button.className = `cn-node cn-${side} ${matched ? 'matched' : ''} ${side === 'left' && st.selected === pair.id ? 'selected' : ''} ${side === 'right' && pair.visual ? 'visual' : ''}`;
         button.disabled = matched || st.transitioning;
-        button.innerHTML = `<span>${this._esc(pair[side])}</span>${side === 'left' && pair.tag ? `<small>${this._esc(pair.tag)}</small>` : ''}`;
+        if (side === 'left') button.setAttribute('aria-pressed', String(st.selected === pair.id));
+        button.innerHTML = `<span>${this._esc(pair[side])}</span>${side === 'left' && pair.tag ? `<small>${this._esc(pair.tag)}</small>` : ''}<span class="pair-mark" aria-hidden="true">${matched ? uiIcon('check') : ''}</span>`;
         button.addEventListener('click', () => {
           if (this.state !== st || st.round !== roundIndex || st.transitioning || st.matched.has(pair.id)) return;
           this.audio.playClick();
@@ -96,11 +104,11 @@ export class PairMatchGame extends MiniGameController {
         }, 500);
       }
       this.render();
-      this.feedback.className = 'feedback-line correct';
-      this.feedback.textContent = `Nối đúng! +${points} điểm · Combo ${st.combo}`;
+      this.feedback.className = 'mg-feedback correct';
+      this.feedback.textContent = `Đúng rồi! Đã nối ${st.matched.size}/${st.rounds[st.round].pairs.length} cặp.`;
     } else {
       st.combo = 0; this.audio.playIncorrect(); this.render();
-      this.feedback.className = 'feedback-line error';
+      this.feedback.className = 'mg-feedback error';
       this.feedback.textContent = 'Hai mục chưa khớp. Thử nối lại nhé!';
     }
   }
@@ -119,7 +127,7 @@ export class PairMatchGame extends MiniGameController {
       const x1 = a.right - bounds.left, y1 = a.top + a.height / 2 - bounds.top;
       const x2 = b.left - bounds.left, y2 = b.top + b.height / 2 - bounds.top;
       const mid = (x1 + x2) / 2;
-      lines += `<path d="M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}" stroke="#facc15" stroke-width="3.5" fill="none" />`;
+      lines += `<path d="M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}" stroke="#acd4b6" stroke-width="2.5" stroke-linecap="round" fill="none" />`;
     }
     this.svg.innerHTML = lines;
   }

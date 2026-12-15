@@ -1,0 +1,5 @@
+import { gameTop } from '../gameView.js';
+
+export function pairView() {
+  return `<div class="mg-session-card pair-studio">${gameTop('Nối cặp', 'link', 'Vòng 1 / 3')}<div class="mg-session-body"><div id="cn-phase-steps" class="pair-rounds" aria-label="Các vòng chơi"></div><div class="pair-heading"><div><span class="mg-kicker">TÌM NHỮNG ĐIỀU THUỘC VỀ NHAU</span><h1 id="cn-circuit-title">Nối từ với nghĩa</h1><p id="cn-circuit-sub">Chọn một từ, rồi chọn nghĩa phù hợp.</p></div><span id="cn-pair-count" class="pair-count">0 / 5 cặp</span></div><div class="pair-column-headings"><span>TIẾNG ANH</span><span id="cn-right-label">NGHĨA TIẾNG VIỆT</span></div><div class="cn-board"><svg id="cn-wires-svg" class="cn-wires-svg" aria-hidden="true"></svg><div id="cn-left-col" class="cn-col"></div><div id="cn-right-col" class="cn-col"></div></div><output id="cn-score" hidden>0</output><output id="cn-combo" hidden>0</output></div><footer class="mg-session-footer pair-footer"><div id="cn-feedback" class="mg-feedback" role="status" aria-live="polite"></div><span class="pair-footer-note">Nối đúng để mở vòng tiếp theo</span></footer></div>`;
+}
