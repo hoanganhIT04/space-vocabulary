@@ -1,0 +1,62 @@
+body.orbit-minigame #app { --game-ink:#294b45; --game-muted:#819389; font-family:'Nunito','Segoe UI',sans-serif; }
+body.orbit-minigame:not(.orbit-explorer) #game-container { visibility:hidden; }
+body.orbit-minigame:has(.minigame-screen:not(.hidden)) .orbit-game-exit { display:none; }
+body.orbit-minigame .minigame-screen.screen-center { --game-accent:#20aa8d; --game-dark:#14866f; --game-soft:#eaf7ee; --game-line:#d9e9dc; background:#f8faf4; backdrop-filter:none; padding:34px 22px; align-items:flex-start; overflow-y:auto; pointer-events:auto; color:var(--game-ink); }
+body.orbit-minigame .minigame-screen[data-game=scramble] { --game-accent:#e7a347; --game-dark:#c28835; --game-soft:#fff5e3; --game-line:#f0dfbc; }
+body.orbit-minigame .minigame-screen[data-game=listening] { --game-accent:#9a83cd; --game-dark:#7f68b2; --game-soft:#f2edfb; --game-line:#e1d8ef; }
+body.orbit-minigame .mg-session-card { width:min(900px,100%); margin:auto; border:1.5px solid var(--game-line); border-radius:24px; background:#fffefa; box-shadow:0 5px 0 #e8eee2; overflow:hidden; flex-shrink:0; }
+body.orbit-minigame .mg-session-top { display:flex; align-items:center; gap:15px; padding:20px 25px; min-height:78px; }
+body.orbit-minigame .mg-back { height:37px; width:37px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; border:1.5px solid #e5ece0; border-radius:11px; background:#fff; color:#8ca08f; cursor:pointer; }
+body.orbit-minigame .mg-back .icon { width:13px; height:13px; }
+body.orbit-minigame .mg-back:hover { color:var(--game-dark); border-color:var(--game-accent); background:var(--game-soft); }
+body.orbit-minigame .mg-session-name { display:flex; align-items:center; gap:10px; font-size:15px; font-weight:900; }
+body.orbit-minigame .mg-brand-glyph { display:flex; color:var(--game-accent); }
+body.orbit-minigame .mg-brand-glyph .icon { width:19px; height:19px; }
+body.orbit-minigame .mg-session-count { margin-left:auto; white-space:nowrap; font-size:12px; font-weight:900; color:#93a08d; }
+body.orbit-minigame .mg-meter { background:#edf2e7; height:5px; overflow:hidden; }
+body.orbit-minigame .mg-meter>span { display:block; width:0; height:100%; background:var(--game-accent); border-radius:0 5px 5px 0; transition:width .25s; }
+body.orbit-minigame .mg-session-body { padding:30px 40px; }
+body.orbit-minigame .mg-kicker { display:block; color:var(--game-accent); font-size:9px; letter-spacing:1.8px; font-weight:1000; }
+body.orbit-minigame .mg-session-body h1, body.orbit-minigame .mg-room-body h1, body.orbit-minigame .mg-result-body h1 { color:var(--game-ink); font-size:28px; font-weight:1000; letter-spacing:-.6px; line-height:1.3; margin:8px 0; }
+body.orbit-minigame .mg-session-body p, body.orbit-minigame .mg-room-body>p, body.orbit-minigame .mg-result-body>p { color:var(--game-muted); font-size:13px; line-height:1.8; }
+body.orbit-minigame .mg-button { display:inline-flex; align-items:center; justify-content:center; gap:10px; font:900 13px 'Nunito','Segoe UI',sans-serif; min-height:45px; padding:11px 21px; border-radius:12px; border:1.5px solid transparent; cursor:pointer; transition:transform .12s,background .12s; white-space:nowrap; }
+body.orbit-minigame .mg-button .icon { width:15px; height:15px; }
+body.orbit-minigame .mg-button.mg-primary { background:var(--game-accent); color:#fff; border-color:var(--game-accent); box-shadow:0 4px 0 var(--game-dark); }
+body.orbit-minigame .mg-button.mg-secondary { color:#7a907e; background:#fff; border-color:#dfe8d9; box-shadow:0 3px 0 #e7eedf; }
+body.orbit-minigame .mg-button:hover:not(:disabled) { transform:translateY(-1px); }
+body.orbit-minigame .mg-button:active:not(:disabled) { transform:translateY(2px); box-shadow:none; }
+body.orbit-minigame .mg-button:disabled { opacity:.45; cursor:default; }
+body.orbit-minigame .mg-session-footer { border-top:1px solid #edf0e7; padding:20px 35px; display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:90px; }
+body.orbit-minigame .mg-feedback { color:#8c9b84; font-size:12px; line-height:1.7; min-height:21px; }
+body.orbit-minigame .mg-feedback.correct, body.orbit-minigame .mg-feedback .correct { color:#219b74; }
+body.orbit-minigame .mg-feedback.error, body.orbit-minigame .mg-feedback .error { color:#d38a62; }
+body.orbit-minigame .mg-feedback .icon { height:14px; width:14px; margin-right:6px; }
+body.orbit-minigame .mg-room-card { max-width:650px; }
+body.orbit-minigame .mg-room-card .mg-meter, body.orbit-minigame .mg-result-card .mg-meter { display:none; }
+body.orbit-minigame .mg-room-body { text-align:center; padding:24px 48px 30px; }
+body.orbit-minigame .mg-room-art, body.orbit-minigame .mg-result-art { display:flex; align-items:center; justify-content:center; width:96px; height:96px; border-radius:30px; background:var(--game-soft); color:var(--game-accent); margin:0 auto 22px; transform:rotate(-6deg); box-shadow:0 5px 0 var(--game-line); }
+body.orbit-minigame .mg-room-art .icon, body.orbit-minigame .mg-result-art .icon { height:40px; width:40px; transform:rotate(6deg); }
+body.orbit-minigame .mg-room-body>p { margin:0 auto; max-width:430px; }
+body.orbit-minigame .mg-room-meta { font-size:11px; color:var(--game-accent); background:var(--game-soft); padding:10px 15px; border-radius:10px; margin:20px 0; font-weight:800; }
+body.orbit-minigame .mg-room-instructions { text-align:left; padding:17px 20px; border:1.5px solid #e7eddf; border-radius:13px; margin-bottom:22px; background:#fafcf5; }
+body.orbit-minigame .mg-room-instructions h2 { font-size:12px; margin:0 0 6px; color:#729075; }
+body.orbit-minigame .mg-room-instructions p { font-size:12px; line-height:1.9; color:#8d9b83; }
+body.orbit-minigame .mg-room-body>.mg-button { width:100%; }
+body.orbit-minigame .mg-room-body>.mg-record { margin-top:18px; font-size:10px; color:#a1ae97; }
+body.orbit-minigame .mg-result-card { max-width:760px; }
+body.orbit-minigame .mg-result-body { padding:15px 40px 35px; text-align:center; }
+body.orbit-minigame .mg-result-art { background:#fff3d2; color:#dbac48; box-shadow:0 5px 0 #f4e1ab; }
+body.orbit-minigame .mg-result-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:26px 0 17px; }
+body.orbit-minigame .mg-result-stats>div { padding:18px 12px; background:var(--game-soft); border:1.5px solid var(--game-line); border-radius:14px; }
+body.orbit-minigame .mg-result-stats span { display:block; color:#8fa18b; font-size:10px; }
+body.orbit-minigame .mg-result-stats strong { display:block; margin-top:7px; color:var(--game-dark); font-size:26px; font-weight:1000; }
+body.orbit-minigame .mg-result-details { display:flex; justify-content:center; flex-wrap:wrap; gap:20px; font-size:10px; color:#9ba78f; }
+body.orbit-minigame .mg-result-vocabulary { border-top:1px solid #e8eee0; margin:24px 0; padding-top:22px; text-align:left; }
+body.orbit-minigame .mg-result-vocabulary h2 { font-size:13px; color:#67856b; margin-bottom:13px; }
+body.orbit-minigame #mini-result-words { display:flex; flex-wrap:wrap; gap:8px; max-height:200px; overflow:auto; }
+body.orbit-minigame #mini-result-words .gx-vocab-chip { color:#7c9379; background:#f4f8ee; border:1px solid #e1ead6; border-radius:9px; font-size:11px; padding:9px 12px; }
+body.orbit-minigame .mg-result-actions { display:flex; justify-content:center; gap:12px; }
+body.orbit-minigame .minigame-screen button:focus-visible, body.orbit-minigame .minigame-screen input:focus-visible { outline:3px solid #e8bc63; outline-offset:4px; }
+@media(max-width:680px) { body.orbit-minigame .minigame-screen.screen-center { padding:14px 12px 25px; } body.orbit-minigame .mg-session-card { border-radius:19px; } body.orbit-minigame .mg-session-top { padding:16px; gap:11px; min-height:70px; } body.orbit-minigame .mg-session-name { font-size:13px; gap:7px; } body.orbit-minigame .mg-session-count { font-size:10px; } body.orbit-minigame .mg-session-body { padding:25px 20px; } body.orbit-minigame .mg-session-body h1 { font-size:24px; } body.orbit-minigame .mg-session-footer { padding:18px 20px; gap:14px; } body.orbit-minigame .mg-room-body { padding:22px 22px 28px; } body.orbit-minigame .mg-room-body h1, body.orbit-minigame .mg-result-body h1 { font-size:25px; } body.orbit-minigame .mg-result-body { padding:12px 20px 27px; } body.orbit-minigame .mg-result-stats { gap:8px; } body.orbit-minigame .mg-result-stats strong { font-size:22px; } body.orbit-minigame .mg-result-details { gap:11px; } }
+@media(prefers-reduced-motion:reduce) { body.orbit-minigame .minigame-screen * { animation:none !important; transition:none !important; } }
+@media(max-width:680px) { body.orbit-minigame #mini-result-words { max-height:none; overflow:visible; } }

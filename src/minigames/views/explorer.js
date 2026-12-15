@@ -1,0 +1,6 @@
+import { icon } from '../../platform/ui.js';
+import { gameTop } from '../gameView.js';
+
+export function explorerView() {
+  return `<div class="explorer-head">${gameTop('Đi tìm đồ vật', 'astronaut', '0 / 6')}<div class="explorer-quest"><span class="explorer-guide">${icon('astronaut')}</span><div><span id="ex-npc-name" class="mg-kicker"></span><h1 id="ex-quest-text"></h1><p id="ex-clue-vi"></p></div><div class="explorer-island"><span id="ex-zone-step">KHU VỰC 1 / 2</span><strong id="ex-zone-name"></strong><span id="ex-crystal">${icon('gem')} Tinh thể chưa tìm thấy</span></div></div></div><div class="explorer-bottom"><div><p id="ex-feedback" role="status" aria-live="polite"></p><span class="explorer-help">${icon('keyboard')} WASD / phím mũi tên <i>·</i> Bấm đồ vật để đi tới</span></div><div class="explorer-pad" aria-label="Di chuyển"><button class="pad-up" data-ex-dir="0,-1" type="button" aria-label="Đi lên">${icon('down')}</button><button class="pad-left" data-ex-dir="-1,0" type="button" aria-label="Sang trái">${icon('left')}</button><button class="pad-right" data-ex-dir="1,0" type="button" aria-label="Sang phải">${icon('chevron')}</button><button class="pad-down" data-ex-dir="0,1" type="button" aria-label="Đi xuống">${icon('down')}</button></div></div><output id="ex-progress" hidden></output><output id="ex-score" hidden></output>`;
+}

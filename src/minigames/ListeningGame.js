@@ -1,5 +1,7 @@
 import { MiniGameController, matchesEnglish } from './MiniGameController.js';
 import { pickWords, shuffle } from './wordSelection.js';
+import { mountGameScreen, updateGameProgress } from './gameView.js';
+import { listeningView } from './views/listening.js';
 
 export function buildListeningDeck(vocab) {
   const difficulties = vocab.learningTrack && vocab.learningTrack !== 'general' ? ['B1', 'B2'] : ['A1', 'A2'];
@@ -34,6 +36,7 @@ export function buildListeningGap(word) {
 export class ListeningGame extends MiniGameController {
   constructor(context) {
     super(context, 'listening', 'mg-space-radio');
+    this.screen = mountGameScreen('mg-space-radio', 'listening', listeningView());
     const byId = (id) => document.getElementById(id);
     this.input = byId('rd-input'); this.form = byId('rd-form');
     this.choices = byId('rd-choices'); this.feedback = byId('rd-feedback');
@@ -52,24 +55,35 @@ export class ListeningGame extends MiniGameController {
     const st = this.state;
     if (!st || st.finished) return;
     const item = st.deck[st.index];
+    updateGameProgress(this.screen, st.index, st.deck.length, `Câu ${st.index + 1} / ${st.deck.length}`);
+    this.screen.querySelectorAll('[data-rd-band]').forEach((step) => {
+      step.classList.toggle('active', Number(step.dataset.rdBand) === item.band);
+      step.classList.toggle('complete', Number(step.dataset.rdBand) < item.band);
+    });
     document.getElementById('rd-band-label').textContent = ['NGHE TỪ', 'NGHE CÂU', 'NGHE VÀ ĐIỀN TỪ'][item.band - 1];
     document.getElementById('rd-progress').textContent = `CÂU ${st.index + 1} / ${st.deck.length}`;
     document.getElementById('rd-score').textContent = st.score;
     document.getElementById('rd-prompt').textContent = item.prompt;
     document.getElementById('rd-clue').textContent = item.clueVi;
-    this.feedback.textContent = '';
+    this.feedback.className = 'mg-feedback';
+    this.feedback.textContent = 'Cứ nghe lại bao nhiêu lần bạn cần.';
     const gap = item.kind === 'gap_fill';
     this.form.classList.toggle('hidden', !gap);
-    this.choices.className = gap ? 'hidden' : item.kind === 'sentence_choice' ? 'rd-choices-list' : 'gx-choices-grid';
+    this.choices.className = gap ? 'hidden' : `listening-choices${item.kind === 'sentence_choice' ? ' sentences' : ''}`;
     this.choices.replaceChildren();
     this.input.value = ''; this.guard.reset('');
     if (gap) {
       this._schedule(() => { if (this.state?.deck[this.state.index] === item) this.input.focus(); }, 40);
     } else {
-      for (const choice of item.choices) {
+      for (const [index, choice] of item.choices.entries()) {
         const button = document.createElement('button');
-        button.type = 'button'; button.className = 'gx-choice-btn'; button.textContent = choice.label;
-        button.addEventListener('click', () => this.answer(choice.isCorrect, item));
+        button.type = 'button'; button.className = 'listening-choice';
+        const number = document.createElement('span'); number.textContent = index + 1; number.setAttribute('aria-hidden', 'true');
+        button.append(number, document.createTextNode(choice.label));
+        button.addEventListener('click', () => {
+          this.answer(choice.isCorrect, item);
+          if (!choice.isCorrect) button.classList.add('is-wrong');
+        });
         this.choices.appendChild(button);
       }
     }
@@ -96,7 +110,7 @@ export class ListeningGame extends MiniGameController {
       else this.render();
     } else {
       this.audio.playIncorrect();
-      this.feedback.className = 'feedback-line error';
+      this.feedback.className = 'mg-feedback error';
       this.feedback.textContent = 'Chưa đúng. Bấm Nghe lại hoặc Nghe chậm rồi thử lại nhé.';
       this.input.value = ''; this.guard.reset('');
     }
@@ -111,12 +125,28 @@ export class ListeningGame extends MiniGameController {
     const utterance = new SpeechSynthesisUtterance(item.speakText);
     this.utterance = utterance;
     utterance.lang = 'en-US'; utterance.rate = rate;
+    const player = this.screen.querySelector('.listening-studio');
+    const status = this.screen.querySelector('#rd-play-status');
+    const isCurrent = () => this.state === st && this.utterance === utterance && st.deck[st.index] === item;
+    player.classList.remove('is-speaking');
+    status.textContent = 'Đang chuẩn bị giọng đọc…';
+    utterance.onstart = () => {
+      if (!isCurrent()) return;
+      player.classList.add('is-speaking');
+      status.textContent = rate < 0.8 ? 'Đang đọc chậm…' : 'Đang phát giọng đọc…';
+    };
+    utterance.onend = () => {
+      if (!isCurrent()) return;
+      player.classList.remove('is-speaking');
+      status.textContent = 'Bấm loa để nghe lại';
+    };
     utterance.onerror = () => {
-      if (this.state !== st || this.utterance !== utterance || st.deck[st.index] !== item) return;
-      this.feedback.className = 'feedback-line error';
+      if (!isCurrent()) return;
+      player.classList.remove('is-speaking');
+      status.textContent = 'Bấm loa để thử lại';
+      this.feedback.className = 'mg-feedback error';
       this.feedback.textContent = 'Chưa phát được giọng đọc. Bấm Nghe lại để thử lại.';
     };
-    this.eventBus.emit('minigame:radio:pulse');
     window.speechSynthesis.speak(utterance);
   }
 }

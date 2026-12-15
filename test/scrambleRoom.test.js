@@ -40,3 +40,38 @@ test('English answers retain normalization and accidental Telex recovery', () =>
   assert.equal(matchesEnglish('trê', 'tree'), true);
   assert.equal(matchesEnglish('aple', 'apple'), false);
 });
+
+test('a second submit during correct-answer feedback cannot answer the next word', () => {
+  const game = Object.create(WordScrambleGame.prototype), pending = [];
+  const word = { id: 'apple', en: 'apple' };
+  Object.assign(game, {
+    state: { deck: [{ word }, { word }], index: 0, picked: [], score: 0, correct: 0, incorrect: 0, learned: new Map(), missed: new Map() },
+    input: { value: 'apple' }, feedback: {}, checkButton: {},
+    storage: { recordWordAttempt() {} }, eventBus: { emit() {} }, audio: { playCorrect() {} },
+    _schedule(callback) { pending.push(callback); }, render() {},
+  });
+  game.submit(true); game.submit(true);
+  assert.equal(game.state.correct, 1);
+  assert.equal(game.state.index, 1);
+  assert.equal(pending.length, 1);
+  pending[0]();
+  assert.equal(game.state.transitioning, false);
+});
+
+test('a wrong answer resets immediately without a delayed render overwriting the retry', () => {
+  const game = Object.create(WordScrambleGame.prototype), pending = [];
+  let renders = 0;
+  Object.assign(game, {
+    state: { deck: [{ word: { id: 'apple', en: 'apple' } }], index: 0, picked: [1, 2], score: 0, correct: 0, incorrect: 0, learned: new Map(), missed: new Map() },
+    input: { value: 'aple' }, feedback: {}, guard: { reset() {} },
+    storage: { recordWordAttempt() {} }, eventBus: { emit() {} }, audio: { playIncorrect() {} },
+    _schedule(callback) { pending.push(callback); }, render() { renders++; }
+  });
+  game.submit(true);
+  assert.equal(game.state.incorrect, 1);
+  assert.equal(game.state.index, 0);
+  assert.deepEqual(game.state.picked, []);
+  assert.equal(game.input.value, '');
+  assert.equal(renders, 1);
+  assert.equal(pending.length, 0);
+});

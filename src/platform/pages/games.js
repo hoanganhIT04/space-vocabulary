@@ -34,6 +34,9 @@ async function launch(id, app) {
       runtime.storage.recordWordAttempt = (wordId, correct) => { original(wordId, correct); recordAnswer(wordId, correct); };
       const reward = (correct, total) => { state.xp += correct * 5; state.activity[today()] = (state.activity[today()] || 0) + total; save(); };
       runtime.miniGames.events.on('minigame:result', r => reward(r.correctCount, r.correctCount + r.incorrectCount));
+      for (const event of ['minigame:room', 'minigame:start', 'minigame:result']) {
+        runtime.miniGames.events.on(event, ({ room }) => { if (room.renderMode === 'dom') runtime.game.loop.sleep(); });
+      }
       runtime.miniGames.events.on('game:over', r => reward(r.correctAnswers || 0, (r.correctAnswers || 0) + (r.incorrectAnswers || 0)));
       runtime.miniGames.events.on('minigame:home', () => closeGame?.());
       const menu = runtime.ui.returnToMainMenu.bind(runtime.ui);
@@ -46,7 +49,7 @@ async function launch(id, app) {
     }
     runtime.storage.state = runtime.storage.load();
     runtime.audio.setSfxEnabled(runtime.storage.getSettings().sfxEnabled);
-    runtime.audio.setMusicEnabled(runtime.storage.getSettings().musicEnabled);
+    runtime.audio.setMusicEnabled(id === 'asteroids' && runtime.storage.getSettings().musicEnabled);
     const bank = supportsTrack(id) ? state.track : 'general';
     runtime.vocab.allWords = words.filter(w => w.track === bank);
     runtime.vocab.learningTrack = bank;
@@ -56,6 +59,8 @@ async function launch(id, app) {
     runtime.ui._populateStaticDropdowns();
     enhanceSelects(legacy); refreshSelects(legacy);
     document.body.classList.add('orbit-game');
+    document.body.classList.toggle('orbit-minigame', id !== 'asteroids');
+    document.body.classList.toggle('orbit-explorer', id === 'explorer');
     platform.classList.add('hidden');
     runtime.game.loop.wake();
     const exit = document.createElement('button'); exit.className = 'orbit-game-exit'; exit.innerHTML = '← Trạm mini game';
@@ -66,7 +71,7 @@ async function launch(id, app) {
       runtime.audio.stopMusic?.();
       runtime.audio.setMusicEnabled(false);
       runtime.game.loop.sleep();
-      legacy.classList.add('hidden'); platform.classList.remove('hidden'); document.body.classList.remove('orbit-game'); exit.remove(); closeGame = null;
+      legacy.classList.add('hidden'); platform.classList.remove('hidden'); document.body.classList.remove('orbit-game', 'orbit-minigame', 'orbit-explorer'); exit.remove(); closeGame = null;
       app.refresh();
     };
     exit.onclick = () => closeGame?.(); document.body.append(exit);
@@ -81,7 +86,7 @@ async function launch(id, app) {
     closeGame?.();
     runtime?.audio.setMusicEnabled(false);
     runtime?.game.loop.sleep();
-    legacy.classList.add('hidden'); platform.classList.remove('hidden'); document.body.classList.remove('orbit-game');
+    legacy.classList.add('hidden'); platform.classList.remove('hidden'); document.body.classList.remove('orbit-game', 'orbit-minigame', 'orbit-explorer');
     throw error;
   } finally { loading = false; }
 }

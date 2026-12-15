@@ -1,0 +1,33 @@
+body.orbit-minigame #mg-alien-explorer.minigame-screen { --game-accent:#20aa8d; --game-dark:#14866f; --game-soft:#eaf7ee; --game-line:#d9e9dc; background:transparent; padding:18px 24px; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; color:var(--game-ink); }
+body.orbit-minigame #mg-alien-explorer.hidden { display:none; }
+body.orbit-minigame .explorer-head { width:min(1000px,100%); margin:0 auto; background:#fffefa; border:1.5px solid #d8e8d7; border-radius:21px; overflow:hidden; box-shadow:0 4px 0 #e1ead9; }
+body.orbit-minigame .explorer-head .mg-session-top { min-height:59px; padding:12px 20px; }
+body.orbit-minigame .explorer-head .mg-back { pointer-events:auto; }
+body.orbit-minigame .explorer-quest { display:flex; align-items:center; gap:16px; padding:18px 23px; }
+body.orbit-minigame .explorer-guide { display:flex; align-items:center; justify-content:center; width:53px; height:57px; flex-shrink:0; background:#e9f6e8; border-radius:17px; color:#36a58c; }
+body.orbit-minigame .explorer-guide .icon { width:30px; height:30px; }
+body.orbit-minigame .explorer-quest h1 { font:1000 24px/1.4 'Nunito',sans-serif; color:#31564e; margin:4px 0 1px; }
+body.orbit-minigame .explorer-quest p { font-size:11px; color:#93a18b; }
+body.orbit-minigame .explorer-island { display:flex; flex-direction:column; gap:5px; padding-left:18px; margin-left:auto; border-left:1px solid #e8eddf; }
+body.orbit-minigame .explorer-island>span:first-child { font-size:8px; letter-spacing:1px; font-weight:900; color:#9faf94; }
+body.orbit-minigame .explorer-island strong { font-size:12px; color:#70906f; }
+body.orbit-minigame #ex-crystal { font-size:9px; color:#b4ab90; display:flex; align-items:center; gap:5px; }
+body.orbit-minigame #ex-crystal .icon { height:10px; width:10px; }
+body.orbit-minigame #ex-crystal.found { color:#c49336; }
+body.orbit-minigame .explorer-bottom { width:min(1000px,100%); margin:0 auto; display:flex; align-items:flex-end; justify-content:space-between; gap:15px; }
+body.orbit-minigame #ex-feedback { max-width:650px; background:#fffefa; border:1px solid #e2e9d9; border-radius:12px; padding:12px 17px; font-size:12px; line-height:1.6; color:#6d8c72; box-shadow:0 3px 0 #e8eddf; }
+body.orbit-minigame .explorer-help { display:flex; align-items:center; gap:7px; color:#93a38c; font-size:10px; margin:12px 5px 0; }
+body.orbit-minigame .explorer-help .icon { width:13px; height:13px; }
+body.orbit-minigame .explorer-help i { color:#c7cebc; font-style:normal; }
+body.orbit-minigame .explorer-pad { display:none; pointer-events:auto; flex-shrink:0; grid-template:repeat(2,35px)/repeat(3,35px); gap:5px; }
+body.orbit-minigame .explorer-pad button { display:flex; align-items:center; justify-content:center; border:1.5px solid #cbdcc5; border-radius:10px; color:#70a08b; background:#fffefa; box-shadow:0 3px 0 #cfdec5; touch-action:none; cursor:pointer; }
+body.orbit-minigame .explorer-pad button:active { background:#d9eed9; box-shadow:none; }
+body.orbit-minigame .explorer-pad .icon { height:12px; width:12px; }
+body.orbit-minigame .explorer-pad .pad-up { grid-area:1/2; }
+body.orbit-minigame .explorer-pad .pad-up .icon { transform:rotate(180deg); }
+body.orbit-minigame .explorer-pad .pad-left { grid-area:2/1; }
+body.orbit-minigame .explorer-pad .pad-down { grid-area:2/2; }
+body.orbit-minigame .explorer-pad .pad-right { grid-area:2/3; }
+@media(pointer:coarse),(max-width:700px) { body.orbit-minigame .explorer-pad { display:grid; } }
+@media(max-width:600px) { body.orbit-minigame #mg-alien-explorer.minigame-screen { padding:12px; } body.orbit-minigame .explorer-head { border-radius:17px; } body.orbit-minigame .explorer-head .mg-session-top { padding:10px 13px; } body.orbit-minigame .explorer-quest { padding:15px; gap:11px; flex-wrap:wrap; } body.orbit-minigame .explorer-guide { width:42px; height:48px; border-radius:13px; } body.orbit-minigame .explorer-guide .icon { width:24px; height:24px; } body.orbit-minigame .explorer-quest h1 { font-size:21px; } body.orbit-minigame .explorer-quest .mg-kicker { font-size:8px; letter-spacing:1px; } body.orbit-minigame .explorer-island { flex-direction:row; align-items:center; flex-wrap:wrap; gap:6px 10px; margin:0; padding:9px 0 0; width:100%; border-left:0; border-top:1px solid #e9eddf; } body.orbit-minigame .explorer-island strong { font-size:10px; } body.orbit-minigame #ex-crystal { margin-left:auto; } body.orbit-minigame #ex-feedback { font-size:10px; padding:10px 12px; } body.orbit-minigame .explorer-help { font-size:9px; line-height:1.7; flex-wrap:wrap; gap:4px; } body.orbit-minigame .explorer-help .icon, body.orbit-minigame .explorer-help i { display:none; } }
+@media(max-height:520px) and (min-width:601px) { body.orbit-minigame #mg-alien-explorer.minigame-screen { padding:8px 16px; } body.orbit-minigame .explorer-head .mg-session-top { min-height:43px; padding:5px 16px; } body.orbit-minigame .explorer-quest { padding:8px 18px; } body.orbit-minigame .explorer-guide { height:39px; width:39px; } body.orbit-minigame .explorer-quest h1 { font-size:18px; } body.orbit-minigame .explorer-help { display:none; } }
