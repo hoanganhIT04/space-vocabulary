@@ -1,0 +1,33 @@
+body.orbit-minigame .listening-studio { max-width:790px; }
+body.orbit-minigame .listening-stages { display:flex; justify-content:center; gap:10px; }
+body.orbit-minigame .listening-stages span { padding:7px 13px; border-radius:20px; color:#adb1a5; background:#f3f5ee; font-size:10px; font-weight:900; }
+body.orbit-minigame .listening-stages span.active { color:var(--game-dark); background:var(--game-soft); }
+body.orbit-minigame .listening-stages span.complete { color:#79a58e; background:#edf6eb; }
+body.orbit-minigame .listening-player { margin:28px auto 23px; display:flex; flex-direction:column; align-items:center; }
+body.orbit-minigame .listening-speaker { width:84px; height:84px; display:flex; align-items:center; justify-content:center; border:3px solid #e6ddf3; border-radius:26px; background:var(--game-accent); color:white; box-shadow:0 5px 0 var(--game-dark),0 0 0 9px #f7f3fc; margin:20px 0; cursor:pointer; }
+body.orbit-minigame .listening-speaker .icon { width:34px; height:34px; }
+body.orbit-minigame .listening-speaker:active { transform:translateY(3px); box-shadow:0 2px 0 var(--game-dark),0 0 0 9px #f7f3fc; }
+body.orbit-minigame .listening-wave { display:flex; align-items:center; gap:5px; height:43px; }
+body.orbit-minigame .listening-wave i { display:block; width:4px; height:var(--bar); border-radius:4px; background:#dbd1eb; }
+body.orbit-minigame .listening-studio.is-speaking .listening-wave i { animation:listening-wave .6s ease-in-out infinite alternate; background:#a38ccc; }
+body.orbit-minigame .listening-wave i:nth-child(2n) { animation-delay:-.3s; }
+body.orbit-minigame .listening-wave i:nth-child(3n) { animation-delay:-.15s; }
+body.orbit-minigame .listening-playback { display:flex; align-items:center; gap:15px; margin-top:9px; font-size:10px; color:#a1a898; }
+body.orbit-minigame #btn-rd-slow { display:inline-flex; align-items:center; gap:6px; background:#f4effb; color:#8d78b5; border:1px solid #e5dcef; border-radius:8px; padding:7px 10px; font:800 11px 'Nunito',sans-serif; cursor:pointer; }
+body.orbit-minigame #btn-rd-slow .icon { height:13px; width:13px; }
+body.orbit-minigame .listening-studio #rd-prompt { font-size:21px; text-align:center; line-height:1.6; margin:0 auto; max-width:600px; }
+body.orbit-minigame #rd-clue { text-align:center; margin:7px 0 24px; font-size:12px; }
+body.orbit-minigame .listening-choices { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+body.orbit-minigame .listening-choices.sentences { grid-template-columns:1fr; }
+body.orbit-minigame .listening-choice { display:flex; align-items:center; gap:13px; min-height:61px; padding:12px 17px; text-align:left; color:#627e76; background:#fff; border:1.5px solid #e5e9dd; border-radius:13px; box-shadow:0 3px 0 #e8ecdf; font:800 14px 'Nunito',sans-serif; cursor:pointer; }
+body.orbit-minigame .listening-choice>span { display:flex; align-items:center; justify-content:center; width:25px; height:25px; flex-shrink:0; border:1px solid #e3e7dc; border-radius:8px; color:#a2b09a; font-size:10px; }
+body.orbit-minigame .listening-choice:hover { background:#f7f3fc; border-color:#b5a1d3; color:var(--game-dark); }
+body.orbit-minigame .listening-choice.is-wrong { background:#fff6ef; border-color:#e5ba9a; }
+body.orbit-minigame #rd-form>label { display:block; font-size:11px; font-weight:900; color:#8f9c86; margin-bottom:10px; }
+body.orbit-minigame .listening-answer { display:flex; gap:12px; }
+body.orbit-minigame #rd-input { min-width:0; flex:1; height:48px; padding:12px 16px; font:800 16px 'Nunito',sans-serif; color:var(--game-ink); background:#fff; border:1.5px solid #dbd1e9; border-radius:12px; }
+body.orbit-minigame #rd-input::placeholder { color:#b2b6a8; font-size:13px; font-weight:500; }
+body.orbit-minigame .listening-footnote { display:flex; align-items:center; gap:7px; flex-shrink:0; font-size:10px; color:#aaa3ba; }
+body.orbit-minigame .listening-footnote .icon { width:13px; height:13px; }
+@keyframes listening-wave { to { transform:scaleY(.4); } }
+@media(max-width:580px) { body.orbit-minigame .listening-choices { grid-template-columns:1fr; } body.orbit-minigame .listening-player { margin:23px 0 18px; } body.orbit-minigame .listening-studio #rd-prompt { font-size:19px; } body.orbit-minigame .listening-studio .mg-session-footer { flex-direction:column; align-items:flex-start; gap:8px; } body.orbit-minigame .listening-answer { flex-direction:column; } body.orbit-minigame .listening-choice { min-height:53px; } }
