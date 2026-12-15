@@ -1,4 +1,5 @@
 import { icon as uiIcon } from '../platform/ui.js';
+import { mountAsteroidScreens } from '../asteroids/view.js';
 import { GAME_MODES } from '../config/gameConfig.js';
 import {
   TelexEnglishGuard,
@@ -35,6 +36,7 @@ export class UIManager {
     this.suppressCompEvents = false;
     this.dummyCleanupTimer = null;
 
+    mountAsteroidScreens();
     this._cacheElements();
     this._populateStaticDropdowns();
     this._renderMiniGameCards();
@@ -146,7 +148,7 @@ export class UIManager {
   _populateStaticDropdowns() {
     const topics = this.vocab.getTopics();
     const optionsHtml =
-      '<option value="ALL">All Topics</option>' +
+      '<option value="ALL">Tất cả chủ đề</option>' +
       topics.map((t) => `<option value="${t}">${t}</option>`).join('');
     this.practiceTopic.innerHTML = optionsHtml;
     this.vocabTopicFilter.innerHTML = optionsHtml;
@@ -537,18 +539,20 @@ export class UIManager {
 
       if (data.isPractice) {
         this.hudLivesVal.innerHTML = uiIcon('infinity');
+        this.hudLivesVal.setAttribute('aria-label', 'Không giới hạn mạng');
         this.btnFinishPractice.classList.remove('hidden');
       } else {
         this.hudLivesVal.innerHTML = data.lives > 0 ? uiIcon('heart').repeat(data.lives) : uiIcon('close');
+        this.hudLivesVal.setAttribute('aria-label', `Còn ${data.lives} mạng`);
         this.btnFinishPractice.classList.add('hidden');
       }
 
       const labelPrefix =
         data.mode === GAME_MODES.BOSS_RUSH
-          ? `BOSS #${data.wave}`
+          ? `BOSS ${data.wave}`
           : data.mode === GAME_MODES.PRACTICE
-            ? 'PRACTICE'
-            : `WAVE ${data.wave}`;
+            ? 'LUYỆN TẬP'
+            : `ĐỢT ${data.wave}`;
       this.hudWaveLabel.textContent = labelPrefix;
       this.hudObjectiveVal.textContent = data.objectiveText;
     });
@@ -585,9 +589,9 @@ export class UIManager {
 
     this.events.on('hud:target', (target) => {
       if (!target) {
-        this.hudTargetBadge.textContent = 'SCAN';
-        this.hudTargetPrompt.textContent = 'Awaiting incoming asteroid…';
-        this.answerInput.placeholder = 'Type your answer and press Enter...';
+        this.hudTargetBadge.textContent = 'MỤC TIÊU';
+        this.hudTargetPrompt.textContent = 'Đang tìm thiên thạch…';
+        this.answerInput.placeholder = 'Gõ đáp án rồi nhấn Enter…';
         this.hudNextLang.classList.add('hidden');
         return;
       }
@@ -603,14 +607,14 @@ export class UIManager {
         this._resetInputTrackers(this.answerInput.value);
       }
 
-      this.hudTargetBadge.textContent = target.modeBadge;
+      this.hudTargetBadge.textContent = target.modeBadge === 'MISSING' ? 'ĐIỀN CHỮ' : target.modeBadge;
       this.hudTargetPrompt.textContent = target.prompt;
-      this.answerInput.placeholder = target.placeholder || 'Type your answer...';
+      this.answerInput.placeholder = nextLang === 'vi' ? 'Nhập nghĩa tiếng Việt có dấu…' : 'Nhập từ tiếng Anh…';
       this._updateLangGuardPill();
 
       if (target.nextExpectedLang && target.nextExpectedLang !== nextLang) {
         this.hudNextLang.textContent =
-          target.nextExpectedLang === 'vi' ? 'Next → VI' : 'Next → EN';
+          target.nextExpectedLang === 'vi' ? 'Tiếp: VI' : 'Tiếp: EN';
         this.hudNextLang.classList.remove('hidden');
       } else {
         this.hudNextLang.classList.add('hidden');
@@ -648,7 +652,9 @@ export class UIManager {
 
     this.events.on('game:pauseChanged', (isPaused) => {
       this.screens.pause.classList.toggle('hidden', !isPaused);
-      if (!isPaused) {
+      this.hud.inert = isPaused;
+      if (isPaused) document.getElementById('btn-resume').focus();
+      else {
         this.answerInput.focus();
       }
     });
@@ -733,11 +739,11 @@ export class UIManager {
     this.btnLangGuard.classList.toggle('guard-off', !isVi && !guardOn);
 
     if (isVi) {
-      this.btnLangGuard.textContent = 'VI • Tonal Marks ON';
+      this.btnLangGuard.textContent = 'VI · Có dấu';
     } else if (guardOn) {
-      this.btnLangGuard.textContent = 'EN • Anti-Telex ON';
+      this.btnLangGuard.textContent = 'EN · Sửa dấu';
     } else {
-      this.btnLangGuard.textContent = 'EN • Anti-Telex OFF';
+      this.btnLangGuard.textContent = 'EN · Giữ nguyên';
     }
   }
 
@@ -759,7 +765,8 @@ export class UIManager {
 
     if (screenName === 'playing') {
       this.hud.classList.remove('hidden');
-      window.setTimeout(() => this.answerInput.focus(), 80);
+      this.hud.inert = false;
+      window.setTimeout(() => { if (this.currentScreen === 'playing' && !this.hud.inert && !this.hud.classList.contains('hidden')) this.answerInput.focus(); }, 80);
       return;
     }
 
@@ -801,6 +808,9 @@ export class UIManager {
     this.answerInput.value = '';
     this._resetInputTrackers('');
     this.currentTargetId = null;
+    this.currentExpectedLang = 'en';
+    this._updateLangGuardPill();
+    this.events.emit('hud:target', null);
     this.hudFeedback.textContent = '';
     this.hudToast.classList.add('hidden');
     this.waveBanner.classList.add('hidden');
@@ -838,31 +848,31 @@ export class UIManager {
 
   _refreshModeMetas() {
     const stats = this.storage.getAllStats();
-    this.modeEndlessMeta.textContent = `Best: ${(stats.highScores.endless || 0).toLocaleString()} pts • Best Wave ${stats.bestWave}`;
-    this.modePracticeMeta.textContent = `${this.vocab.allWords.length} words • ${stats.missedCount} to review`;
-    this.modeBossMeta.textContent = `Best Streak: ${stats.bestBossRush} Boss${stats.bestBossRush === 1 ? '' : 'es'}`;
+    this.modeEndlessMeta.textContent = `Kỷ lục ${(stats.highScores.endless || 0).toLocaleString()} điểm · Đợt ${stats.bestWave}`;
+    this.modePracticeMeta.textContent = `${this.vocab.allWords.length} từ trong bộ đang chọn · ${stats.missedCount} từ cần ôn`;
+    this.modeBossMeta.textContent = `Kỷ lục ${stats.bestBossRush} Boss liên tiếp`;
   }
 
   _refreshPracticeSetup() {
     const missedCount = this.storage.getMissedWordIds().length;
     this.practiceMissedCountLabel.textContent =
       missedCount > 0
-        ? `${missedCount} previously missed word${missedCount === 1 ? '' : 's'} ready to drill`
-        : 'No missed words yet — play a round first!';
+        ? `${missedCount} từ đang chờ bạn ôn lại`
+        : 'Chưa có từ cần luyện lại';
     this.practiceMissedOnly.disabled = missedCount === 0;
     if (missedCount === 0) this.practiceMissedOnly.checked = false;
   }
 
   _renderGameOver(payload) {
     if (payload.isPracticeSummary) {
-      this.goTitle.textContent = 'PRACTICE COMPLETE';
-      this.goSubtitle.textContent = 'Great vocabulary workout! Review any missed words below.';
+      this.goTitle.textContent = 'Thêm một chuyến bay, thêm từ mới';
+      this.goSubtitle.textContent = 'Bạn đã luyện tập xong. Cùng xem lại những từ cần nhớ nhé!';
     } else if (payload.victory) {
-      this.goTitle.textContent = 'SESSION COMPLETE!';
-      this.goSubtitle.textContent = 'Review your vocabulary below.';
+      this.goTitle.textContent = 'Hoàn thành chuyến bay!';
+      this.goSubtitle.textContent = 'Một hành trình đáng nhớ. Xem lại vốn từ của bạn bên dưới.';
     } else {
-      this.goTitle.textContent = 'GAME OVER';
-      this.goSubtitle.textContent = `Reached Wave ${payload.wave} • Review missed vocabulary to level up!`;
+      this.goTitle.textContent = 'Hẹn bạn ở chuyến bay tiếp theo';
+      this.goSubtitle.textContent = `Đã đến đợt ${payload.wave}. Ôn lại vài từ rồi cùng bay xa hơn nhé!`;
     }
 
     this.goBadge.classList.toggle('hidden', !payload.isNewHighScore);
@@ -877,11 +887,11 @@ export class UIManager {
 
     // Vocabulary review list
     const missed = payload.missedWords || [];
-    this.goReviewCount.textContent = `${missed.length} word${missed.length === 1 ? '' : 's'} to review`;
+    this.goReviewCount.textContent = `${missed.length} từ cần ôn`;
     this.btnGoPracticeMissed.classList.toggle('hidden', missed.length === 0);
 
     if (missed.length === 0) {
-      this.goReviewList.innerHTML = `<div class="review-empty">${uiIcon('star')} Flawless! You didn't miss a single word this session.</div>`;
+      this.goReviewList.innerHTML = `<div class="review-empty">${uiIcon('star')} Chuyến bay này bạn không bỏ lỡ từ nào!</div>`;
     } else {
       this.goReviewList.innerHTML = missed
         .map(
@@ -896,7 +906,7 @@ export class UIManager {
               <div class="vocab-badges">
                 <span class="mini-badge diff-${word.difficulty}">${word.difficulty}</span>
                 <span class="mini-badge">${this._escapeHtml(word.topic)}</span>
-                <span class="mini-badge miss-flag">Missed ${misses}x</span>
+                <span class="mini-badge miss-flag">Cần ôn ${misses} lần</span>
               </div>
             </div>
             <div class="review-example">“${this._escapeHtml(word.example)}”</div>

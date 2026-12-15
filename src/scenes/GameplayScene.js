@@ -9,6 +9,8 @@ import { MissileManager } from '../managers/MissileManager.js';
 import { PowerUpManager } from '../managers/PowerUpManager.js';
 import { ScoreManager } from '../managers/ScoreManager.js';
 import { TextureGenerator } from '../managers/TextureGenerator.js';
+import { AsteroidTheme } from '../asteroids/theme.js';
+import { asteroidLayout } from '../asteroids/layout.js';
 
 export class GameplayScene extends Phaser.Scene {
   constructor() {
@@ -28,6 +30,8 @@ export class GameplayScene extends Phaser.Scene {
 
   create() {
     TextureGenerator.generateAll(this);
+    AsteroidTheme.generate(this);
+    this.cameras.main.setBackgroundColor('#f7faf2');
     this.storage = this.registry.get('storage');
     this.vocab = this.registry.get('vocab');
     this.audio = this.registry.get('audio');
@@ -109,35 +113,31 @@ export class GameplayScene extends Phaser.Scene {
   _getStartBannerTitle() {
     if (this.sessionConfig.mode === GAME_MODES.PRACTICE) {
       return this.sessionConfig.practiceMissedOnly || this.sessionConfig.onlyWordIds
-        ? 'REVIEW PRACTICE'
-        : 'PRACTICE MODE';
+        ? 'ÔN TỪ CẦN LUYỆN'
+        : 'CHUYẾN BAY LUYỆN TẬP';
     }
     if (this.sessionConfig.mode === GAME_MODES.BOSS_RUSH) {
-      return 'BOSS RUSH — BOSS #1';
+      return 'THỬ THÁCH BOSS · LƯỢT 1';
     }
-    return `WAVE ${this.wave}`;
+    return `ĐỢT ${this.wave}`;
   }
 
   _getStartBannerSubtitle() {
     if (this.sessionConfig.mode === GAME_MODES.PRACTICE) {
-      return 'No lives lost • Focus on mastering vocabulary';
+      return 'Cứ luyện thoải mái, không mất mạng nhé!';
     }
     if (this.sessionConfig.mode === GAME_MODES.BOSS_RUSH) {
-      return 'Defeat successive Boss Asteroids!';
+      return 'Gõ đúng nhiều từ để chinh phục từng Boss.';
     }
-    return 'Type the translation & press Enter to launch missiles!';
+    return 'Gõ đáp án và nhấn Enter để phóng tên lửa.';
   }
 
   _getDefenseLineY() {
-    const h = this.scale.height;
-    const isCompact = h < 660;
-    return h - (isCompact ? 116 : GAME_CONSTANTS.DEFENSE_LINE_OFFSET_BOTTOM);
+    return asteroidLayout(this.scale.width, this.scale.height).defenseY;
   }
 
   _getShipY() {
-    const h = this.scale.height;
-    const isCompact = h < 660;
-    return h - (isCompact ? 70 : GAME_CONSTANTS.SHIP_OFFSET_BOTTOM);
+    return asteroidLayout(this.scale.width, this.scale.height).shipY;
   }
 
   _createBackdrop() {
@@ -155,9 +155,8 @@ export class GameplayScene extends Phaser.Scene {
       );
       star.setDepth(1);
       star.setScale(layer === 0 ? 0.4 : layer === 1 ? 0.72 : 1.05);
-      star.setAlpha(layer === 0 ? 0.32 : layer === 1 ? 0.58 : 0.9);
-      if (i % 6 === 0) star.setTint(0x38bdf8);
-      else if (i % 9 === 0) star.setTint(0xa855f7);
+      star.setAlpha(layer === 0 ? 0.35 : layer === 1 ? 0.5 : 0.7);
+      star.setTint(i % 3 === 0 ? 0xb2c8ab : i % 3 === 1 ? 0xdcc998 : 0xc4b5d7);
 
       this.stars.push({
         sprite: star,
@@ -168,20 +167,22 @@ export class GameplayScene extends Phaser.Scene {
 
   _drawNebula(width, height) {
     this.nebula.clear();
-    this.nebula.fillStyle(0x1e1042, 0.38);
-    this.nebula.fillCircle(width * 0.22, height * 0.3, Math.min(width, height) * 0.34);
-    this.nebula.fillStyle(0x0c4a6e, 0.24);
-    this.nebula.fillCircle(width * 0.78, height * 0.55, Math.min(width, height) * 0.3);
+    this.nebula.fillStyle(0xeaf2e2, 0.8);
+    this.nebula.fillCircle(width * 0.16, height * 0.44, Math.min(width, height) * 0.3);
+    this.nebula.fillStyle(0xeee9f3, 0.7);
+    this.nebula.fillCircle(width * 0.88, height * 0.62, Math.min(width, height) * 0.22);
+    this.nebula.lineStyle(2,0xe0e8d7,.8);
+    this.nebula.strokeEllipse(width*.16,height*.44,Math.min(width,height)*.72,Math.min(width,height)*.19);
   }
 
   _createDefenseLine() {
     this.defenseLineGraphics = this.add.graphics().setDepth(10);
     this.defenseLabel = this.add
-      .text(14, this._getDefenseLineY() - 16, 'DEFENSE LINE', {
-        fontFamily: '"Space Grotesk", "Segoe UI", sans-serif',
+      .text(18, this._getDefenseLineY() - 16, 'VÙNG BẢO VỆ', {
+        fontFamily: 'Nunito, "Segoe UI", sans-serif',
         fontSize: '10px',
         fontStyle: 'bold',
-        color: '#22d3ee'
+        color: '#a4b194'
       })
       .setAlpha(0.75)
       .setDepth(11);
@@ -195,18 +196,18 @@ export class GameplayScene extends Phaser.Scene {
     g.clear();
 
     // Soft glowing hazard zone under line
-    g.fillStyle(0xef4444, 0.05);
+    g.fillStyle(0xe8cba4, 0.08);
     g.fillRect(0, y, w, this.scale.height - y);
 
     // Outer glow bar
-    g.lineStyle(6, 0x00f0ff, 0.16);
+    g.lineStyle(6, 0xc8dac0, 0.16);
     g.beginPath();
     g.moveTo(0, y);
     g.lineTo(w, y);
     g.strokePath();
 
     // Crisp dashed cyan line
-    g.lineStyle(2, 0x22d3ee, 0.85);
+    g.lineStyle(2, 0xbdcfad, 0.85);
     for (let x = 0; x < w; x += 22) {
       g.beginPath();
       g.moveTo(x, y);
@@ -221,7 +222,7 @@ export class GameplayScene extends Phaser.Scene {
     const x = this.scale.width * 0.5;
     const y = this._getShipY();
 
-    this.ship = this.add.image(x, y, 'spaceship');
+    this.ship = this.add.image(x, y, 'orbit_ship');
     this.ship.setDepth(20);
     this.ship.setScale(this.scale.width < 520 ? 0.82 : 0.96);
 
@@ -233,8 +234,8 @@ export class GameplayScene extends Phaser.Scene {
 
   _redrawShieldRing() {
     this.shieldRing.clear();
-    this.shieldRing.lineStyle(3, 0x22d3ee, 0.95);
-    this.shieldRing.fillStyle(0x22d3ee, 0.14);
+    this.shieldRing.lineStyle(3, 0x79b6b0, 0.95);
+    this.shieldRing.fillStyle(0x9dd7c4, 0.14);
     this.shieldRing.fillCircle(0, 0, 48);
     this.shieldRing.strokeCircle(0, 0, 48);
     this.shieldRing.setPosition(this.ship.x, this.ship.y);
@@ -242,7 +243,7 @@ export class GameplayScene extends Phaser.Scene {
 
   _createSlowMoOverlay() {
     this.slowOverlay = this.add
-      .rectangle(0, 0, this.scale.width, this.scale.height, 0x312e81, 0.18)
+      .rectangle(0, 0, this.scale.width, this.scale.height, 0xc6b8df, 0.1)
       .setOrigin(0, 0)
       .setDepth(8)
       .setVisible(false);
@@ -290,7 +291,7 @@ export class GameplayScene extends Phaser.Scene {
     if (!target) {
       this.eventBus.emit('hud:feedback', {
         status: 'info',
-        message: 'No active asteroid to scan!'
+        message: 'Chờ một thiên thạch xuất hiện để dùng gợi ý nhé.'
       });
       return false;
     }
@@ -298,7 +299,7 @@ export class GameplayScene extends Phaser.Scene {
     if (!this.isPractice && !this.powerUpManager.consumeHintCharge()) {
       this.eventBus.emit('hud:feedback', {
         status: 'error',
-        message: 'No Radar Hint charges left — destroy asteroids to collect drops!'
+        message: 'Đã hết gợi ý. Bắn thiên thạch để nhận thêm vật phẩm nhé.'
       });
       return false;
     }
@@ -319,7 +320,7 @@ export class GameplayScene extends Phaser.Scene {
 
     this.eventBus.emit('hud:feedback', {
       status: 'hint',
-      message: `📡 ${res.text}`
+      message: res.text
     });
     return true;
   }
@@ -330,7 +331,7 @@ export class GameplayScene extends Phaser.Scene {
     if (active.length === 0) {
       this.eventBus.emit('hud:feedback', {
         status: 'info',
-        message: 'No asteroids on screen to blast!'
+        message: 'Chưa có thiên thạch để dùng bom.'
       });
       return false;
     }
@@ -338,7 +339,7 @@ export class GameplayScene extends Phaser.Scene {
     if (!this.powerUpManager.consumeBombCharge()) {
       this.eventBus.emit('hud:feedback', {
         status: 'error',
-        message: 'No Space Bomb charges available!'
+        message: 'Đã hết bom. Thu thập vật phẩm để bổ sung nhé.'
       });
       return false;
     }
@@ -391,9 +392,9 @@ export class GameplayScene extends Phaser.Scene {
       }
     }
 
-    const revealMsg = revealedAnswers.length > 0 ? ` • Revealed: ${revealedAnswers[0]}` : '';
+    const revealMsg = revealedAnswers.length > 0 ? ` · Đáp án: ${revealedAnswers[0]}` : '';
     this.eventBus.emit('hud:toast', {
-      message: `💥 Space Bomb cleared ${destroyedCount} asteroid${destroyedCount === 1 ? '' : 's'}!${revealMsg}`,
+      message: `Bom đã dọn ${destroyedCount} thiên thạch!${revealMsg}`,
       type: 'powerup'
     });
 
@@ -413,7 +414,7 @@ export class GameplayScene extends Phaser.Scene {
     if (!target) {
       this.eventBus.emit('hud:feedback', {
         status: 'info',
-        message: 'Waiting for incoming asteroids...'
+        message: 'Đang chờ thiên thạch xuất hiện…'
       });
       return { accepted: false };
     }
@@ -451,7 +452,7 @@ export class GameplayScene extends Phaser.Scene {
 
       this.eventBus.emit('hud:feedback', {
         status: 'correct',
-        message: `Missile locked! "${solvedChallenge.word.en}" = ${solvedChallenge.word.vi}`
+        message: `Đúng rồi! ${solvedChallenge.word.en} — ${solvedChallenge.word.vi}`
       });
 
       this._emitTargetUpdate(this.asteroidManager.getSelectedAsteroid());
@@ -475,7 +476,7 @@ export class GameplayScene extends Phaser.Scene {
 
     this.eventBus.emit('hud:feedback', {
       status: 'error',
-      message: 'Incorrect! Try again — or click Radar Hint for a clue.'
+      message: 'Chưa đúng. Thử lại hoặc bấm Gợi ý nhé.'
     });
     this._emitHudState();
     return { accepted: true, correct: false };
@@ -540,7 +541,7 @@ export class GameplayScene extends Phaser.Scene {
     if (this.sessionConfig.mode === GAME_MODES.BOSS_RUSH) {
       this.wave += 1;
       this.audio.playWaveClear();
-      this._announceBanner(`BOSS DEFEATED!`, `Prepare for Boss #${this.wave}…`);
+      this._announceBanner('VƯỢT QUA BOSS!', `Sẵn sàng cho Boss ${this.wave}…`);
       this.time.delayedCall(1500, () => {
         if (!this.isEnded) this._spawnBoss();
       });
@@ -568,20 +569,20 @@ export class GameplayScene extends Phaser.Scene {
     this.audio.playWaveClear();
 
     if (this.wave % 5 === 0) {
-      this._announceBanner(`WAVE ${this.wave} — BOSS ALERT!`, 'A Giant Boss Asteroid is approaching!');
+      this._announceBanner(`ĐỢT ${this.wave} · BOSS XUẤT HIỆN`, 'Một thiên thạch khổng lồ đang đến gần!');
       this.time.delayedCall(1200, () => {
         if (!this.isEnded) this._spawnBoss();
       });
     } else {
       const sub =
         this.wave === 2
-          ? 'Speed increasing!'
+          ? 'Tốc độ đang tăng lên!'
           : this.wave === 3
-            ? 'More asteroids & Fast meteors incoming!'
+            ? 'Sẵn sàng đón thêm những thiên thạch nhanh!'
             : this.wave === 4
-              ? 'Medium vocabulary & Armored rocks detected!'
-              : 'Stay sharp — difficulty rising!';
-      this._announceBanner(`WAVE ${this.wave}`, sub);
+              ? 'Từ vựng mới và thiên thạch có giáp đã xuất hiện.'
+              : 'Giữ tập trung, thử thách đang lớn dần!';
+      this._announceBanner(`ĐỢT ${this.wave}`, sub);
     }
     this._emitHudState();
   }
@@ -823,7 +824,7 @@ export class GameplayScene extends Phaser.Scene {
     if (this.isPractice) {
       this._spawnExplosion(breach.x, breach.y, '#38bdf8', false);
       this.eventBus.emit('hud:toast', {
-        message: `📚 Missed word: ${answerReveal}`,
+        message: `Cùng nhớ từ này nhé: ${answerReveal}`,
         type: 'info'
       });
       this._emitHudState();
@@ -835,7 +836,7 @@ export class GameplayScene extends Phaser.Scene {
     if (this.powerUpManager.consumeShield()) {
       this._spawnExplosion(breach.x, breach.y, '#22d3ee', false);
       this.eventBus.emit('hud:toast', {
-        message: `🛡️ Shield blocked impact! (${answerReveal})`,
+        message: `Khiên đã chặn va chạm! ${answerReveal}`,
         type: 'powerup'
       });
       if (breach.type.key === 'boss') {
@@ -853,9 +854,9 @@ export class GameplayScene extends Phaser.Scene {
     this._triggerScreenShake(0.016, 260);
     this._flashShipDamage();
 
-    const reasonText = breach.reason === 'ship' ? 'Spaceship hit!' : 'Defense line breached!';
+    const reasonText = breach.reason === 'ship' ? 'Phi thuyền bị va chạm.' : 'Thiên thạch đã vượt vùng bảo vệ.';
     this.eventBus.emit('hud:toast', {
-      message: `💔 ${reasonText} Answer was: ${answerReveal}`,
+      message: `${reasonText} Đáp án: ${answerReveal}`,
       type: 'danger'
     });
 
@@ -1015,11 +1016,11 @@ export class GameplayScene extends Phaser.Scene {
   _spawnFloatingScore(x, y, text, color = '#38bdf8') {
     const label = this.add
       .text(x, y, text, {
-        fontFamily: '"Space Grotesk", "Segoe UI", sans-serif',
+        fontFamily: 'Nunito, "Segoe UI", sans-serif',
         fontSize: '15px',
         fontStyle: 'bold',
         color,
-        stroke: '#090d1f',
+        stroke: '#fffefa',
         strokeThickness: 4
       })
       .setOrigin(0.5)
@@ -1043,13 +1044,13 @@ export class GameplayScene extends Phaser.Scene {
     const summary = this.scoreManager.getSummary();
     let objectiveText = '';
     if (this.sessionConfig.mode === GAME_MODES.BOSS_RUSH) {
-      objectiveText = `Bosses Defeated: ${summary.bossesDefeated}`;
+      objectiveText = `Đã vượt ${summary.bossesDefeated} Boss`;
     } else if (this.isPractice) {
-      objectiveText = `Practiced: ${summary.correctAnswers} correct`;
+      objectiveText = `Đã luyện ${summary.correctAnswers} từ`;
     } else {
       objectiveText = this.bossActive
-        ? 'BOSS BATTLE!'
-        : `Wave Progress: ${this.waveKills}/${this.waveTargetKills}`;
+        ? 'Chinh phục Boss'
+        : `Tiến độ ${this.waveKills}/${this.waveTargetKills}`;
     }
 
     this.eventBus.emit('hud:update', {

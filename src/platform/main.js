@@ -7,6 +7,7 @@ import '../minigames/styles/pairs.css';
 import '../minigames/styles/scramble.css';
 import '../minigames/styles/listening.css';
 import '../minigames/styles/explorer.css';
+import '../asteroids/asteroids.css';
 import { state, save, streak } from './store.js';
 import { tracks } from './data.js';
 import { icon, escapeHtml } from './ui.js';

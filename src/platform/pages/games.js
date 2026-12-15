@@ -59,7 +59,8 @@ async function launch(id, app) {
     runtime.ui._populateStaticDropdowns();
     enhanceSelects(legacy); refreshSelects(legacy);
     document.body.classList.add('orbit-game');
-    document.body.classList.toggle('orbit-minigame', id !== 'asteroids');
+    document.body.classList.add('orbit-minigame');
+    document.body.classList.toggle('orbit-asteroids', id === 'asteroids');
     document.body.classList.toggle('orbit-explorer', id === 'explorer');
     platform.classList.add('hidden');
     runtime.game.loop.wake();
@@ -71,7 +72,7 @@ async function launch(id, app) {
       runtime.audio.stopMusic?.();
       runtime.audio.setMusicEnabled(false);
       runtime.game.loop.sleep();
-      legacy.classList.add('hidden'); platform.classList.remove('hidden'); document.body.classList.remove('orbit-game', 'orbit-minigame', 'orbit-explorer'); exit.remove(); closeGame = null;
+      legacy.classList.add('hidden'); platform.classList.remove('hidden'); document.body.classList.remove('orbit-game', 'orbit-minigame', 'orbit-explorer', 'orbit-asteroids'); exit.remove(); closeGame = null;
       app.refresh();
     };
     exit.onclick = () => closeGame?.(); document.body.append(exit);
@@ -86,7 +87,7 @@ async function launch(id, app) {
     closeGame?.();
     runtime?.audio.setMusicEnabled(false);
     runtime?.game.loop.sleep();
-    legacy.classList.add('hidden'); platform.classList.remove('hidden'); document.body.classList.remove('orbit-game', 'orbit-minigame', 'orbit-explorer');
+    legacy.classList.add('hidden'); platform.classList.remove('hidden'); document.body.classList.remove('orbit-game', 'orbit-minigame', 'orbit-explorer', 'orbit-asteroids');
     throw error;
   } finally { loading = false; }
 }

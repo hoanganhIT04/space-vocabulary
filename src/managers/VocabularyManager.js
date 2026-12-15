@@ -226,7 +226,7 @@ export class VocabularyManager {
 
     if (hintLevel >= 2) {
       return {
-        text: `Answer: ${challenge.expectedDisplay}`,
+        text: `Đáp án: ${challenge.expectedDisplay}`,
         revealedFull: true
       };
     }
@@ -240,7 +240,7 @@ export class VocabularyManager {
       const upper = challenge.word.en.toUpperCase();
       challenge.prompt = this._formatMasked(upper, challenge.hiddenIndices, challenge.revealedIndices);
       return {
-        text: `Clue: "${challenge.word.vi}" (${challenge.prompt})`,
+        text: `Gợi ý: ${challenge.word.vi} (${challenge.prompt})`,
         revealedFull: remaining.length <= 1
       };
     }
@@ -252,7 +252,7 @@ export class VocabularyManager {
       const middle = en.length > 3 ? ' _'.repeat(en.length - 2) : ' _'.repeat(Math.max(1, en.length - 1));
       const pattern = en.length > 3 ? `${first}${middle} ${last}` : `${first}${middle}`;
       return {
-        text: `Hint: ${pattern} (${en.length} letters)`,
+        text: `Gợi ý: ${pattern} (${en.length} chữ cái)`,
         revealedFull: false
       };
     }

@@ -1,5 +1,5 @@
 body.orbit-minigame #app { --game-ink:#294b45; --game-muted:#819389; font-family:'Nunito','Segoe UI',sans-serif; }
-body.orbit-minigame:not(.orbit-explorer) #game-container { visibility:hidden; }
+body.orbit-minigame:not(.orbit-explorer):not(.orbit-asteroids) #game-container { visibility:hidden; }
 body.orbit-minigame:has(.minigame-screen:not(.hidden)) .orbit-game-exit { display:none; }
 body.orbit-minigame .minigame-screen.screen-center { --game-accent:#20aa8d; --game-dark:#14866f; --game-soft:#eaf7ee; --game-line:#d9e9dc; background:#f8faf4; backdrop-filter:none; padding:34px 22px; align-items:flex-start; overflow-y:auto; pointer-events:auto; color:var(--game-ink); }
 body.orbit-minigame .minigame-screen[data-game=scramble] { --game-accent:#e7a347; --game-dark:#c28835; --game-soft:#fff5e3; --game-line:#f0dfbc; }

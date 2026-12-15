@@ -1,0 +1,111 @@
+body.orbit-asteroids #app { --font-ui:'Nunito','Segoe UI',sans-serif; --font-display:'Nunito','Segoe UI',sans-serif; --game-accent:#df9b6c; --game-dark:#bf7f53; --game-soft:#fff1e5; --game-line:#eedcc9; background:#f8faf4; color:#31564e; }
+body.orbit-asteroids .minigame-screen[data-game=asteroids] { --game-accent:#df9b6c; --game-dark:#bf7f53; --game-soft:#fff1e5; --game-line:#eedcc9; }
+body.orbit-asteroids .orbit-game-exit { display:none; }
+body.orbit-asteroids:has(#hud-overlay.hidden) #game-container { visibility:hidden; }
+body.orbit-asteroids .asteroid-brand { margin-left:auto; font-size:8px; letter-spacing:1.4px; font-weight:1000; color:#a7b29c; }
+body.orbit-asteroids .asteroid-mode-card { max-width:1000px; }
+body.orbit-asteroids .asteroid-mode-card .mg-session-body { padding:27px 32px 25px; }
+body.orbit-asteroids .asteroid-intro { text-align:center; margin:0 0 30px; }
+body.orbit-asteroids .asteroid-intro h1 { font-size:31px; margin:9px 0; }
+body.orbit-asteroids .orbit-modes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+body.orbit-asteroids .orbit-mode { display:flex; flex-direction:column; padding:24px 20px 20px; border:1.5px solid var(--game-line); border-radius:19px; background:#fff8ef; }
+body.orbit-asteroids .orbit-mode.mint { --game-accent:#39ad8e; --game-dark:#2c8e73; --game-soft:#e9f7eb; --game-line:#d6e9d5; background:#f4faef; }
+body.orbit-asteroids .orbit-mode.violet { --game-accent:#a38bc9; --game-dark:#846dac; --game-soft:#f0eaf9; --game-line:#e4d9ef; background:#f9f5fc; }
+body.orbit-asteroids .orbit-mode-art { display:flex; align-items:center; justify-content:center; width:66px; height:66px; margin:0 0 25px; border:1.5px solid var(--game-line); border-radius:20px; color:var(--game-accent); background:#fffefa; box-shadow:0 4px 0 var(--game-line); transform:rotate(-5deg); }
+body.orbit-asteroids .orbit-mode-art .icon { width:30px; height:30px; transform:rotate(5deg); }
+body.orbit-asteroids .orbit-mode h2 { font-size:19px; font-weight:1000; color:#45675b; margin-bottom:10px; }
+body.orbit-asteroids .orbit-mode p { font-size:12px; color:#81917d; line-height:1.9; flex:1; }
+body.orbit-asteroids .orbit-mode small { display:block; font-size:9px; color:#a2967d; line-height:1.7; margin:22px 0 15px; }
+body.orbit-asteroids .orbit-mode .mg-button { width:100%; font-size:12px; }
+body.orbit-asteroids .asteroid-how { display:flex; justify-content:center; gap:28px; color:#9ba58e; font-size:10px; margin-top:28px; }
+body.orbit-asteroids .asteroid-how span { display:flex; align-items:center; gap:7px; }
+body.orbit-asteroids .asteroid-how .icon { width:13px; height:13px; color:#b7a17d; }
+body.orbit-asteroids .asteroid-setup-card { max-width:630px; overflow:visible; }
+body.orbit-asteroids .asteroid-setup-card .mg-session-body { padding:25px 35px 32px; }
+body.orbit-asteroids .asteroid-setup-card h1 { font-size:25px; }
+body.orbit-asteroids .asteroid-fields { display:grid; gap:19px; margin:26px 0; }
+body.orbit-asteroids .asteroid-fields .field-group { gap:8px; }
+body.orbit-asteroids .asteroid-fields .field-group>span { color:#78947b; font-size:11px; font-weight:900; }
+body.orbit-asteroids .asteroid-fields .orbit-select-trigger { font-size:12px; min-height:46px; }
+body.orbit-asteroids .asteroid-review-toggle { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:17px; background:#f4f8ee; border:1px solid #e3ecd8; border-radius:12px; cursor:pointer; }
+body.orbit-asteroids .asteroid-review-toggle strong { display:block; font-size:12px; color:#6d8e70; }
+body.orbit-asteroids .asteroid-review-toggle small { display:block; font-size:10px; margin-top:5px; color:#96a58a; }
+body.orbit-asteroids .asteroid-review-toggle input { width:18px; height:18px; accent-color:#39ad8e; }
+body.orbit-asteroids .asteroid-setup-card .mg-session-body>.mg-button { width:100%; }
+body.orbit-asteroids #screen-pause { background:#f6f9f1d9; backdrop-filter:blur(5px); z-index:30; }
+body.orbit-asteroids .asteroid-pause-card { max-width:440px; text-align:center; }
+body.orbit-asteroids .asteroid-pause-art { display:inline-flex; align-items:center; justify-content:center; width:75px; height:75px; margin:8px auto 24px; border-radius:24px; background:#fff0d9; color:#d5aa60; }
+body.orbit-asteroids .asteroid-pause-art .icon { width:30px; height:30px; }
+body.orbit-asteroids .asteroid-pause-card h1 { font-size:24px; }
+body.orbit-asteroids .asteroid-pause-actions { display:grid; gap:13px; margin-top:25px; }
+body.orbit-asteroids .asteroid-result-card { max-width:850px; }
+body.orbit-asteroids .asteroid-result-card .mg-result-body { padding-top:15px; }
+body.orbit-asteroids .asteroid-record { display:inline-block; padding:6px 10px; color:#bd913e; background:#fff1cb; border-radius:7px; font-size:9px; font-weight:1000; letter-spacing:1px; margin-bottom:10px; }
+body.orbit-asteroids .asteroid-result-review { text-align:left; border-top:1px solid #e7eddf; padding-top:25px; margin:26px 0; }
+body.orbit-asteroids .asteroid-result-review>div:first-child { display:flex; align-items:center; gap:10px; justify-content:space-between; margin-bottom:14px; }
+body.orbit-asteroids .asteroid-result-review h2 { font-size:14px; color:#64816b; }
+body.orbit-asteroids .asteroid-result-review h2 .icon { width:14px; height:14px; margin-right:6px; }
+body.orbit-asteroids #go-review-count { font-size:9px; color:#98a58b; }
+body.orbit-asteroids #go-review-list { display:grid; gap:9px; }
+body.orbit-asteroids .review-item { border:1px solid #e3eada; border-radius:11px; padding:13px 15px; background:#f8fbf3; }
+body.orbit-asteroids .review-item-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:12px; color:#90a18a; }
+body.orbit-asteroids .review-word-en { color:#4d7964; font-size:14px; }
+body.orbit-asteroids .review-word-vi { color:#6f8c74; }
+body.orbit-asteroids .mini-badge { background:#edf3e5; color:#8c9d7a; border:1px solid #dee7d3; font-size:8px; }
+body.orbit-asteroids .miss-flag { background:#fff0e1; color:#b78c64; border-color:#eddbc2; }
+body.orbit-asteroids .review-example { font-size:11px; color:#99a78f; }
+body.orbit-asteroids .review-empty { padding:20px 15px; border:1px dashed #dbe6ce; border-radius:12px; color:#8ca67c; background:#f8fbf1; font-size:12px; }
+body.orbit-asteroids .asteroid-result-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+body.orbit-asteroids #hud-overlay { display:block; padding:20px 24px; color:#45665a; pointer-events:none; }
+body.orbit-asteroids .asteroid-hud-top { display:flex; align-items:center; gap:17px; padding:12px 17px; border:1.5px solid #e1e9d9; border-radius:17px; background:#fffefaee; box-shadow:0 4px 0 #e8eddf; max-width:1100px; margin:auto; pointer-events:auto; }
+body.orbit-asteroids .asteroid-hud-name { display:flex; align-items:center; gap:9px; font-size:13px; color:#516e5d; }
+body.orbit-asteroids .asteroid-hud-name>.icon { color:#d9a16d; width:18px; height:18px; }
+body.orbit-asteroids .asteroid-wave { display:flex; flex-direction:column; gap:4px; margin-left:9px; border-left:1px solid #e6ecdc; padding-left:22px; }
+body.orbit-asteroids .asteroid-wave strong { font-size:9px; color:#96a585; letter-spacing:1px; }
+body.orbit-asteroids .asteroid-wave>span { font-size:10px; color:#7d967a; }
+body.orbit-asteroids .asteroid-score { margin-left:auto; display:flex; align-items:center; gap:9px; }
+body.orbit-asteroids .asteroid-score>span { font-size:8px; font-weight:900; letter-spacing:1px; color:#b4a184; }
+body.orbit-asteroids .asteroid-score>strong { color:#ce925b; font-size:23px; font-weight:1000; }
+body.orbit-asteroids .asteroid-lives { display:flex; gap:7px; color:#e1a08a; padding:0 6px; }
+body.orbit-asteroids #hud-lives-val { display:flex; gap:4px; }
+body.orbit-asteroids .asteroid-lives .icon { width:14px; height:14px; }
+body.orbit-asteroids #hud-shield-badge { color:#66acb3; }
+body.orbit-asteroids .asteroid-pause-button { display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #e8e9da; border-radius:10px; background:#f7f8ef; color:#9da98d; cursor:pointer; }
+body.orbit-asteroids .asteroid-pause-button .icon { width:13px; height:13px; }
+body.orbit-asteroids .asteroid-small-button { border:1px solid #cde6d5; border-radius:9px; padding:8px 11px; background:#edf7ec; color:#47997b; font:900 11px 'Nunito',sans-serif; cursor:pointer; white-space:nowrap; }
+body.orbit-asteroids .asteroid-tools { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; margin:13px auto 0; max-width:1100px; }
+body.orbit-asteroids .asteroid-tools>button { display:flex; align-items:center; gap:7px; background:#fffefad9; border:1px solid #e5eada; border-radius:10px; box-shadow:0 2px 0 #e7eddd; color:#8a9e80; padding:9px 12px; font:800 10px 'Nunito',sans-serif; cursor:pointer; pointer-events:auto; }
+body.orbit-asteroids .asteroid-tools>button:disabled { opacity:.4; cursor:default; }
+body.orbit-asteroids .asteroid-tools>button .icon { width:13px; height:13px; color:#7dac8c; }
+body.orbit-asteroids .asteroid-tools b { font-size:9px; background:#edf5e7; color:#7d9f6e; border-radius:5px; min-width:19px; padding:2px 4px; text-align:center; }
+body.orbit-asteroids .asteroid-combo { display:none; align-items:center; gap:5px; font-size:10px; color:#b7a078; margin-left:7px; }
+body.orbit-asteroids .asteroid-combo.hot { display:flex; }
+body.orbit-asteroids .asteroid-effect { display:flex; flex-direction:column; gap:4px; color:#a28dbb; font-size:8px; min-width:65px; padding-left:8px; }
+body.orbit-asteroids .asteroid-effect .timer-track { width:100%; height:3px; background:#e4deeb; }
+body.orbit-asteroids .asteroid-effect .timer-track>div { height:100%; background:#a891c8; }
+body.orbit-asteroids .wave-banner { top:24%; max-width:calc(100% - 35px); padding:14px 22px; background:#fffefaed; border:1.5px solid #e9dfc8; border-radius:15px; box-shadow:0 4px 0 #ece4d2; color:#b8996e; }
+body.orbit-asteroids #wave-banner-title { font:1000 17px 'Nunito',sans-serif; color:#b18a57; }
+body.orbit-asteroids #wave-banner-sub { font-size:11px; color:#a89f87; margin-top:4px; }
+body.orbit-asteroids .hud-toast { top:190px; max-width:calc(100% - 40px); border:1px solid #e9dec5; background:#fffcf0; color:#ae9269; box-shadow:0 3px 0 #e8dfc9; font-size:11px; border-radius:12px; }
+body.orbit-asteroids .asteroid-answer-dock { position:absolute; bottom:20px; left:50%; transform:translateX(-50%); width:min(760px,calc(100% - 48px)); padding:17px 20px 11px; border:1.5px solid #dfdfcb; border-radius:18px; background:#fffefa; box-shadow:0 5px 0 #e3e6d2; pointer-events:auto; }
+body.orbit-asteroids .asteroid-target-row { display:flex; gap:12px; align-items:center; justify-content:space-between; margin-bottom:13px; }
+body.orbit-asteroids .asteroid-target-row>div:first-child { display:flex; gap:11px; align-items:center; min-width:0; }
+body.orbit-asteroids #hud-target-badge { background:#edf7eb; color:#78a37b; padding:5px 7px; border-radius:7px; font-size:9px; font-weight:900; white-space:nowrap; }
+body.orbit-asteroids #hud-target-prompt { font-size:17px; color:#55745b; overflow-wrap:anywhere; }
+body.orbit-asteroids .asteroid-language { display:flex; align-items:center; gap:7px; flex-shrink:0; }
+body.orbit-asteroids #btn-lang-guard { border:0; color:#98a88f; font:800 8px 'Nunito',sans-serif; background:#f5f7ed; padding:5px 7px; border-radius:6px; cursor:pointer; }
+body.orbit-asteroids #hud-next-lang { font-size:8px; color:#a4aa95; }
+body.orbit-asteroids #answer-form { display:flex; gap:10px; background:none; border:0; padding:0; box-shadow:none; }
+body.orbit-asteroids #answer-input { min-width:0; width:100%; flex:1; height:49px; border:1.5px solid #e4dcc7; border-radius:11px; background:#fafaf3; color:#55745b; padding:12px 16px; font:800 17px 'Nunito',sans-serif; box-shadow:inset 0 2px 0 #efeee0; }
+body.orbit-asteroids #answer-input::placeholder { font-size:12px; color:#b1b39d; font-weight:500; }
+body.orbit-asteroids .asteroid-dock-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; min-height:18px; }
+body.orbit-asteroids #hud-feedback { color:#96a786; font-size:10px; font-weight:700; }
+body.orbit-asteroids #hud-feedback.error { color:#d09071; }
+body.orbit-asteroids #hud-feedback.correct { color:#66a581; }
+body.orbit-asteroids .asteroid-dock-footer small { font-size:8px; white-space:nowrap; color:#b4b39e; }
+body.orbit-asteroids .asteroid-dock-footer i { font-style:normal; margin:0 5px; }
+body.orbit-asteroids .asteroid-sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+body.orbit-asteroids #hud-overlay button:focus-visible, body.orbit-asteroids #answer-input:focus-visible { outline:3px solid #e5ba73; outline-offset:3px; }
+@media(max-width:720px) { body.orbit-asteroids .orbit-modes { grid-template-columns:1fr; gap:14px; } body.orbit-asteroids .orbit-mode { position:relative; padding:20px 20px 20px 88px; } body.orbit-asteroids .orbit-mode-art { position:absolute; left:18px; top:22px; width:49px; height:49px; border-radius:15px; } body.orbit-asteroids .orbit-mode-art .icon { width:23px; height:23px; } body.orbit-asteroids .orbit-mode h2 { font-size:17px; } body.orbit-asteroids .orbit-mode p { font-size:11px; } body.orbit-asteroids .orbit-mode small { margin:14px 0; } body.orbit-asteroids .orbit-mode .mg-button { min-height:39px; font-size:11px; padding:9px 12px; } body.orbit-asteroids .asteroid-mode-card .mg-session-body { padding:24px 20px; } body.orbit-asteroids .asteroid-how { flex-wrap:wrap; gap:13px; font-size:9px; } body.orbit-asteroids .asteroid-intro h1 { font-size:27px; } body.orbit-asteroids #hud-overlay { padding:12px; } body.orbit-asteroids .asteroid-hud-top { gap:10px; padding:10px; flex-wrap:wrap; } body.orbit-asteroids .asteroid-hud-name strong { display:none; } body.orbit-asteroids .asteroid-wave { border:0; padding:0; margin:0; gap:2px; } body.orbit-asteroids .asteroid-wave strong { font-size:8px; } body.orbit-asteroids .asteroid-wave>span { font-size:9px; } body.orbit-asteroids .asteroid-score { gap:6px; } body.orbit-asteroids .asteroid-score>span { display:none; } body.orbit-asteroids .asteroid-score>strong { font-size:20px; } body.orbit-asteroids .asteroid-lives { padding:0; } body.orbit-asteroids .asteroid-lives .icon { height:11px; width:11px; } body.orbit-asteroids .asteroid-small-button { font-size:9px; padding:8px; } body.orbit-asteroids .asteroid-tools { margin-top:10px; gap:6px; } body.orbit-asteroids .asteroid-tools>button { padding:7px 9px; font-size:9px; gap:5px; } body.orbit-asteroids .asteroid-answer-dock { width:calc(100% - 24px); bottom:13px; padding:13px 14px 10px; } body.orbit-asteroids .asteroid-target-row { align-items:flex-start; gap:9px; margin-bottom:11px; } body.orbit-asteroids .asteroid-target-row>div:first-child { align-items:flex-start; gap:7px; } body.orbit-asteroids #hud-target-prompt { font-size:15px; } body.orbit-asteroids .asteroid-language { flex-direction:column; align-items:flex-end; gap:3px; } body.orbit-asteroids #btn-lang-guard { font-size:7px; } body.orbit-asteroids #hud-next-lang { display:none; } body.orbit-asteroids #answer-input { height:45px; font-size:16px; padding:10px 12px; } body.orbit-asteroids #btn-shoot { min-height:43px; padding:9px 15px; font-size:12px; } body.orbit-asteroids .asteroid-dock-footer small { display:none; } body.orbit-asteroids .asteroid-combo { font-size:9px; margin-left:0; } body.orbit-asteroids .asteroid-brand { font-size:7px; letter-spacing:.7px; } body.orbit-asteroids .asteroid-setup-card .mg-session-body { padding:23px 22px; } body.orbit-asteroids .asteroid-result-actions { flex-direction:column; } }
+@media(max-width:400px) { body.orbit-asteroids .asteroid-hud-name { display:none; } body.orbit-asteroids .asteroid-hud-top { gap:8px; } body.orbit-asteroids .asteroid-hud-top .mg-back, body.orbit-asteroids .asteroid-pause-button { width:31px; height:31px; border-radius:9px; } body.orbit-asteroids .asteroid-lives { max-width:46px; flex-wrap:wrap; } }
+@media(max-height:560px) and (min-width:721px) { body.orbit-asteroids #hud-overlay { padding:9px 16px; } body.orbit-asteroids .asteroid-hud-top { padding:7px 12px; } body.orbit-asteroids .asteroid-tools { margin-top:7px; } body.orbit-asteroids .asteroid-answer-dock { bottom:10px; padding:10px 15px 7px; max-width:680px; } body.orbit-asteroids #answer-input { height:40px; } body.orbit-asteroids .asteroid-target-row { margin-bottom:7px; } body.orbit-asteroids .asteroid-dock-footer { margin-top:5px; } }
