@@ -1,10 +1,11 @@
 import { icon as uiIcon, escapeHtml as uiEscape } from '../platform/ui.js';
+import { mountGameScreen, sharedRoomView, sharedResultView } from './gameView.js';
 export class MiniGameUIManager {
   constructor({ manager, storage, audio, eventBus, controllers }) {
     Object.assign(this, { manager, storage, audio });
     this.controllers = new Map(controllers.map((controller) => [controller.id, controller]));
-    this.roomScreen = document.getElementById('screen-mini-room');
-    this.resultScreen = document.getElementById('screen-mini-result');
+    this.roomScreen = mountGameScreen('screen-mini-room', '', sharedRoomView());
+    this.resultScreen = mountGameScreen('screen-mini-result', '', sharedResultView());
     const byId = (id) => document.getElementById(id);
     this.roomTitle = byId('room-title');
     this.roomDescription = byId('room-description');
@@ -34,7 +35,9 @@ export class MiniGameUIManager {
 
   showRoom(room, record) {
     this.roomId = room.id;
-    this.roomTitle.innerHTML = `${uiIcon(room.icon)} ${uiEscape(room.name)}`;
+    this.roomScreen.dataset.game = room.id;
+    document.getElementById('room-art').innerHTML = uiIcon(room.icon);
+    this.roomTitle.textContent = room.name;
     this.roomDescription.textContent = room.description;
     this.roomMeta.textContent = room.roundSummary;
     this.roomInstructions.textContent = room.instructions;
@@ -43,14 +46,15 @@ export class MiniGameUIManager {
       : 'Chưa có lượt chơi · Vào chơi ngay, không cần mở khóa';
     const unsupported = room.requiresAudio && !('speechSynthesis' in window);
     this.startButton.disabled = Boolean(unsupported);
-    this.startButton.innerHTML = unsupported ? 'Trình duyệt chưa hỗ trợ giọng đọc' : `${uiIcon('play')} Bắt đầu chơi`;
+    this.startButton.innerHTML = unsupported ? 'Trình duyệt chưa hỗ trợ giọng đọc' : `Bắt đầu chơi ${uiIcon('arrow')}`;
     this.roomScreen.classList.remove('hidden');
   }
 
   showResult(result) {
     this.roomId = result.room.id;
+    this.resultScreen.dataset.game = result.room.id;
     const byId = (id) => document.getElementById(id);
-    byId('mini-result-title').innerHTML = `${uiIcon('trophy')} Hoàn thành ${uiEscape(result.room.name)}`;
+    byId('mini-result-title').textContent = `Hoàn thành ${result.room.name}`;
     byId('mini-result-score').textContent = result.score.toLocaleString();
     byId('mini-result-accuracy').textContent = `${result.accuracy}%`;
     byId('mini-result-time').textContent = `${result.timeSec}s`;

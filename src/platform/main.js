@@ -2,6 +2,7 @@ import './platform.css';
 import './pages.css';
 import './select.css';
 import './refresh.css';
+import '../minigames/styles/rooms.css';
 import { state, save, streak } from './store.js';
 import { tracks } from './data.js';
 import { icon, escapeHtml } from './ui.js';
