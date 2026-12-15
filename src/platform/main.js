@@ -4,6 +4,7 @@ import './select.css';
 import './refresh.css';
 import '../minigames/styles/rooms.css';
 import '../minigames/styles/pairs.css';
+import '../minigames/styles/scramble.css';
 import { state, save, streak } from './store.js';
 import { tracks } from './data.js';
 import { icon, escapeHtml } from './ui.js';

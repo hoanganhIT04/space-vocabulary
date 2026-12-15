@@ -1,0 +1,32 @@
+body.orbit-minigame .scramble-workshop { max-width:780px; }
+body.orbit-minigame .scramble-intro { display:flex; align-items:center; gap:17px; }
+body.orbit-minigame .scramble-badge { height:61px; width:61px; display:flex; align-items:center; justify-content:center; background:#fff2d8; color:#ddb162; border-radius:19px; transform:rotate(-6deg); flex-shrink:0; box-shadow:0 4px 0 #f4e2bc; }
+body.orbit-minigame .scramble-badge .icon { width:28px; height:28px; }
+body.orbit-minigame .scramble-intro h1 { font-size:25px; }
+body.orbit-minigame .scramble-intro p { font-size:11px; }
+body.orbit-minigame .scramble-methods { display:flex; border:1px solid #e9e9da; border-radius:11px; padding:4px; background:#f6f7ef; width:fit-content; margin:27px auto 0; }
+body.orbit-minigame .scramble-methods button { display:flex; align-items:center; gap:8px; font:900 11px 'Nunito',sans-serif; padding:9px 15px; border:0; border-radius:8px; color:#a1a992; background:transparent; cursor:pointer; }
+body.orbit-minigame .scramble-methods button .icon { width:13px; height:13px; }
+body.orbit-minigame .scramble-methods button[aria-selected=true] { color:#bb914c; background:#fffefa; box-shadow:0 2px 4px #8f794111; }
+body.orbit-minigame .scramble-clue { text-align:center; padding:28px 10px 25px; }
+body.orbit-minigame .scramble-clue>span { font-size:8px; font-weight:1000; letter-spacing:1.5px; color:#b7ad90; }
+body.orbit-minigame .scramble-clue h2 { font-size:30px; font-weight:1000; margin:7px 0; color:#6e795c; line-height:1.35; }
+body.orbit-minigame .scramble-clue small { font-size:10px; color:#b1ad94; }
+body.orbit-minigame .scramble-workshop .hk-answer-slots { display:flex; flex-wrap:nowrap; padding:15px 7px 24px; gap:7px; border:0; border-bottom:2px dashed #f0e6cd; border-radius:0; background:transparent; min-height:85px; }
+body.orbit-minigame .scramble-workshop .hk-slot { width:46px; max-width:46px; min-width:0; flex:1; height:48px; border:2px solid #ece7d6; border-radius:11px; background:#f8f7ee; box-shadow:0 3px 0 #e8e6d5; color:#c6c1aa; font:900 22px 'Nunito',sans-serif; }
+body.orbit-minigame .scramble-workshop .hk-slot.filled { color:#b58938; background:#fff1ce; border-color:#eccf8b; box-shadow:0 3px 0 #e2c378; }
+body.orbit-minigame .scramble-workshop .hk-answer-slots:has(.hk-slot:nth-child(11)) .hk-slot { font-size:18px; height:42px; border-radius:8px; }
+body.orbit-minigame .scramble-pool-label { text-align:center; font-size:8px !important; font-weight:900; color:#b7b39b !important; letter-spacing:1.2px; margin:22px 0 13px; }
+body.orbit-minigame .scramble-workshop .hk-tile-pool { gap:9px; min-height:52px; }
+body.orbit-minigame .scramble-workshop .hk-tile { width:46px; min-width:40px; height:48px; border:1.5px solid #eadabd; border-radius:11px; background:#fffdf8; color:#b18c4f; font:900 21px 'Nunito',sans-serif; box-shadow:0 4px 0 #e8d9bd; transition:transform .12s,opacity .12s; }
+body.orbit-minigame .scramble-workshop .hk-tile:hover:not(:disabled) { transform:translateY(-2px); background:#fff2d9; border-color:#d9b878; }
+body.orbit-minigame .scramble-workshop .hk-tile:disabled { opacity:.22; box-shadow:none; cursor:default; }
+body.orbit-minigame .scramble-edit { display:flex; align-items:center; justify-content:center; gap:22px; margin-top:23px; }
+body.orbit-minigame .scramble-edit button { display:inline-flex; align-items:center; gap:6px; font:800 10px 'Nunito',sans-serif; background:none; border:0; color:#b2aa91; cursor:pointer; padding:5px; }
+body.orbit-minigame .scramble-edit .icon { width:11px; height:11px; }
+body.orbit-minigame #hk-keyboard-panel { padding:12px 0 25px; }
+body.orbit-minigame #hk-keyboard-panel label { display:block; margin-bottom:9px; color:#a1977f; font-size:11px; font-weight:900; }
+body.orbit-minigame #hk-keyboard-panel input { width:100%; padding:18px; border:2px solid #e9dfc7; border-radius:13px; background:#fffdf6; font:900 20px 'Nunito',sans-serif; color:#8c794e; }
+body.orbit-minigame #hk-keyboard-panel input::placeholder { color:#c4baa1; font-weight:600; font-size:15px; }
+body.orbit-minigame #hk-keyboard-panel p { font-size:10px; color:#b7ac91; margin-top:11px; }
+@media(max-width:680px) { body.orbit-minigame .scramble-intro { gap:12px; } body.orbit-minigame .scramble-intro h1 { font-size:21px; } body.orbit-minigame .scramble-intro p { font-size:10px; } body.orbit-minigame .scramble-badge { height:47px; width:47px; border-radius:15px; } body.orbit-minigame .scramble-badge .icon { width:22px; height:22px; } body.orbit-minigame .scramble-methods { margin-top:22px; } body.orbit-minigame .scramble-clue { padding:26px 0 16px; } body.orbit-minigame .scramble-clue h2 { font-size:26px; } body.orbit-minigame .scramble-workshop .hk-answer-slots { padding-inline:0; gap:4px; } body.orbit-minigame .scramble-workshop .hk-slot { height:41px; font-size:18px; border-radius:8px; } body.orbit-minigame .scramble-workshop .hk-answer-slots:has(.hk-slot:nth-child(11)) .hk-slot { height:34px; font-size:13px; border-radius:5px; } body.orbit-minigame .scramble-workshop .hk-tile { width:40px; min-width:38px; height:43px; font-size:19px; } body.orbit-minigame .scramble-workshop .hk-tile-pool { gap:8px; } body.orbit-minigame .scramble-workshop .mg-session-footer { flex-direction:column; align-items:stretch; gap:13px; } body.orbit-minigame .scramble-workshop .mg-session-footer .mg-feedback { text-align:center; font-size:11px; } }

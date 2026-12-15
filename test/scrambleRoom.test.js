@@ -40,3 +40,20 @@ test('English answers retain normalization and accidental Telex recovery', () =>
   assert.equal(matchesEnglish('trê', 'tree'), true);
   assert.equal(matchesEnglish('aple', 'apple'), false);
 });
+
+test('a second submit during correct-answer feedback cannot answer the next word', () => {
+  const game = Object.create(WordScrambleGame.prototype), pending = [];
+  const word = { id: 'apple', en: 'apple' };
+  Object.assign(game, {
+    state: { deck: [{ word }, { word }], index: 0, picked: [], score: 0, correct: 0, incorrect: 0, learned: new Map(), missed: new Map() },
+    input: { value: 'apple' }, feedback: {}, checkButton: {},
+    storage: { recordWordAttempt() {} }, eventBus: { emit() {} }, audio: { playCorrect() {} },
+    _schedule(callback) { pending.push(callback); }, render() {},
+  });
+  game.submit(true); game.submit(true);
+  assert.equal(game.state.correct, 1);
+  assert.equal(game.state.index, 1);
+  assert.equal(pending.length, 1);
+  pending[0]();
+  assert.equal(game.state.transitioning, false);
+});
