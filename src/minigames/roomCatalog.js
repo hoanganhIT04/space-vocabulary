@@ -8,7 +8,7 @@ export const MINI_GAME_ROOMS = [
     description: 'Nối từ với nghĩa, hình ảnh và từ đồng nghĩa hoặc trái nghĩa.',
     roundSummary: '3 vòng · 15 cặp · Từ, hình ảnh & liên kết',
     instructions: 'Chọn một thẻ tiếng Anh bên trái, rồi chọn thẻ phù hợp bên phải. Ghép đủ 5 cặp để sang vòng tiếp theo. Chọn nhầm có thể thử lại.' },
-  { id: 'explorer', sceneKey: 'AlienExplorerScene', name: 'Đi tìm đồ vật', icon: 'astronaut', accentHex: '#34d399',
+  { id: 'explorer', sceneKey: 'AlienExplorerScene', name: 'Đi tìm đồ vật', icon: 'astronaut', accentHex: '#20aa8d',
     description: 'Di chuyển trên hành tinh và tìm đúng đồ vật theo yêu cầu tiếng Anh.',
     roundSummary: '2 khu vực · 6 nhiệm vụ · Có tinh thể thưởng',
     instructions: 'Dùng WASD, phím mũi tên, nút điều hướng hoặc bấm vào bản đồ để di chuyển. Đọc yêu cầu “Find the…” rồi đi tới đồ vật phù hợp. Xong 3 nhiệm vụ sẽ mở khu vực thứ hai. Thu thập tinh thể để thêm điểm.' },
