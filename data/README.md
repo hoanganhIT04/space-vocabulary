@@ -62,7 +62,7 @@ python scripts/install_content_pack.py path/to/learning-data-001.zip --sha256 CH
 
 Bộ cài kiểm tra checksum và đường dẫn toàn bộ ZIP trước khi ghi, chỉ cho phép cài vào `public/content/` và `public/media/`. Chạy lần lượt với từng gói. Mã nguồn, tài liệu, nguồn dữ liệu và công cụ tải/import được đưa vào Git; snapshot và media lớn lưu bằng các gói Release.
 
-Việc tạo ZIP thực hiện cục bộ. Tên repository và URL Release chỉ được điền sau khi chọn nơi phát hành; không có khóa truy cập hay thông tin đăng nhập trong manifest.
+Việc tạo ZIP thực hiện cục bộ. Release của bộ dữ liệu này: https://github.com/hoanganhIT04/space-vocabulary/releases/tag/data-v1.0.0 . Manifest và checksum đính kèm Release dùng để kiểm tra các gói tải xuống; không có thông tin đăng nhập trong manifest.
 
 
 ## Snapshot đã chuẩn bị ngày 16/12/2026

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-16T04:21:33.208388+00:00",
+  "packs": [
+    {
+      "file": "learning-data-001.zip",
+      "bytes": 322799194,
+      "sha256": "1e1640cf828938474b604a4f2768442718678cb883557cdc2208f2ded043d78f",
+      "files": 492,
+      "url": "https://github.com/hoanganhIT04/space-vocabulary/releases/download/data-v1.0.0/learning-data-001.zip"
+    },
+    {
+      "file": "learning-data-002.zip",
+      "bytes": 485048663,
+      "sha256": "b985f347d70e357c302ebd5223191b2504f28112a2efc3005b37230dc335f684",
+      "files": 17,
+      "url": "https://github.com/hoanganhIT04/space-vocabulary/releases/download/data-v1.0.0/learning-data-002.zip"
+    },
+    {
+      "file": "learning-data-003.zip",
+      "bytes": 500039091,
+      "sha256": "925ab6d33328ff6f40020d9d61e5e2f01c6ca5f962608698e66b96cef2d693a7",
+      "files": 398,
+      "url": "https://github.com/hoanganhIT04/space-vocabulary/releases/download/data-v1.0.0/learning-data-003.zip"
+    },
+    {
+      "file": "learning-data-004.zip",
+      "bytes": 504761430,
+      "sha256": "69e17ca6081bebabd7e9acca05b2ff218b125f3218663dfb976e07da356d7740",
+      "files": 27282,
+      "url": "https://github.com/hoanganhIT04/space-vocabulary/releases/download/data-v1.0.0/learning-data-004.zip"
+    },
+    {
+      "file": "learning-data-005.zip",
+      "bytes": 142006910,
+      "sha256": "713f8d15dea4fe3b3f45e71ed9af53a6af13bbf0341a36ce64b09fda9e3655df",
+      "files": 9854,
+      "url": "https://github.com/hoanganhIT04/space-vocabulary/releases/download/data-v1.0.0/learning-data-005.zip"
+    }
+  ],
+  "install": "python scripts/install_content_pack.py <downloaded-zip> --sha256 <checksum>",
+  "releaseUrl": "https://github.com/hoanganhIT04/space-vocabulary/releases/tag/data-v1.0.0"
+}

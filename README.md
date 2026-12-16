@@ -95,3 +95,5 @@ npm run data:validate
 - `#/dictionary`: lazy-loaded full dictionary with per-shard definitions, Tatoeba examples and WordNet related words.
 
 Raw downloads, generated packs, media and build output are ignored by Git. Attach the ZIPs created by `npm run data:pack` to a GitHub Release, or regenerate the library from source. Build with `npm run build` after installing/importing packs to include those static resources in `dist/`.
+
+Prebuilt data packs: [Learning data v1.0.0](https://github.com/hoanganhIT04/space-vocabulary/releases/tag/data-v1.0.0). Download all five ZIP files and use the attached manifest/checksums with the installer described in `data/README.md`.

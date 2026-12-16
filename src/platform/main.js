@@ -2,7 +2,9 @@ import './platform.css';
 import './pages.css';
 import './select.css';
 import './refresh.css';
+import './lesson.css';
 import './content.css';
+import './practice.css';
 import '../minigames/styles/rooms.css';
 import '../minigames/styles/pairs.css';
 import '../minigames/styles/scramble.css';
@@ -14,13 +16,21 @@ import { tracks, words, loadLearningLibrary } from './data.js';
 import { icon, escapeHtml, stopSpeaking } from './ui.js';
 import { enhanceSelects, closeSelects } from './select.js';
 import { renderLearn, bindLearn } from './pages/learn.js';
-import { renderLesson, bindLesson } from './pages/lesson.js';
+import { renderLesson as renderInteractiveLesson, bindLesson as bindInteractiveLesson } from './pages/interactiveLesson.js';
+import { renderLesson as renderSentenceLesson, bindLesson as bindSentenceLesson } from './pages/lesson.js';
 import { renderReview, bindReview } from './pages/review.js';
 import { renderDictionary, bindDictionary } from './pages/dictionary.js';
 import { renderGames, bindGames } from './pages/games.js';
 import { renderProfile, bindProfile } from './pages/profile.js';
 import { renderPractice, bindPractice } from './pages/practice.js';
-import { renderResources, bindResources, renderSources, bindSources } from './pages/resources.js';
+import { renderResources, bindResources } from './pages/resources.js';
+import { renderSources, bindSources } from './pages/sources.js';
+
+// Preserve the new interactive cards, listening and speaking flow. Beginner
+// grammar and ordering nodes use the authored Vietnamese sentence exercises.
+const sentenceNode = args => state.track === 'general' && [1, 2].includes(Number(args[0]) % 4);
+const renderLesson = args => (sentenceNode(args) ? renderSentenceLesson : renderInteractiveLesson)(args);
+const bindLesson = (root, app, args) => (sentenceNode(args) ? bindSentenceLesson : bindInteractiveLesson)(root, app, args);
 
 const root = document.getElementById('platform');
 let disposePage = () => {};
