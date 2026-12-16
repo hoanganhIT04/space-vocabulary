@@ -9,3 +9,14 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Downloaded source snapshots, media, generated indexes and release packages.
+data/raw/
+data/cache/
+data/processed/
+data/packages/
+public/content/
+public/media/
+
+__pycache__/
+*.pyc

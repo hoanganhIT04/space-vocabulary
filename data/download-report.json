@@ -1,0 +1,247 @@
+{
+  "updatedAt": "2026-12-16T04:11:29.066836+00:00",
+  "sources": {
+    "open-vocabularies": {
+      "id": "open-vocabularies",
+      "repo": "ringooai/open-vocabularies",
+      "url": "https://github.com/ringooai/open-vocabularies",
+      "license": "MIT as declared upstream; retain source credits",
+      "kind": "vocabulary",
+      "commit": "8ab476e12142e0bd70b7e92247a6c8c0e8648fac",
+      "downloadUrl": "https://codeload.github.com/ringooai/open-vocabularies/zip/8ab476e12142e0bd70b7e92247a6c8c0e8648fac",
+      "archiveBytes": 919818,
+      "sha256": "a186fe267d40c436f33500e42bd7801f18683f1da8d4e8a5ac601107283f0e1c",
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T03:46:58.442565+00:00",
+      "files": 23,
+      "diskBytes": 1602816
+    },
+    "cefr-j": {
+      "id": "cefr-j",
+      "repo": "openlanguageprofiles/olp-en-cefrj",
+      "url": "https://github.com/openlanguageprofiles/olp-en-cefrj",
+      "license": "CEFR-J attribution terms; CC-BY-SA-4.0 for Octanove",
+      "kind": "levels",
+      "commit": "d4e45b75b38f27b30dfc5c44d8c571aec7e7092f",
+      "downloadUrl": "https://codeload.github.com/openlanguageprofiles/olp-en-cefrj/zip/d4e45b75b38f27b30dfc5c44d8c571aec7e7092f",
+      "archiveBytes": 67835,
+      "sha256": "8164a515b6921c40ba1137974910cf525cc7c0a6816531ab72f021c6091733d3",
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T03:47:00.987346+00:00",
+      "files": 5,
+      "diskBytes": 354199
+    },
+    "toeic-ocean": {
+      "id": "toeic-ocean",
+      "repo": "kdeppaei/toeic-question-ocean",
+      "url": "https://github.com/kdeppaei/toeic-question-ocean",
+      "license": "MIT; image-specific credits in assets/part1/ATTRIBUTION.md",
+      "kind": "practice",
+      "commit": "a940bb8b479ef4d06af468015d757041c3d2e457",
+      "downloadUrl": "https://codeload.github.com/kdeppaei/toeic-question-ocean/zip/a940bb8b479ef4d06af468015d757041c3d2e457",
+      "archiveBytes": 8361494,
+      "sha256": "9ba765b4933524028869b7e7c0df339b37ec371d3af5c6c19bf47ffb0d19a4eb",
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T03:47:03.217734+00:00",
+      "files": 113,
+      "diskBytes": 9801575
+    },
+    "en-vi-dictionary": {
+      "id": "en-vi-dictionary",
+      "repo": "skypediacode/english-vietnamese-dictionary",
+      "url": "https://github.com/skypediacode/english-vietnamese-dictionary",
+      "license": "CC-BY-SA-4.0",
+      "kind": "dictionary",
+      "commit": "68a5594836e6df8a3fab6eae5efda870ec8044f1",
+      "downloadUrl": "https://codeload.github.com/skypediacode/english-vietnamese-dictionary/zip/68a5594836e6df8a3fab6eae5efda870ec8044f1",
+      "archiveBytes": 19130634,
+      "sha256": "b154a6d9490ac4a61b81d277b0c12170110c4f7a61405c0c1a2fb72d7642bf2d",
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T03:46:58.439564+00:00",
+      "files": 44,
+      "diskBytes": 46509191
+    },
+    "bandready": {
+      "id": "bandready",
+      "repo": "Luxshan2000/ielts-prep",
+      "url": "https://github.com/Luxshan2000/ielts-prep",
+      "license": "CC0-1.0 for first-party content; MIT for code",
+      "kind": "practice",
+      "commit": "b0987410f4510d67447daf81fad18f8d31e13c08",
+      "downloadUrl": "https://codeload.github.com/Luxshan2000/ielts-prep/zip/b0987410f4510d67447daf81fad18f8d31e13c08",
+      "archiveBytes": 16462508,
+      "sha256": "8fb8a80c44e63e28f205945e652aacadd9e27a28e411ea9ddd25f6d04caf780a",
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T03:47:56.058915+00:00",
+      "files": 959,
+      "diskBytes": 60446097
+    },
+    "ielts-ai": {
+      "id": "ielts-ai",
+      "repo": "LuchoBazz/ielts-ai-dataset",
+      "url": "https://github.com/LuchoBazz/ielts-ai-dataset",
+      "license": "CC-BY-4.0",
+      "kind": "practice",
+      "commit": "78f7ebf2b430114998aae6806cb92c1a4a475594",
+      "downloadUrl": "https://codeload.github.com/LuchoBazz/ielts-ai-dataset/zip/78f7ebf2b430114998aae6806cb92c1a4a475594",
+      "archiveBytes": 28855511,
+      "sha256": "896284bfc902d5e3ebcc8bda35b2556532f6fff570fa17d5feedc8724227413f",
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T03:47:13.331387+00:00",
+      "files": 37,
+      "diskBytes": 31962560
+    },
+    "librelingo": {
+      "id": "librelingo",
+      "repo": "kantord/LibreLingo",
+      "url": "https://github.com/kantord/LibreLingo",
+      "license": "See source LICENSE; external courses have separate licenses",
+      "kind": "reference",
+      "commit": "3c4bcfb3ef999ae48ee3d361afb0c4a5fa317dee",
+      "downloadUrl": "https://codeload.github.com/kantord/LibreLingo/zip/3c4bcfb3ef999ae48ee3d361afb0c4a5fa317dee",
+      "archiveBytes": 4205304,
+      "sha256": "5e845c75d189b737f1cc12eab4325e4de6eaa3558448591abc34d37a9fe320f8",
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T03:48:25.009702+00:00",
+      "files": 227,
+      "diskBytes": 5772800
+    },
+    "kaikki-vi": {
+      "id": "kaikki-vi",
+      "url": "https://kaikki.org/viwiktionary/rawdata.html",
+      "license": "Wiktionary terms; preserve source attribution",
+      "kind": "dictionary",
+      "downloadUrl": "https://kaikki.org/viwiktionary/raw-wiktextract-data.jsonl.gz",
+      "sha256": "79c0d3cd6e93cfcb66967a052c572ef854a826fd67f797596d09736cf9269a71",
+      "unpackedBytes": 288323904,
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T03:48:30.472180+00:00",
+      "files": 3,
+      "diskBytes": 323480933
+    },
+    "wordnet": {
+      "id": "wordnet",
+      "url": "https://en-word.net/downloads",
+      "license": "CC-BY-4.0; retain Princeton WordNet notices",
+      "kind": "dictionary",
+      "downloadUrl": "https://en-word.net/downloads/english-wordnet-2026-json.zip",
+      "sha256": "126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597",
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T03:50:00.809005+00:00",
+      "files": 83,
+      "diskBytes": 56349866
+    },
+    "voa": {
+      "id": "voa",
+      "url": "https://learningenglish.voanews.com/p/5644.html",
+      "license": "Original VOA Learning English public-domain content with credit; third-party exclusions",
+      "kind": "curriculum",
+      "lessons": 52,
+      "missingLessons": [],
+      "videoRequested": true,
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T04:06:55.957378+00:00",
+      "files": 212,
+      "diskBytes": 1256248076,
+      "videoFiles": 52,
+      "videoErrors": []
+    },
+    "esol": {
+      "id": "esol",
+      "url": "https://pressbooks.pub/esl31/",
+      "license": "CC-BY-4.0 original content; embedded third-party videos excluded",
+      "kind": "curriculum",
+      "pages": 0,
+      "pendingPages": 0,
+      "pageErrors": [
+        {
+          "url": "https://pressbooks.pub/esl31/",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T04:05:36.452971+00:00",
+      "files": 7,
+      "diskBytes": 7671115
+    },
+    "wikibooks": {
+      "id": "wikibooks",
+      "url": "https://en.wikibooks.org/wiki/English_as_an_Additional_Language",
+      "license": "Wikibooks CC-BY-SA terms, per page",
+      "kind": "curriculum",
+      "pages": 31,
+      "pendingPages": 0,
+      "pageErrors": [
+        {
+          "url": "https://en.wikibooks.org/wiki/English_as_an_Additional_Language/auth.wikimedia.org",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ],
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T04:05:36.452971+00:00",
+      "files": 32,
+      "diskBytes": 2138140
+    },
+    "tatoeba": {
+      "id": "tatoeba",
+      "url": "https://tatoeba.org/en/downloads",
+      "license": "CC-BY-2.0-FR or sentence-specific CC0; audio excluded",
+      "kind": "sentences",
+      "assets": [
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences_detailed.tsv.bz2",
+          "file": "eng_sentences_detailed.tsv.bz2",
+          "bytes": 35046045,
+          "sha256": "e6e5569bfd078aed816ad7670333e4241b59373014a39783a347d232e7b4d7f3"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/vie/vie_sentences_detailed.tsv.bz2",
+          "file": "vie_sentences_detailed.tsv.bz2",
+          "bytes": 641719,
+          "sha256": "fe7baa395aac3c5930e5d8afa7f05790e6e647af3edc2acc84e75ec3b49e6563"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/links.tar.bz2",
+          "file": "links.tar.bz2",
+          "bytes": 151204706,
+          "sha256": "e13d97e4a4f7ccf0bc02b3498f6e1b4e10889f3bec006e1b43d3c54f39de486e"
+        }
+      ],
+      "audio": "Not included: contributor-specific licensing; English/Vietnamese text and links only",
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T03:48:37.864617+00:00",
+      "files": 4,
+      "diskBytes": 187209409
+    },
+    "word-atlas-original": {
+      "id": "word-atlas-original",
+      "repo": "designfuchen/word-atlas",
+      "url": "https://github.com/designfuchen/word-atlas",
+      "license": "CC-BY-4.0 (content); MIT (code)",
+      "kind": "reference",
+      "commit": "7f6be33ca1083ce9f77031eabefe556bffc3f5eb",
+      "downloadUrl": "https://codeload.github.com/designfuchen/word-atlas/zip/7f6be33ca1083ce9f77031eabefe556bffc3f5eb",
+      "archiveBytes": 673284286,
+      "sha256": "375e9770e16ab09a8946b9f815fdc9347b677cfa2693b0d3dbf1610bfe7c9d98",
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T03:46:58.441566+00:00",
+      "files": 37765,
+      "diskBytes": 695603537
+    },
+    "word-atlas-vi": {
+      "id": "word-atlas-vi",
+      "repo": "thuongtin/word-atlas",
+      "url": "https://github.com/thuongtin/word-atlas",
+      "license": "CC-BY-4.0 (content); MIT (code)",
+      "kind": "vocabulary",
+      "commit": "4670b5417c5ed77c069b8c4ba619d7abaadb0af8",
+      "downloadUrl": "https://codeload.github.com/thuongtin/word-atlas/zip/4670b5417c5ed77c069b8c4ba619d7abaadb0af8",
+      "archiveBytes": 682444009,
+      "sha256": "cf4082e1d8e3ab9c34da9a8944e168312da56da49b806282d676d701dd4dd4ef",
+      "status": "downloaded",
+      "downloadedAt": "2026-12-16T03:46:58.439564+00:00",
+      "files": 37741,
+      "diskBytes": 709867978
+    }
+  }
+}

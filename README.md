@@ -4,7 +4,7 @@ A bright Vietnamese English-learning website built with JavaScript, Vite, and th
 
 ## Learning website
 
-- `#/learn`: learning paths for General English, TOEIC, and IELTS; each has three sample units and twelve lesson nodes.
+- `#/learn`: learning paths for General English, TOEIC, and IELTS; General English has eight beginner units and 32 lesson nodes; TOEIC and IELTS retain their vocabulary paths and have a separate practice bank.
 - `#/lesson/:id`: interactive vocabulary questions, typed answers, immediate feedback, results, XP, and sequential lesson unlocking.
 - `#/review`: saved words, mistakes, next-day review, and self-assessed flashcard sessions. A mistake requires two later correct reviews to leave the practice list.
 - `#/dictionary`: English/Vietnamese search (including Vietnamese without accents), track/topic/level filters, pronunciation, examples, bookmarks, and pagination.
@@ -15,11 +15,11 @@ The layout includes desktop side navigation and a mobile bottom navigation bar. 
 
 Interface icons use Font Awesome Free 6.7.2 by Fonticons, Inc. ([CC BY 4.0](https://fontawesome.com/license/free)). Vocabulary illustrations inside the original visual matching/exploration games remain learning content.
 
-### Mock data and future backend
+### Learning content and future backend
 
-This version works without a backend or sign-in. The original 128 general words are combined with 12 sample TOEIC words and 12 sample IELTS words. Exam tracks are vocabulary practice prototypes, not full exam courses or score assessments.
+This version works without a backend or sign-in. The original vocabulary and saved progress are retained. Downloadable source packs add English–Vietnamese dictionary lookup, CEFR vocabulary, topic words, sentence pairs, open curricula, and community TOEIC/IELTS practice. Practice results report correct answers rather than predicted exam scores.
 
-- `src/platform/data.js` centralizes course and example vocabulary content. Replace this data source with backend course/vocabulary responses later.
+- `src/platform/data.js` centralizes the core courses and loads the normalized vocabulary pack. `src/platform/curriculum.js` contains the authored beginner micro-lessons; the static library is generated in `public/content/`.
 - `src/platform/store.js` centralizes profile, bookmarks, answers, XP, and course progress. Progress persists in localStorage under `lingo_orbit_v1`; this is the boundary for future account persistence.
 - The existing `space_vocabulary_save_v1` game records are preserved. The game adapter in `src/platform/pages/games.js` forwards new word attempts and completed-game activity to the learning website.
 - `src/platform/pages/` contains one module per page; `src/platform/main.js` handles routing, navigation, and the goal picker.
@@ -76,3 +76,22 @@ words without review dates start in the learning state.
 Arcade results show correct answers, incorrect answers, and missed asteroids separately.
 Overall accuracy is correct answers divided by all three counts combined; a session
 with no answers starts at 0%.
+
+
+## Downloadable learning library
+
+See [data/README.md](data/README.md) for the source registry, pinned snapshots, licenses, import reports, and Release packaging.
+
+```sh
+npm run data:fetch
+npm run data:fetch:video
+npm run data:import
+npm run data:validate
+```
+
+- `#/practice`: TOEIC/IELTS reading and listening drills, retrying mistakes, and writing/speaking prompts with saved drafts.
+- `#/resources`: archived VOA lessons with local media, ESOL workbook chapters and Wikibooks material.
+- `#/sources`: source credits and original license notices.
+- `#/dictionary`: lazy-loaded full dictionary with per-shard definitions, Tatoeba examples and WordNet related words.
+
+Raw downloads, generated packs, media and build output are ignored by Git. Attach the ZIPs created by `npm run data:pack` to a GitHub Release, or regenerate the library from source. Build with `npm run build` after installing/importing packs to include those static resources in `dist/`.

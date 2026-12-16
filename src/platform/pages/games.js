@@ -1,7 +1,7 @@
 import { enhanceSelects, refreshSelects, closeSelects } from '../select.js';
 import { MINI_GAME_ROOMS } from '../../minigames/roomCatalog.js';
 import { StorageManager } from '../../managers/StorageManager.js';
-import { words, tracks } from '../data.js';
+import { words, tracks, wordsForTrack } from '../data.js';
 import { state, save, recordAnswer, today } from '../store.js';
 import { heading, icon, escapeHtml as esc } from '../ui.js';
 
@@ -51,7 +51,7 @@ async function launch(id, app) {
     runtime.audio.setSfxEnabled(runtime.storage.getSettings().sfxEnabled);
     runtime.audio.setMusicEnabled(id === 'asteroids' && runtime.storage.getSettings().musicEnabled);
     const bank = supportsTrack(id) ? state.track : 'general';
-    runtime.vocab.allWords = words.filter(w => w.track === bank);
+    runtime.vocab.allWords = wordsForTrack(bank).filter(word => /^[A-Za-z][A-Za-z'-]{1,23}$/.test(word.en));
     runtime.vocab.learningTrack = bank;
     runtime.vocab.wordById = new Map(words.map(w => [w.id, w]));
     runtime.vocab.recentWordIds = [];

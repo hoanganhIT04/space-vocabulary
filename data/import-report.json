@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-16T04:20:13.668731+00:00",
+  "counts": {
+    "vocabulary": 8322,
+    "dictionary": 125053,
+    "sentencePairs": 23277,
+    "practice": 2142,
+    "prompts": 382,
+    "resources": 161,
+    "kaikkiEnglishRecords": 133750
+  },
+  "practiceByTrack": {
+    "toeic": 944,
+    "ielts": 1198
+  },
+  "practiceBySkill": {
+    "reading": 1368,
+    "listening": 774
+  },
+  "rejected": 49,
+  "availableSources": [
+    "open-vocabularies",
+    "cefr-j",
+    "toeic-ocean",
+    "en-vi-dictionary",
+    "bandready",
+    "ielts-ai",
+    "librelingo",
+    "kaikki-vi",
+    "wordnet",
+    "voa",
+    "esol",
+    "wikibooks",
+    "tatoeba",
+    "word-atlas-original",
+    "word-atlas-vi"
+  ]
+}

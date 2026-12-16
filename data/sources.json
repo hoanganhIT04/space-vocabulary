@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "scope": "English and Vietnamese learning resources agreed in docs/english-learning-resources.md",
+  "sources": [
+    { "id": "en-vi-dictionary", "repo": "skypediacode/english-vietnamese-dictionary", "url": "https://github.com/skypediacode/english-vietnamese-dictionary", "license": "CC-BY-SA-4.0", "kind": "dictionary" },
+    { "id": "word-atlas-vi", "repo": "thuongtin/word-atlas", "url": "https://github.com/thuongtin/word-atlas", "license": "CC-BY-4.0 (content); MIT (code)", "kind": "vocabulary" },
+    { "id": "word-atlas-original", "repo": "designfuchen/word-atlas", "url": "https://github.com/designfuchen/word-atlas", "license": "CC-BY-4.0 (content); MIT (code)", "kind": "reference" },
+    { "id": "open-vocabularies", "repo": "ringooai/open-vocabularies", "url": "https://github.com/ringooai/open-vocabularies", "license": "MIT as declared upstream; retain source credits", "kind": "vocabulary" },
+    { "id": "cefr-j", "repo": "openlanguageprofiles/olp-en-cefrj", "url": "https://github.com/openlanguageprofiles/olp-en-cefrj", "license": "CEFR-J attribution terms; CC-BY-SA-4.0 for Octanove", "kind": "levels" },
+    { "id": "toeic-ocean", "repo": "kdeppaei/toeic-question-ocean", "url": "https://github.com/kdeppaei/toeic-question-ocean", "license": "MIT; image-specific credits in assets/part1/ATTRIBUTION.md", "kind": "practice" },
+    { "id": "ielts-ai", "repo": "LuchoBazz/ielts-ai-dataset", "url": "https://github.com/LuchoBazz/ielts-ai-dataset", "license": "CC-BY-4.0", "kind": "practice" },
+    { "id": "bandready", "repo": "Luxshan2000/ielts-prep", "url": "https://github.com/Luxshan2000/ielts-prep", "license": "CC0-1.0 for first-party content; MIT for code", "kind": "practice" },
+    { "id": "librelingo", "repo": "kantord/LibreLingo", "url": "https://github.com/kantord/LibreLingo", "license": "See source LICENSE; external courses have separate licenses", "kind": "reference" },
+    { "id": "kaikki-vi", "url": "https://kaikki.org/viwiktionary/rawdata.html", "license": "Wiktionary terms; preserve source attribution", "kind": "dictionary" },
+    { "id": "tatoeba", "url": "https://tatoeba.org/en/downloads", "license": "CC-BY-2.0-FR or sentence-specific CC0; audio excluded", "kind": "sentences" },
+    { "id": "wordnet", "url": "https://en-word.net/downloads", "license": "CC-BY-4.0; retain Princeton WordNet notices", "kind": "dictionary" },
+    { "id": "voa", "url": "https://learningenglish.voanews.com/p/5644.html", "license": "Original VOA Learning English public-domain content with credit; third-party exclusions", "kind": "curriculum" },
+    { "id": "esol", "url": "https://pressbooks.pub/esl31/", "license": "CC-BY-4.0 original content; embedded third-party videos excluded", "kind": "curriculum" },
+    { "id": "wikibooks", "url": "https://en.wikibooks.org/wiki/English_as_an_Additional_Language", "license": "Wikibooks CC-BY-SA terms, per page", "kind": "curriculum" }
+  ]
+}

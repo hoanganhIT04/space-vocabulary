@@ -7,7 +7,12 @@
     "test": "node --test test/*.test.js",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "data:fetch": "python scripts/fetch_learning_data.py",
+    "data:fetch:video": "python scripts/complete_voa_media.py",
+    "data:import": "python scripts/build_learning_content.py",
+    "data:validate": "node scripts/validate_learning_content.mjs",
+    "data:pack": "python scripts/package_learning_data.py"
   },
   "dependencies": {
     "@fortawesome/free-solid-svg-icons": "6.7.2",

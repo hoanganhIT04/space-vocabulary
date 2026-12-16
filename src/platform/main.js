@@ -2,6 +2,7 @@ import './platform.css';
 import './pages.css';
 import './select.css';
 import './refresh.css';
+import './content.css';
 import '../minigames/styles/rooms.css';
 import '../minigames/styles/pairs.css';
 import '../minigames/styles/scramble.css';
@@ -9,8 +10,8 @@ import '../minigames/styles/listening.css';
 import '../minigames/styles/explorer.css';
 import '../asteroids/asteroids.css';
 import { state, save, streak } from './store.js';
-import { tracks } from './data.js';
-import { icon, escapeHtml } from './ui.js';
+import { tracks, words, loadLearningLibrary } from './data.js';
+import { icon, escapeHtml, stopSpeaking } from './ui.js';
 import { enhanceSelects, closeSelects } from './select.js';
 import { renderLearn, bindLearn } from './pages/learn.js';
 import { renderLesson, bindLesson } from './pages/lesson.js';
@@ -18,11 +19,13 @@ import { renderReview, bindReview } from './pages/review.js';
 import { renderDictionary, bindDictionary } from './pages/dictionary.js';
 import { renderGames, bindGames } from './pages/games.js';
 import { renderProfile, bindProfile } from './pages/profile.js';
+import { renderPractice, bindPractice } from './pages/practice.js';
+import { renderResources, bindResources, renderSources, bindSources } from './pages/resources.js';
 
 const root = document.getElementById('platform');
 let disposePage = () => {};
-const pages = { learn: { render: renderLearn, bind: bindLearn }, lesson: { render: renderLesson, bind: bindLesson }, review: { render: renderReview, bind: bindReview }, dictionary: { render: renderDictionary, bind: bindDictionary }, games: { render: renderGames, bind: bindGames }, profile: { render: renderProfile, bind: bindProfile } };
-const nav = [['learn', 'path', 'Lộ trình học'], ['review', 'review', 'Ôn tập'], ['dictionary', 'book', 'Tra từ vựng'], ['games', 'game', 'Mini game']];
+const pages = { learn: { render: renderLearn, bind: bindLearn }, lesson: { render: renderLesson, bind: bindLesson }, review: { render: renderReview, bind: bindReview }, dictionary: { render: renderDictionary, bind: bindDictionary }, games: { render: renderGames, bind: bindGames }, profile: { render: renderProfile, bind: bindProfile }, practice: { render: renderPractice, bind: bindPractice }, resources: { render: renderResources, bind: bindResources }, sources: { render: renderSources, bind: bindSources } };
+const nav = [['learn', 'path', 'Lộ trình học'], ['review', 'review', 'Ôn tập'], ['dictionary', 'book', 'Tra từ vựng'], ['practice', 'target', 'Luyện đề'], ['games', 'game', 'Mini game']];
 export const app = {
   go(route) { if (location.hash === `#/${route}`) render(); else location.hash = `/${route}`; },
   toast(message) {
@@ -37,6 +40,7 @@ export const app = {
   },
 };
 function render() {
+  stopSpeaking();
   disposePage();
   disposePage = () => {};
   closeSelects();
@@ -63,7 +67,7 @@ function render() {
 }
 function showGoal() {
   const host = document.getElementById('modal-host');
-  host.innerHTML = `<div class="modal-backdrop"><section class="orbit-modal" role="dialog" aria-modal="true" aria-labelledby="goal-title"><button class="icon-button modal-close" data-close aria-label="Đóng">${icon('close')}</button><span class="eyebrow">HÀNH TRÌNH CỦA RIÊNG BẠN</span><h2 id="goal-title">Bạn muốn chinh phục điều gì?</h2><p>Chọn hướng học. Bạn có thể đổi bất cứ lúc nào.</p><form id="goal-form"><div class="goal-options">${Object.entries(tracks).map(([id, t]) => `<label class="goal-option"><input type="radio" name="track" value="${id}" ${state.track === id ? 'checked' : ''}/><span class="goal-icon">${icon(t.icon)}</span><span><strong>${t.name}</strong><small>${t.target}</small></span></label>`).join('')}</div><label class="field-label" for="daily-goal">Mục tiêu luyện tập mỗi ngày</label><select id="daily-goal" class="field"><option value="5" ${state.goal === 5 ? 'selected' : ''}>Nhẹ nhàng · 5 câu</option><option value="10" ${state.goal === 10 ? 'selected' : ''}>Đều đặn · 10 câu</option><option value="20" ${state.goal === 20 ? 'selected' : ''}>Bứt phá · 20 câu</option></select><p class="form-note">Nội dung TOEIC / IELTS hiện là bài luyện từ vựng mẫu, chưa phải đề thi hoặc đánh giá điểm thi.</p><button class="button primary full" type="submit">Bắt đầu hành trình ${icon('arrow')}</button></form></section></div>`;
+  host.innerHTML = `<div class="modal-backdrop"><section class="orbit-modal" role="dialog" aria-modal="true" aria-labelledby="goal-title"><button class="icon-button modal-close" data-close aria-label="Đóng">${icon('close')}</button><span class="eyebrow">HÀNH TRÌNH CỦA RIÊNG BẠN</span><h2 id="goal-title">Bạn muốn chinh phục điều gì?</h2><p>Chọn hướng học. Bạn có thể đổi bất cứ lúc nào.</p><form id="goal-form"><div class="goal-options">${Object.entries(tracks).map(([id, t]) => `<label class="goal-option"><input type="radio" name="track" value="${id}" ${state.track === id ? 'checked' : ''}/><span class="goal-icon">${icon(t.icon)}</span><span><strong>${t.name}</strong><small>${t.target}</small></span></label>`).join('')}</div><label class="field-label" for="daily-goal">Mục tiêu luyện tập mỗi ngày</label><select id="daily-goal" class="field"><option value="5" ${state.goal === 5 ? 'selected' : ''}>Nhẹ nhàng · 5 câu</option><option value="10" ${state.goal === 10 ? 'selected' : ''}>Đều đặn · 10 câu</option><option value="20" ${state.goal === 20 ? 'selected' : ''}>Bứt phá · 20 câu</option></select><p class="form-note">Lộ trình từ vựng và phòng luyện đề được lưu tiến độ riêng. Bạn có thể đổi hướng học bất cứ lúc nào.</p><button class="button primary full" type="submit">Bắt đầu hành trình ${icon('arrow')}</button></form></section></div>`;
   const previous = document.activeElement;
   const close = () => { closeSelects(); host.replaceChildren(); previous?.focus(); };
   host.querySelector('[data-close]').onclick = close;
@@ -86,3 +90,9 @@ function showGoal() {
 window.addEventListener('hashchange', render);
 window.addEventListener('orbit:storage-error', () => app.toast('Bộ nhớ trình duyệt không khả dụng. Tiến độ chỉ giữ trong phiên này.'));
 render();
+for (const word of Object.values(state.savedWords || {})) if (word?.id && word.en && word.vi && !words.some(item => item.id === word.id)) words.push(word);
+loadLearningLibrary().then(() => {
+  // Do not interrupt an active lesson, test, draft or search when a background pack arrives.
+  const route = location.hash.slice(2).split('/')[0];
+  if (!route || ['learn', 'games', 'profile', 'review'].includes(route)) render();
+});
