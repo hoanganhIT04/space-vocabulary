@@ -7,7 +7,7 @@ import {
   faFont, faLeaf, faSun, faTrophy, faWandMagicSparkles, faCommentDots,
   faBandage, faCircleCheck, faCircle, faHeart, faShieldHalved, faSatelliteDish,
   faBomb, faInfinity, faRobot, faGaugeHigh, faHouse, faGear, faPause, faPlay,
-  faRotateLeft, faKeyboard, faEarthAmericas, faCircleQuestion,
+  faRotateLeft, faKeyboard, faEarthAmericas, faCircleQuestion, faMicrophone,
 } from '@fortawesome/free-solid-svg-icons';
 
 export const escapeHtml = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,7 +25,7 @@ const glyphs = {
   shield: faShieldHalved, radar: faSatelliteDish, bomb: faBomb, infinity: faInfinity,
   robot: faRobot, slow: faGaugeHigh, home: faHouse, settings: faGear, pause: faPause,
   play: faPlay, undo: faRotateLeft, keyboard: faKeyboard, globe: faEarthAmericas,
-  question: faCircleQuestion,
+  question: faCircleQuestion, microphone: faMicrophone,
 };
 export function icon(name, cls = '') {
   const glyph = glyphs[name] || glyphs.star;
