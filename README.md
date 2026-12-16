@@ -38,14 +38,20 @@ Progress is specific to this browser until backend account synchronization is ad
 
 ## Run locally
 
-Install Node.js and npm, then run:
+Install Node.js 20.19+ (or a current LTS version) and npm, then run:
 
 ```sh
 npm ci
 npm run dev
 ```
 
+`npm ci` automatically downloads all five pinned [data v1.0.0 packs](https://github.com/hoanganhIT04/space-vocabulary/releases/tag/data-v1.0.0), verifies SHA256, and extracts the learning library and media. The initial download is about **1.95 GB**; allow roughly **5 GB of free disk space** for packages, extracted data, and dependencies (more for a production build). No Python, GitHub account, or access token is needed for this setup. Wait for `[data] All 5 packs ready` before starting the game.
+
+Later installs and launches reuse the installed files without contacting GitHub. If a file is missing, setup repairs its pack from the verified ZIP cache in `data/packages/`. Interrupted downloads resume automatically; rerun `npm ci` or `npm run data:setup` after a network failure. `npm run dev` and `npm run build` also check the data before starting. `npm start` is an alias for the development server.
+
 Open http://127.0.0.1:5173 in your browser.
+
+To reinstall all packs from cache, use `npm run data:setup -- --repair`. For code-only CI jobs, `npm ci --ignore-scripts` skips setup; run `npm run data:setup` before serving or building with the full library. An explicit `LINGO_SKIP_DATA=1` environment variable skips the data hooks when working on code only.
 
 ## Production build
 
@@ -96,4 +102,4 @@ npm run data:validate
 
 Raw downloads, generated packs, media and build output are ignored by Git. Attach the ZIPs created by `npm run data:pack` to a GitHub Release, or regenerate the library from source. Build with `npm run build` after installing/importing packs to include those static resources in `dist/`.
 
-Prebuilt data packs: [Learning data v1.0.0](https://github.com/hoanganhIT04/space-vocabulary/releases/tag/data-v1.0.0). Download all five ZIP files and use the attached manifest/checksums with the installer described in `data/README.md`.
+Prebuilt data packs: [Learning data v1.0.0](https://github.com/hoanganhIT04/space-vocabulary/releases/tag/data-v1.0.0). `npm ci` installs all five ZIPs automatically using the pinned URLs, sizes, file counts, and SHA256 checksums in `data/releases/data-v1.0.0.json`. See `data/README.md` for manual installation or rebuilding from source.

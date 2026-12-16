@@ -16,6 +16,30 @@ Danh mục đầy đủ: [docs/english-learning-resources.md](../docs/english-le
 
 ## Tải và chuẩn hóa
 
+### Cài nhanh từ GitHub Releases
+
+Chỉ cần Node.js 20.19+ và npm; không cần Python hay tài khoản GitHub:
+
+```sh
+npm ci
+npm run dev
+```
+
+`postinstall` tự tải đủ 5 ZIP từ release `data-v1.0.0`, kiểm tra dung lượng và SHA256 đã ghim trong `releases/data-v1.0.0.json`, rồi giải nén vào `public/content/` và `public/media/`. Lần đầu tải khoảng **1,95 GB**, nên cần khoảng **5 GB dung lượng trống** cho ZIP, nội dung đã giải nén và dependency; build cần thêm dung lượng cho `dist/`.
+
+Các lần chạy sau kiểm tra toàn bộ danh sách file đã cài và dùng lại dữ liệu local, không cần mạng. Thiếu file sẽ cài lại gói tương ứng từ cache có checksum hợp lệ. Khi mạng ngắt, chạy lại `npm run data:setup`: gói đã xong được giữ, ZIP đang tải có đuôi `.part` được tải tiếp nếu máy chủ hỗ trợ Range. File không khớp checksum sẽ không được giải nén. Cache ZIP nằm ở `packages/`; trạng thái file đã cài nằm trong `cache/installed-learning-data.json`.
+
+```sh
+npm run data:setup              # Cài bổ sung hoặc tiếp tục sau lỗi mạng
+npm run data:setup -- --repair  # Giải nén lại toàn bộ từ ZIP đã kiểm tra
+```
+
+`npm run dev` và `npm run build` cũng chạy kiểm tra/cài data trước khi thực thi. Bộ cài báo lỗi và dừng nếu tải hoặc giải nén thất bại; lệnh chạy lại được in trong terminal. ZIP chỉ được ghi vào hai thư mục nội dung, không được ghi đè mã nguồn. Dữ liệu lớn và trạng thái cài đặt vẫn được Git bỏ qua.
+
+CI chỉ chạy test mã nguồn có thể dùng `npm ci --ignore-scripts`. Nếu muốn bỏ qua cả hook khi dev/build cho công việc không cần data, đặt biến môi trường `LINGO_SKIP_DATA=1`; chạy lại `npm run data:setup` khi cần thư viện đầy đủ.
+
+### Tạo lại từ các nguồn gốc
+
 Cần Python 3.10+ và Node.js 20+. Bộ tải Python chỉ dùng thư viện chuẩn; bộ đọc JavaScript dùng parser Rollup đã có trong dependency của Vite. Mã JavaScript tải từ nguồn được phân tích thành dữ liệu, không được thực thi.
 
 ```sh

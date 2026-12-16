@@ -3,11 +3,19 @@
   "version": "1.0.0",
   "description": "SPACE VOCABULARY - 2D Arcade Space Shooter English Learning Game built with Phaser 3",
   "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "test": "node --test test/*.test.js",
+    "postinstall": "node scripts/setup_learning_data.mjs",
+    "predev": "node scripts/setup_learning_data.mjs",
     "dev": "vite",
+    "start": "npm run dev --",
+    "prebuild": "node scripts/setup_learning_data.mjs",
     "build": "vite build",
     "preview": "vite preview",
+    "data:setup": "node scripts/setup_learning_data.mjs",
     "data:fetch": "python scripts/fetch_learning_data.py",
     "data:fetch:video": "python scripts/complete_voa_media.py",
     "data:import": "python scripts/build_learning_content.py",
@@ -16,7 +24,8 @@
   },
   "dependencies": {
     "@fortawesome/free-solid-svg-icons": "6.7.2",
-    "phaser": "^3.88.2"
+    "phaser": "^3.88.2",
+    "yauzl": "3.4.0"
   },
   "devDependencies": {
     "vite": "^6.2.0"
