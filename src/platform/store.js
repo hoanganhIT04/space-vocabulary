@@ -1,3 +1,4 @@
+import { tracks, lessonNames } from './data.js';
 const KEY = 'lingo_orbit_v1';
 const defaults = () => ({ track: 'general', name: 'Nhà thám hiểm', goal: 10, saved: [], progress: {}, answers: {}, activity: {}, xp: 0, onboarded: false, sound: true });
 export function readState() {
@@ -5,7 +6,7 @@ export function readState() {
     const raw = JSON.parse(localStorage.getItem(KEY));
     if (!raw || typeof raw !== 'object') return defaults();
     const isRecord = value => value && typeof value === 'object' && !Array.isArray(value);
-    const progress = Object.fromEntries(['general', 'toeic', 'ielts'].map(track => [track, Array.isArray(raw.progress?.[track]) ? [...new Set(raw.progress[track].filter(id => Number.isInteger(id) && id >= 0 && id < 12))] : []]));
+    const progress = Object.fromEntries(['general', 'toeic', 'ielts'].map(track => [track, Array.isArray(raw.progress?.[track]) ? [...new Set(raw.progress[track].filter(id => Number.isInteger(id) && id >= 0 && id < tracks[track].units.length * lessonNames.length))] : []]));
     return {
       ...defaults(), ...raw, progress,
       name: typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim().slice(0, 30) : defaults().name,
@@ -15,6 +16,10 @@ export function readState() {
       saved: Array.isArray(raw.saved) ? [...new Set(raw.saved.filter(id => typeof id === 'string'))] : [],
       answers: isRecord(raw.answers) ? raw.answers : {},
       activity: isRecord(raw.activity) ? raw.activity : {},
+      exerciseReview: isRecord(raw.exerciseReview) ? raw.exerciseReview : {},
+      practiceMistakes: isRecord(raw.practiceMistakes) ? raw.practiceMistakes : {},
+      promptDrafts: isRecord(raw.promptDrafts) ? raw.promptDrafts : {},
+      practiceHistory: Array.isArray(raw.practiceHistory) ? raw.practiceHistory.slice(-100) : [],
     };
   } catch { return defaults(); }
 }

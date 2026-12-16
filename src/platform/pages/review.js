@@ -1,11 +1,12 @@
 import { state, recordAnswer, save, today } from '../store.js';
 import { words, tracks, lessonWords } from '../data.js';
 import { heading, icon, escapeHtml as esc, speak } from '../ui.js';
+import { wordsForTrack } from '../lessonLibrary.js';
 import { StorageManager } from '../../managers/StorageManager.js';
 
 function pools() {
   const legacy = new StorageManager();
-  const all = words.filter(w => w.track === state.track);
+  const all = wordsForTrack(state.track);
   const mistakes = all.filter(w => state.answers[w.id]?.lastCorrect === false || state.answers[w.id]?.reviewRemaining > 0 || legacy.getMissedWordsMap()[w.id]);
   const saved = all.filter(w => state.saved.includes(w.id));
   const due = all.filter(w => state.answers[w.id]?.date < today());
@@ -13,18 +14,24 @@ function pools() {
 }
 export function renderReview() {
   const p = pools();
-  return `${heading('NHẮC LẠI ĐỂ NHỚ LÂU', 'Khu vườn trí nhớ', 'Chăm chút những từ đã học, để kiến thức luôn xanh.')}<section class="review-hero"><div><span class="eyebrow">${tracks[state.track].short.toUpperCase()}</span><h2>Cho kiến thức thêm<br>một chút nắng</h2><p>Ôn nhanh bằng thẻ từ. Chỉ vài phút thôi!</p><button class="button primary" data-start-review>Ôn nhanh ngay ${icon('arrow')}</button></div><div class="review-plant">${icon('seedling')}<span>+1 bước tiến</span></div></section><div class="summary-grid"><button data-pool="mistakes"><span>${icon('bandage')}</span><strong>${p.mistakes.length}</strong><small>Từ cần luyện lại</small></button><button data-pool="due"><span>${icon('sun')}</span><strong>${p.due.length}</strong><small>Từ đến lượt ôn</small></button><button data-pool="saved"><span>${icon('save')}</span><strong>${p.saved.length}</strong><small>Từ đã lưu</small></button></div><div class="section-line"><h2>Bộ từ của bạn</h2><span class="subtle">${tracks[state.track].short}</span></div><div class="filter-chips"><button class="chip active" data-pool="mistakes">Cần luyện lại</button><button class="chip" data-pool="due">Đến lượt ôn</button><button class="chip" data-pool="saved">Đã lưu</button><button class="chip" data-pool="all">Tất cả</button></div><div id="review-list"></div><div id="review-session"></div>`;
+  const sentences = Object.values(state.exerciseReview || {}).filter(item => item.track === state.track && item.remaining > 0);
+  return `${heading('NHẮC LẠI ĐỂ NHỚ LÂU', 'Khu vườn trí nhớ', 'Chăm chút những từ đã học, để kiến thức luôn xanh.')}<section class="review-hero"><div><span class="eyebrow">${tracks[state.track].short.toUpperCase()}</span><h2>Cho kiến thức thêm<br>một chút nắng</h2><p>Ôn nhanh bằng thẻ từ. Chỉ vài phút thôi!</p><button class="button primary" data-start-review>Ôn nhanh ngay ${icon('arrow')}</button></div><div class="review-plant">${icon('seedling')}<span>+1 bước tiến</span></div></section><div class="summary-grid"><button data-pool="mistakes"><span>${icon('bandage')}</span><strong>${p.mistakes.length}</strong><small>Từ cần luyện lại</small></button><button data-pool="due"><span>${icon('sun')}</span><strong>${p.due.length}</strong><small>Từ đến lượt ôn</small></button><button data-pool="saved"><span>${icon('save')}</span><strong>${p.saved.length}</strong><small>Từ đã lưu</small></button></div><div class="section-line"><h2>Bộ từ của bạn</h2><span class="subtle">${tracks[state.track].short}</span></div><div class="filter-chips"><button class="chip active" data-pool="mistakes">Cần luyện lại</button><button class="chip" data-pool="due">Đến lượt ôn</button><button class="chip" data-pool="saved">Đã lưu</button><button class="chip" data-pool="all">Tất cả</button></div><section class="review-sentences">${sentences.length ? `<h3>Mẫu câu cần luyện lại</h3>${sentences.map(item => `<div class="word-row"><div><strong>${esc(item.en)}</strong><small>${esc(item.vi)}</small></div><a class="button secondary" href="#/lesson/${item.lessonId}">Luyện lại</a></div>`).join('')}` : ''}</section><div id="review-list"></div><div id="review-session"></div>`;
 }
 export function bindReview(root, app) {
-  let selected = 'mistakes';
+  let selected = 'mistakes', listPage = 0;
   function list(pool) {
     selected = pool;
     const data = pools()[pool];
     root.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.pool === pool));
-    root.querySelector('#review-list').innerHTML = data.length ? `<div class="word-list">${data.map(w => `<div class="word-row"><span class="word-initial">${esc(w.en[0].toUpperCase())}</span><div><strong>${esc(w.en)}</strong><small>${esc(w.vi)}</small></div><span class="word-topic">${esc(w.topic)}</span><button class="icon-button" data-speak="${w.id}" aria-label="Nghe ${esc(w.en)}">${icon('sound')}</button></div>`).join('')}</div>` : `<div class="empty-state"><span>${icon(pool === 'saved' ? 'save' : 'leaf')}</span><h3>${pool === 'saved' ? 'Bộ sưu tập đang chờ bạn' : 'Mọi thứ đang rất ổn!'}</h3><p>${pool === 'saved' ? 'Lưu từ yêu thích trong trang Tra từ để ôn ở đây.' : 'Chưa có từ trong nhóm này. Học một bài mới hoặc ôn nhanh để khởi động nhé.'}</p><a class="button secondary" href="#/${pool === 'saved' ? 'dictionary' : 'learn'}">${pool === 'saved' ? 'Khám phá từ vựng' : 'Học bài mới'} ${icon('arrow')}</a></div>`;
+    root.querySelector('#review-list').innerHTML = data.length ? `<div class="word-list">${data.slice(listPage * 40, listPage * 40 + 40).map(w => `<div class="word-row"><span class="word-initial">${esc(w.en[0].toUpperCase())}</span><div><strong>${esc(w.en)}</strong><small>${esc(w.vi)}</small></div><span class="word-topic">${esc(w.topic)}</span><button class="icon-button" data-speak="${w.id}" aria-label="Nghe ${esc(w.en)}">${icon('sound')}</button></div>`).join('')}</div>` : `<div class="empty-state"><span>${icon(pool === 'saved' ? 'save' : 'leaf')}</span><h3>${pool === 'saved' ? 'Bộ sưu tập đang chờ bạn' : 'Mọi thứ đang rất ổn!'}</h3><p>${pool === 'saved' ? 'Lưu từ yêu thích trong trang Tra từ để ôn ở đây.' : 'Chưa có từ trong nhóm này. Học một bài mới hoặc ôn nhanh để khởi động nhé.'}</p><a class="button secondary" href="#/${pool === 'saved' ? 'dictionary' : 'learn'}">${pool === 'saved' ? 'Khám phá từ vựng' : 'Học bài mới'} ${icon('arrow')}</a></div>`;
+    if (data.length > 40) {
+      root.querySelector('#review-list').insertAdjacentHTML('beforeend', `<div class="pagination"><button class="button secondary" data-review-prev ${listPage ? '' : 'disabled'}>Trước</button><span>${listPage + 1} / ${Math.ceil(data.length / 40)}</span><button class="button secondary" data-review-next ${(listPage + 1) * 40 >= data.length ? 'disabled' : ''}>Sau</button></div>`);
+      root.querySelector('[data-review-prev]').onclick = () => { listPage--; list(selected); };
+      root.querySelector('[data-review-next]').onclick = () => { listPage++; list(selected); };
+    }
     root.querySelectorAll('[data-speak]').forEach(b => b.onclick = () => speak(words.find(w => w.id === b.dataset.speak).en, app.toast));
   }
-  root.querySelectorAll('[data-pool]').forEach(b => b.onclick = () => list(b.dataset.pool));
+  root.querySelectorAll('[data-pool]').forEach(b => b.onclick = () => { listPage = 0; list(b.dataset.pool); });
   root.querySelector('[data-start-review]').onclick = () => {
     const p = pools(), pool = p[selected].length ? p[selected] : [...new Map([...p.mistakes, ...p.due, ...p.saved].map(w => [w.id, w])).values()];
     const deck = (pool.length ? pool : lessonWords(state.track)).slice(0, 10);

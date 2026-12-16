@@ -1,4 +1,5 @@
-import { lessonWords, words } from './data.js';
+import { lessonWords } from './data.js';
+import { wordsForTrack } from './lessonLibrary.js';
 
 export function shuffled(items) {
   const result = [...items];
@@ -24,7 +25,7 @@ export function normalizeLessonAnswer(text) {
 export function makeLessonChoices(word, track, kind, peers = []) {
   const field = kind === 'meaning' ? 'vi' : 'en';
   const seen = new Set([normalizeLessonAnswer(word[field])]);
-  const distractors = [...shuffled(peers.filter(item => item.id !== word.id)), ...shuffled(words.filter(item => item.track === track && item.id !== word.id))]
+  const distractors = [...shuffled(peers.filter(item => item.id !== word.id)), ...shuffled(wordsForTrack(track).filter(item => item.id !== word.id))]
     .filter(item => {
       const label = normalizeLessonAnswer(item[field]);
       if (seen.has(label)) return false;
@@ -45,10 +46,10 @@ export function assembledLessonAnswer(tiles, picked, kind) {
   return picked.map(id => tiles.find(tile => tile.id === id)?.label ?? '').join(kind === 'sentence' ? ' ' : '');
 }
 
-export function lessonWordExample(word) {
+export function lessonWordExample(word, track) {
   const term = word.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const matches = new RegExp(`\\b${term}(?:s|es|ed|ing)?\\b`, 'i');
-  const examples = [word.example];
+  const examples = [word.example, ...wordsForTrack(track || word.track).filter(item => normalizeLessonAnswer(item.en) === normalizeLessonAnswer(word.en)).map(item => item.example)];
   return examples.find(example => example && matches.test(example)) || '';
 }
 
@@ -58,7 +59,7 @@ export function buildLessonActivities(track, lessonId) {
     const word = deck[wordOrder[index]];
     const answer = kind === 'sentence' ? word.example : word.en;
     return {
-      kind, word, answer, translation: '', sentenceId: null,
+      kind, word, answer, correctValue: word.id, translation: '', sentenceId: kind === 'sentence' ? `${track}-${lessonId}-example-${word.id}` : null,
       choices: ['meaning', 'listening'].includes(kind) ? makeLessonChoices(word, track, kind, deck) : [],
       tiles: ['letters', 'sentence'].includes(kind) ? makeLessonTiles(answer, kind) : [],
     };
