@@ -2,6 +2,9 @@ import './platform.css';
 import './pages.css';
 import './select.css';
 import './refresh.css';
+import './lesson.css';
+import './content.css';
+import './practice.css';
 import '../minigames/styles/rooms.css';
 import '../minigames/styles/pairs.css';
 import '../minigames/styles/scramble.css';
@@ -10,19 +13,21 @@ import '../minigames/styles/explorer.css';
 import '../asteroids/asteroids.css';
 import { state, save, streak } from './store.js';
 import { tracks } from './data.js';
-import { icon, escapeHtml } from './ui.js';
+import { icon, escapeHtml, stopSpeaking } from './ui.js';
 import { enhanceSelects, closeSelects } from './select.js';
 import { renderLearn, bindLearn } from './pages/learn.js';
-import { renderLesson, bindLesson } from './pages/lesson.js';
+import { renderLesson, bindLesson } from './pages/interactiveLesson.js';
 import { renderReview, bindReview } from './pages/review.js';
 import { renderDictionary, bindDictionary } from './pages/dictionary.js';
 import { renderGames, bindGames } from './pages/games.js';
 import { renderProfile, bindProfile } from './pages/profile.js';
+import { renderPractice, bindPractice } from './pages/practice.js';
+import { renderSources, bindSources } from './pages/sources.js';
 
 const root = document.getElementById('platform');
 let disposePage = () => {};
-const pages = { learn: { render: renderLearn, bind: bindLearn }, lesson: { render: renderLesson, bind: bindLesson }, review: { render: renderReview, bind: bindReview }, dictionary: { render: renderDictionary, bind: bindDictionary }, games: { render: renderGames, bind: bindGames }, profile: { render: renderProfile, bind: bindProfile } };
-const nav = [['learn', 'path', 'Lộ trình học'], ['review', 'review', 'Ôn tập'], ['dictionary', 'book', 'Tra từ vựng'], ['games', 'game', 'Mini game']];
+const pages = { learn: { render: renderLearn, bind: bindLearn }, lesson: { render: renderLesson, bind: bindLesson }, review: { render: renderReview, bind: bindReview }, dictionary: { render: renderDictionary, bind: bindDictionary }, games: { render: renderGames, bind: bindGames }, profile: { render: renderProfile, bind: bindProfile }, practice: { render: renderPractice, bind: bindPractice }, sources: { render: renderSources, bind: bindSources } };
+const nav = [['learn', 'path', 'Lộ trình học'], ['review', 'review', 'Ôn tập'], ['dictionary', 'book', 'Tra từ vựng'], ['practice', 'target', 'Luyện đề'], ['games', 'game', 'Mini game']];
 export const app = {
   go(route) { if (location.hash === `#/${route}`) render(); else location.hash = `/${route}`; },
   toast(message) {
@@ -40,6 +45,7 @@ function render() {
   disposePage();
   disposePage = () => {};
   closeSelects();
+  stopSpeaking();
   const route = (location.hash.slice(2) || 'learn').split('/');
   const name = pages[route[0]] ? route[0] : 'learn';
   const track = tracks[state.track];
