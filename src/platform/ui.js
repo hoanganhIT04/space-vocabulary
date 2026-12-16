@@ -7,7 +7,7 @@ import {
   faFont, faLeaf, faSun, faTrophy, faWandMagicSparkles, faCommentDots,
   faBandage, faCircleCheck, faCircle, faHeart, faShieldHalved, faSatelliteDish,
   faBomb, faInfinity, faRobot, faGaugeHigh, faHouse, faGear, faPause, faPlay,
-  faRotateLeft, faKeyboard, faEarthAmericas, faCircleQuestion, faMicrophone,
+  faRotateLeft, faKeyboard, faEarthAmericas, faCircleQuestion, faMicrophone, faVolumeXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { assetUrl } from './content.js';
 let currentRecording;
@@ -31,7 +31,7 @@ const glyphs = {
   shield: faShieldHalved, radar: faSatelliteDish, bomb: faBomb, infinity: faInfinity,
   robot: faRobot, slow: faGaugeHigh, home: faHouse, settings: faGear, pause: faPause,
   play: faPlay, undo: faRotateLeft, keyboard: faKeyboard, globe: faEarthAmericas,
-  question: faCircleQuestion, microphone: faMicrophone,
+  question: faCircleQuestion, microphone: faMicrophone, muted: faVolumeXmark,
 };
 export function icon(name, cls = '') {
   const glyph = glyphs[name] || glyphs.star;

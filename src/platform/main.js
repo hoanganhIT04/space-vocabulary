@@ -5,6 +5,7 @@ import './refresh.css';
 import './lesson.css';
 import './content.css';
 import './practice.css';
+import './feedback.css';
 import '../minigames/styles/rooms.css';
 import '../minigames/styles/pairs.css';
 import '../minigames/styles/scramble.css';
@@ -15,6 +16,7 @@ import { state, save, streak } from './store.js';
 import { tracks, words, loadLearningLibrary } from './data.js';
 import { icon, escapeHtml, stopSpeaking } from './ui.js';
 import { enhanceSelects, closeSelects } from './select.js';
+import { installInteractionFeedback, interfaceAudio } from './feedback.js';
 import { renderLearn, bindLearn } from './pages/learn.js';
 import { renderLesson as renderInteractiveLesson, bindLesson as bindInteractiveLesson } from './pages/interactiveLesson.js';
 import { renderLesson as renderSentenceLesson, bindLesson as bindSentenceLesson } from './pages/lesson.js';
@@ -33,6 +35,8 @@ const renderLesson = args => (sentenceNode(args) ? renderSentenceLesson : render
 const bindLesson = (root, app, args) => (sentenceNode(args) ? bindSentenceLesson : bindInteractiveLesson)(root, app, args);
 
 const root = document.getElementById('platform');
+installInteractionFeedback(root);
+let previousRoute;
 let disposePage = () => {};
 const pages = { learn: { render: renderLearn, bind: bindLearn }, lesson: { render: renderLesson, bind: bindLesson }, review: { render: renderReview, bind: bindReview }, dictionary: { render: renderDictionary, bind: bindDictionary }, games: { render: renderGames, bind: bindGames }, profile: { render: renderProfile, bind: bindProfile }, practice: { render: renderPractice, bind: bindPractice }, resources: { render: renderResources, bind: bindResources }, sources: { render: renderSources, bind: bindSources } };
 const nav = [['learn', 'path', 'Lộ trình học'], ['review', 'review', 'Ôn tập'], ['dictionary', 'book', 'Tra từ vựng'], ['practice', 'target', 'Luyện đề'], ['games', 'game', 'Mini game']];
@@ -50,6 +54,8 @@ export const app = {
   },
 };
 function render() {
+  interfaceAudio.stop();
+  interfaceAudio.setCaptureActive(false);
   stopSpeaking();
   disposePage();
   disposePage = () => {};
@@ -74,6 +80,10 @@ function render() {
   disposePage = pages[name].bind?.(root.querySelector('main'), app, route.slice(1)) || (() => {});
   enhanceSelects(root);
   root.querySelector('.workspace').scrollTop = 0;
+  root.querySelector('main').classList.add('orbit-page-enter');
+  const currentRoute = route.join('/');
+  if (previousRoute && previousRoute !== currentRoute) interfaceAudio.play('navigate');
+  previousRoute = currentRoute;
 }
 function showGoal() {
   const host = document.getElementById('modal-host');
