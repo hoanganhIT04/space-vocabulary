@@ -2,6 +2,7 @@ import { state, recordAnswer, save, today } from '../store.js';
 import { words, tracks, lessonWords, wordsForTrack } from '../data.js';
 import { heading, icon, escapeHtml as esc, speak } from '../ui.js';
 import { StorageManager } from '../../managers/StorageManager.js';
+import { celebrateCompletion } from '../feedback.js';
 
 function pools() {
   const legacy = new StorageManager();
@@ -54,6 +55,7 @@ export function bindReview(root, app) {
           if (index < deck.length) draw(); else {
             state.xp += known * 5; state.activity[today()] = (state.activity[today()] || 0) + deck.length; save();
             host.innerHTML = `<div class="modal-backdrop"><section class="orbit-modal flashcard-modal" role="dialog" aria-modal="true" aria-labelledby="review-done"><span class="completion-icon">${icon('seedling')}</span><h2 id="review-done">Trí nhớ vừa được tưới mát!</h2><p>Bạn đã ôn ${deck.length} từ · Tự đánh giá nhớ ${known} từ</p><div class="success-note">+${known * 5} XP · Hẹn bạn ở lần ôn tiếp theo.</div><button class="button primary full" data-done>Hoàn thành ${icon('check')}</button></section></div>`;
+            celebrateCompletion(host.querySelector('.orbit-modal'));
             host.querySelector('[data-done]').onclick = app.refresh;
             host.querySelector('[data-done]').focus();
           }
