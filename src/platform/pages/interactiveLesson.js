@@ -6,6 +6,7 @@ import { buildLessonActivities, makeLessonChoices, normalizeLessonAnswer, assemb
 import { createLessonSpeech } from '../lessonSpeech.js';
 import { createLessonAudio } from '../lessonAudio.js';
 import { assetUrl } from '../content.js';
+import { interfaceAudio, soundToggle, showAnswerFeedback, celebrateCompletion } from '../feedback.js';
 
 const copy = {
   meaning: ['HIỂU VÀ GHI NHỚ', 'Chọn nghĩa đúng của từ này', 'search'],
@@ -43,7 +44,7 @@ function bindLoadedLesson(root, app, args) {
   let alive = true, version = 0, micActive = false, speech;
   const active = () => alive && stage.isConnected;
   const current = () => activities[session.index];
-  const top = (progress,label) => `<div class="lesson-top"><a class="icon-button" href="#/learn" aria-label="Thoát bài học">${icon('close')}</a><div class="progress-track" role="progressbar" aria-label="Tiến độ bài học" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress)}"><span style="width:${progress}%"></span></div><strong>${label}</strong></div><div class="lesson-meta">${tracks[track].short} · Chặng ${Math.floor(id/4)+1} · ${lessonNames[id%4]}</div>`;
+  const top = (progress,label) => `<div class="lesson-top"><a class="icon-button" href="#/learn" aria-label="Thoát bài học">${icon('close')}</a><div class="progress-track" role="progressbar" aria-label="Tiến độ bài học" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress)}"><span style="width:${progress}%"></span></div><strong>${label}</strong>${soundToggle()}</div><div class="lesson-meta">${tracks[track].short} · Chặng ${Math.floor(id/4)+1} · ${lessonNames[id%4]}</div>`;
 
   const audio = createLessonAudio({ onUnavailable() {
     if (!active()) return;
@@ -52,9 +53,9 @@ function bindLoadedLesson(root, app, args) {
     app.toast('Chưa phát được âm thanh. Bạn có thể thử nghe lại.');
   } });
   function stopPlayback() { audio.stop(); }
-  function stopMedia() { speech?.stop(); micActive = false; stopPlayback(); }
+  function stopMedia() { speech?.stop(); micActive = false; interfaceAudio.setCaptureActive(false); interfaceAudio.stop(); stopPlayback(); }
   function playback(text, slow = false, recording) {
-    speech?.stop(); micActive = false; paintMic();
+    speech?.stop(); micActive = false; interfaceAudio.setCaptureActive(false); interfaceAudio.stop(); paintMic();
     audio.play(text, { url: recording ? assetUrl(recording) : null, slow });
   }
 
@@ -76,12 +77,12 @@ function bindLoadedLesson(root, app, args) {
       stage.querySelector('[role=progressbar]').setAttribute('aria-valuenow',Math.round(preview.seen.size/deck.length*100));
       if(preview.seen.size===deck.length)stage.querySelector('.preview-note').textContent='Sẵn sàng rồi! Cùng thử những từ vừa xem.';
     };
-    const move=index=>{preview.index=index;preview.flipped=false;drawPreview();stage.querySelector('[data-flip]').focus({preventScroll:true});};
+    const move=index=>{preview.index=index;preview.flipped=false;drawPreview();interfaceAudio.play('flip');stage.querySelector('[data-flip]').focus({preventScroll:true});};
     stage.querySelector('[data-preview-prev]').onclick=()=>move(preview.index-1);
     stage.querySelector('[data-preview-next]').onclick=()=>move(preview.index+1);
     stage.querySelectorAll('[data-preview-index]').forEach(button=>button.onclick=()=>move(Number(button.dataset.previewIndex)));
     stage.querySelector('[data-preview-speak]').onclick=()=>playback(word.en,false,word.audio);
-    stage.querySelector('[data-start-lesson]').onclick=()=>{if(preview.seen.size===deck.length)draw();};
+    stage.querySelector('[data-start-lesson]').onclick=()=>{if(preview.seen.size===deck.length){draw();if(current().kind!=='listening')interfaceAudio.play('navigate');}};
   }
 
   function prompt(activity) {
@@ -127,7 +128,7 @@ function bindLoadedLesson(root, app, args) {
     stage.querySelector('[data-audio-fallback]')?.addEventListener('click',()=>fallback('meaning'));
     stage.querySelector('form').onsubmit=event=>{
       event.preventDefault();if(!active()||session.finished)return;
-      if(session.checked){session.index++;if(session.index>=total)result();else draw();return;}
+      if(session.checked){session.index++;if(session.index>=total)result();else{draw();if(current().kind!=='listening')interfaceAudio.play('navigate');}return;}
       if(!canCheck())return;stopMedia();session.checked=true;
       const correct=['meaning','listening','cloze'].includes(kind)?session.selected===activity.correctValue:kind==='reading'?session.heard.some(text=>normalizeLessonAnswer(text)===normalizeLessonAnswer(activity.answer)):normalizeLessonAnswer(assembledLessonAnswer(activity.tiles,session.picked,kind))===normalizeLessonAnswer(activity.answer);
       if(correct)session.correct++;else session.mistakes.push(activity);
@@ -137,6 +138,7 @@ function bindLoadedLesson(root, app, args) {
       stage.querySelectorAll('[data-answer]').forEach(button=>{button.classList.toggle('answer-is-right',button.dataset.answer===activity.correctValue);button.classList.toggle('answer-is-wrong',button.dataset.answer===session.selected&&!correct);});
       const feedback=stage.querySelector('.lesson-feedback');feedback.className=`lesson-feedback visible ${correct?'correct':'incorrect'}`;
       feedback.innerHTML=`${icon(correct?'check':'book')}<div><strong>${correct?'Chính xác! Làm tốt lắm.':'Thêm một lần để nhớ lâu hơn nhé!'}</strong><p>${esc(['sentence','cloze'].includes(kind)?activity.fullAnswer||activity.answer:`${activity.word.en} — ${activity.word.vi}`)}</p>${['sentence','cloze'].includes(kind)&&activity.translation?`<p>${esc(activity.translation)}</p>`:''}</div>`;
+      showAnswerFeedback(stage.querySelector('.question-area'), correct);
       const check=stage.querySelector('#check-answer');check.innerHTML=`Tiếp tục ${icon('arrow')}`;check.disabled=false;check.focus({preventScroll:true});check.scrollIntoView({block:'nearest'});
     };
     if(kind==='listening')playback(activity.word.en,false,activity.word.audio);
@@ -159,20 +161,21 @@ function bindLoadedLesson(root, app, args) {
   function setSpeechStatus(message){if(active()){const status=stage.querySelector('.speech-status');if(status)status.textContent=message;}}
   function paintMic(){const button=stage.querySelector('[data-microphone]');if(!button)return;button.classList.toggle('is-recording',micActive);button.setAttribute('aria-pressed',String(micActive));button.querySelector('span').textContent=micActive?'Dừng thu':session.heard.length?'Đọc lại':'Bấm để đọc';}
   speech=createLessonSpeech({
-    onStatus(status,message){if(!active()||current().kind!=='reading'||session.checked)return;micActive=['starting','listening'].includes(status);setSpeechStatus(message);paintMic();},
+    onStatus(status,message){if(!active()||current().kind!=='reading'||session.checked)return;micActive=['starting','listening'].includes(status);interfaceAudio.setCaptureActive(micActive);setSpeechStatus(message);paintMic();},
     onResult(alternatives){
-      if(!active()||current().kind!=='reading'||session.checked)return;session.heard=alternatives;speech.stop();micActive=false;
+      if(!active()||current().kind!=='reading'||session.checked)return;session.heard=alternatives;speech.stop();micActive=false;interfaceAudio.setCaptureActive(false);
       const heard=stage.querySelector('.lesson-transcript');heard.hidden=!alternatives.length;heard.querySelector('strong').textContent=alternatives.find(text=>normalizeLessonAnswer(text)===normalizeLessonAnswer(current().answer))||alternatives[0]||'';
       setSpeechStatus(alternatives.length?'Bạn có thể đọc lại hoặc bấm Kiểm tra.':'Chưa nghe rõ. Bấm micro để thử lại nhé.');paintMic();updateCheck();
     },
-    onUnavailable(message){if(!active())return;micActive=false;setSpeechStatus(`${message} Bạn có thể thử lại hoặc luyện bằng nghe chọn từ.`);paintMic();},
+    onUnavailable(message){if(!active())return;micActive=false;interfaceAudio.setCaptureActive(false);setSpeechStatus(`${message} Bạn có thể thử lại hoặc luyện bằng nghe chọn từ.`);paintMic();},
   });
   function result(){
     if(session.finished)return;session.finished=true;version++;stopMedia();
     const xp=finishLesson(track,id,session.correct,total),misses=[...new Map(session.mistakes.map(item=>[item.sentenceId||item.word.id,item])).values()];app.syncStats();
     stage.innerHTML=`<div class="result-page">${mascot()}<span class="eyebrow">THÊM MỘT BƯỚC TIẾN!</span><h1 tabindex="-1">Bạn vừa làm được rồi!</h1><p>Một bài học nhỏ, một phiên bản tự tin hơn.</p><div class="result-stats"><div><span>${icon('bolt')} KINH NGHIỆM</span><strong>+${xp} XP</strong></div><div><span>${icon('target')} CHÍNH XÁC</span><strong>${Math.round(session.correct/total*100)}%</strong></div><div><span>${icon('seedling')} ĐÃ LUYỆN</span><strong>${total} câu</strong></div></div>${misses.length?`<section class="panel"><h3>Mình cùng ghi nhớ lại</h3><div class="result-words">${misses.map(item=>`<span>${esc(item.sentenceId?item.fullAnswer||item.answer:item.word.en)} <small>${esc(item.sentenceId?item.translation:item.word.vi)}</small></span>`).join('')}</div><p>Từ và mẫu câu cần luyện đã được lưu trong Ôn tập.</p></section>`:`<div class="success-note">${icon('sparkles')} Tuyệt vời! Bạn trả lời đúng tất cả các câu.</div>`}<div class="result-actions"><a class="button secondary" href="#/review">Ôn tập</a><a class="button primary" href="#/learn">Về hành trình ${icon('arrow')}</a></div></div>`;
+    celebrateCompletion(stage.querySelector('.result-page'));
     stage.querySelector('h1').focus({preventScroll:true});app.toast(`Đã lưu bài học · +${xp} XP`);
   }
   if(!deck.length||!total)stage.innerHTML='<p>Bài học chưa có nội dung.</p>';else if(id%4===0)drawPreview();else draw();
-  return()=>{alive=false;version++;speech.dispose();audio.dispose();};
+  return()=>{alive=false;version++;speech.dispose();audio.dispose();interfaceAudio.setCaptureActive(false);interfaceAudio.stop();};
 }

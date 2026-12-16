@@ -2,6 +2,7 @@ import { state, save, today } from '../store.js';
 import { loadPack, assetUrl, isCorrectAnswer, validateQuestion } from '../content.js';
 import { heading, icon, escapeHtml as esc, speak, stopSpeaking } from '../ui.js';
 import { enhanceSelects, refreshSelects, closeSelects } from '../select.js';
+import { interfaceAudio, soundToggle, showAnswerFeedback, celebrateCompletion } from '../feedback.js';
 
 const skillIcons = { reading:'book', listening:'headphones', writing:'letters', speaking:'microphone' };
 const skillNames = { reading: 'Đọc hiểu', listening: 'Nghe', writing: 'Viết', speaking: 'Nói' };
@@ -39,7 +40,7 @@ export function bindPractice(root, app) {
     return pool.filter(question => question.track === filters.track && question.skill === filters.skill && (filters.part === 'all' || question.part === filters.part) && (!filters.mistakes || state.practiceMistakes?.[question.id]?.remaining > 0));
   }
   function stopAudio() {
-    stopSpeaking();
+    stopSpeaking(); interfaceAudio.stop();
     host.querySelectorAll('audio').forEach(audio => audio.pause());
   }
   function setup() {
@@ -53,7 +54,7 @@ export function bindPractice(root, app) {
     host.querySelector('#practice-skill').onchange = event => { filters.skill = event.target.value; filters.part = 'all'; filters.mistakes = false; setup(); };
     host.querySelector('#practice-part').onchange = event => { filters.part = event.target.value; setup(); };
     host.querySelector('#practice-count').onchange = event => { filters.count = Number(event.target.value); setup(); };
-    host.querySelector('#practice-mistakes').onchange = event => { filters.mistakes = event.target.checked; setup(); };
+    host.querySelector('#practice-mistakes').onchange = event => { filters.mistakes = event.target.checked; setup(); interfaceAudio.play('select'); };
     host.querySelector('[data-start]').onclick = () => {
       if (['writing','speaking'].includes(filters.skill)) { choosePrompt(pool); return; }
       deck = shuffled(pool).slice(0, filters.count); index = 0; correctCount = 0; drawQuestion();
@@ -63,6 +64,7 @@ export function bindPractice(root, app) {
       host.querySelector('[data-retry]').onclick = app.refresh;
     }
     enhanceSelects(host); refreshSelects(host);
+    if (focusedSelect) interfaceAudio.play('select');
     if (focusedSelect) host.querySelector(`#${focusedSelect}`)?.closest('.orbit-select')?.querySelector('.orbit-select-trigger')?.focus({ preventScroll: true });
   }
   function choosePrompt(pool) {
@@ -86,7 +88,7 @@ export function bindPractice(root, app) {
     if (!active) return;
     stopAudio(); checked = false;
     const question = deck[index];
-    host.innerHTML = `<div class="practice-runbar"><button class="text-button" data-exit>${icon('left')} Đổi bài luyện</button><div class="progress-track" role="progressbar" aria-label="Tiến độ lượt luyện" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(index/deck.length*100)}"><span style="width:${index/deck.length*100}%"></span></div><strong>${index + 1}<small> / ${deck.length}</small></strong></div><section class="panel practice-question"><span class="tag">${filters.track.toUpperCase()} · ${skillNames[question.skill]}${question.part ? ` · Part ${esc(question.part)}` : ''}</span>${question.title ? `<h2>${esc(question.title)}</h2>` : ''}${question.passage ? `<details class="reading-context" open><summary>Đoạn đọc</summary><div class="practice-passage">${esc(question.passage)}</div></details>` : ''}${question.image ? `<div class="question-diagram"><img class="practice-image" src="${esc(assetUrl(question.image))}" alt="Hình cho câu hỏi"/>${(question.imageLabels || []).map(label => `<span class="diagram-label" style="left:${Math.max(0, Math.min(100, Number(label.x) || 0))}%;top:${Math.max(0, Math.min(100, Number(label.y) || 0))}%">${esc(label.number)}</span>`).join('')}</div>` : ''}${question.skill === 'listening' ? `${question.audio ? `<audio controls preload="metadata" src="${esc(assetUrl(question.audio))}"></audio>` : `<button class="button secondary" data-listen ${question.transcript ? '' : 'disabled'}>${icon('sound')} Nghe bằng giọng trình duyệt</button><button class="text-button" data-stop> Dừng đọc</button>`}<details><summary>Xem bản chép lời</summary><div class="practice-passage">${esc(question.transcript || 'Chưa có bản chép lời cho câu này.')}</div></details>` : ''}<p class="form-note">${esc(question.instruction || '')}</p><h2 class="practice-prompt" tabindex="-1">${esc(question.prompt)}</h2><form id="practice-answer">${question.choices.length ? `<div class="answer-choices">${question.choices.map(choice => `<button class="answer-choice" type="button" aria-pressed="false" data-choice="${esc(choice.value)}">${esc(choice.label)}</button>`).join('')}</div>` : '<label class="field-label" for="practice-input">Câu trả lời</label><input class="field" id="practice-input" autocomplete="off" required />'}<div id="practice-feedback" aria-live="polite"></div><button type="submit" class="button primary" id="practice-submit" ${question.choices.length ? 'disabled' : ''}>Kiểm tra ${icon('check')}</button></form><div class="source-caption">${sourceNote(question)}</div></section>`;
+    host.innerHTML = `<div class="practice-runbar"><button class="text-button" data-exit>${icon('left')} Đổi bài luyện</button><div class="progress-track" role="progressbar" aria-label="Tiến độ lượt luyện" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(index/deck.length*100)}"><span style="width:${index/deck.length*100}%"></span></div><strong>${index + 1}<small> / ${deck.length}</small></strong>${soundToggle()}</div><section class="panel practice-question"><span class="tag">${filters.track.toUpperCase()} · ${skillNames[question.skill]}${question.part ? ` · Part ${esc(question.part)}` : ''}</span>${question.title ? `<h2>${esc(question.title)}</h2>` : ''}${question.passage ? `<details class="reading-context" open><summary>Đoạn đọc</summary><div class="practice-passage">${esc(question.passage)}</div></details>` : ''}${question.image ? `<div class="question-diagram"><img class="practice-image" src="${esc(assetUrl(question.image))}" alt="Hình cho câu hỏi"/>${(question.imageLabels || []).map(label => `<span class="diagram-label" style="left:${Math.max(0, Math.min(100, Number(label.x) || 0))}%;top:${Math.max(0, Math.min(100, Number(label.y) || 0))}%">${esc(label.number)}</span>`).join('')}</div>` : ''}${question.skill === 'listening' ? `${question.audio ? `<audio controls preload="metadata" src="${esc(assetUrl(question.audio))}"></audio>` : `<button class="button secondary" data-listen ${question.transcript ? '' : 'disabled'}>${icon('sound')} Nghe bằng giọng trình duyệt</button><button class="text-button" data-stop> Dừng đọc</button>`}<details><summary>Xem bản chép lời</summary><div class="practice-passage">${esc(question.transcript || 'Chưa có bản chép lời cho câu này.')}</div></details>` : ''}<p class="form-note">${esc(question.instruction || '')}</p><h2 class="practice-prompt" tabindex="-1">${esc(question.prompt)}</h2><form id="practice-answer">${question.choices.length ? `<div class="answer-choices">${question.choices.map(choice => `<button class="answer-choice" type="button" aria-pressed="false" data-choice="${esc(choice.value)}">${esc(choice.label)}</button>`).join('')}</div>` : '<label class="field-label" for="practice-input">Câu trả lời</label><input class="field" id="practice-input" autocomplete="off" required />'}<div id="practice-feedback" aria-live="polite"></div><button type="submit" class="button primary" id="practice-submit" ${question.choices.length ? 'disabled' : ''}>Kiểm tra ${icon('check')}</button></form><div class="source-caption">${sourceNote(question)}</div></section>`;
     host.querySelector('[data-exit]').onclick = setup;
     host.querySelector('[data-listen]')?.addEventListener('click', () => speak(question.transcript, app.toast));
     host.querySelector('[data-stop]')?.addEventListener('click', () => window.speechSynthesis?.cancel());
@@ -101,10 +103,10 @@ export function bindPractice(root, app) {
       event.preventDefault();
       if (checked) {
         window.speechSynthesis?.cancel(); host.querySelector('audio')?.pause();
-        index++; if (index < deck.length) drawQuestion(); else result(); return;
+        index++; if (index < deck.length) { drawQuestion(); interfaceAudio.play('navigate'); } else result(); return;
       }
       if (question.choices.length && !selected) return;
-      checked = true;
+      stopAudio(); checked = true;
       const answer = question.choices.length ? selected : host.querySelector('input').value;
       const correct = isCorrectAnswer(question, answer);
       correctCount += Number(correct);
@@ -115,6 +117,7 @@ export function bindPractice(root, app) {
       host.querySelectorAll('[data-choice], input').forEach(item => item.disabled = true);
       host.querySelectorAll('[data-choice]').forEach(button => { button.classList.toggle('answer-is-right',isCorrectAnswer(question,button.dataset.choice)); button.classList.toggle('answer-is-wrong',button.dataset.choice===selected&&!correct); });
       host.querySelector('#practice-feedback').innerHTML = `<div class="lesson-feedback visible ${correct ? 'correct' : 'incorrect'}"><div><strong>${correct ? 'Chính xác!' : 'Mình cùng xem lại nhé.'}</strong><p>Đáp án: ${esc(question.answers.join(' / '))}</p>${question.evidence ? `<p>${esc(question.evidence)}</p>` : ''}${question.explanation ? `<details ${question.explanationLanguage === 'zh' ? '' : 'open'}><summary>Giải thích${question.explanationLanguage === 'zh' ? ' nguồn (tiếng Trung)' : ''}</summary><p>${esc(question.explanation)}</p></details>` : ''}</div></div>`;
+      showAnswerFeedback(host.querySelector('.practice-question'), correct);
       host.querySelector('#practice-submit').textContent = index === deck.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo';
       host.querySelector('#practice-submit').focus({preventScroll:true});
       host.querySelector('#practice-submit').scrollIntoView({block:'nearest'});
@@ -125,6 +128,7 @@ export function bindPractice(root, app) {
     state.practiceHistory.push({ track: filters.track, skill: filters.skill, correct: correctCount, total: deck.length, date: today() });
     state.practiceHistory = state.practiceHistory.slice(-100); save();
     host.innerHTML = `<section class="panel result-page practice-result"><span class="completion-icon">${icon('trophy')}</span><h1>Hoàn thành lượt ôn!</h1><p>${correctCount}/${deck.length} câu đúng · ${Math.round(correctCount / deck.length * 100)}%</p><p>+${correctCount * 5} XP · Những câu sai đã được lưu để luyện lại.</p><button class="button primary" data-again>Chọn lượt luyện tiếp theo</button></section>`;
+    celebrateCompletion(host.querySelector('.practice-result'));
     host.querySelector('[data-again]').onclick = setup;
   }
   Promise.all([loadPack('practice.json'), loadPack('prompts.json')]).then(([bank, tasks]) => {
